@@ -1,0 +1,9 @@
+{
+  "dataset": "redial",
+  "source_url": "https://redialdata.github.io/website/",
+  "sha256": {
+    "test_data.jsonl": "d7781750787d104ac005e829cc7e6277d25b14644a223b0c2445aaaded6b19ac",
+    "train_data.jsonl": "53dff9d8e3e175adf542635933ea1657d0108846ffb076cc54910e2497f4a89d"
+  },
+  "normalized_evaluation_file_sha256": "0b041c6312d6d86e61b0ba3353cfeac0add9da254fca4efb3dcf80b83217919d"
+}

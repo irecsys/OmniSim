@@ -1,0 +1,8 @@
+{
+  "dataset": "md_dicer",
+  "source_url": "https://www.kaggle.com/datasets/googleai/md-dicer",
+  "sha256": {
+    "md_dicer.jsonl": "bac3df016e3ced4e123c2fe4750497068bb5bfb094d9082e6d45d8f8257d6c00"
+  },
+  "normalized_evaluation_file_sha256": "0ebfe6f8f8f2e61a15d8d7ab8e7c0abdeacf2e48805345c85ce54b854450f0e9"
+}

@@ -1,0 +1,10 @@
+{
+  "dataset": "inspired",
+  "source_url": "https://github.com/sweetpeach/Inspired",
+  "sha256": {
+    "data/dialog_data/train.tsv": "b998f43d0d5ab8f514770639617f85baa0067efe57a44e3b7b5964f40cffaf3a",
+    "data/dialog_data/dev.tsv": "15a955be002222ba9e95f886802e06a91fb5e457f8a25deae3e7908d58faa947",
+    "data/dialog_data/test.tsv": "a10f63ff26045158460730d4829ffba74bee86fb744d9f48c1c1c511ef609993"
+  },
+  "normalized_evaluation_file_sha256": "2b2077ea6c7caf62d9a119ad3a08ba621b121eb76f844acdb64341e9f719d97f"
+}

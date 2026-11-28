@@ -1,0 +1,10 @@
+{
+  "dataset": "distillrecdial",
+  "source_url": "https://github.com/petruzzellialessandro/DistillRecDial",
+  "sha256": {
+    "DistillRecDial/Movies_and_TV_llama3.1_reserved_special_token_10_valid.jsonl": "ad85539f73780601180e536c1d5011334737cfcb64447ad13982643034b5581b",
+    "DistillRecDial/Movies_and_TV_llama3.1_reserved_special_token_10_test.jsonl": "fbebfb33dbcb10d3df95b243b32059eff1d55c6b400bc08088e463833e240a90",
+    "DistillRecDial/Movies_and_TV_llama3.1_reserved_special_token_10_train.jsonl": "3b6d2b812bc8cf57b921bc43e5ce74bdfb3374ccb74061c6e7902a79eddf1c18"
+  },
+  "normalized_evaluation_file_sha256": "e9a210097f67b01fb2d9cef93d66f49480a1e61bf588b3fbcf5de90d292a792f"
+}

@@ -1,0 +1,10 @@
+{
+  "dataset": "pearl",
+  "source_url": "https://github.com/kkmjkim/PEARL",
+  "sha256": {
+    "train.json": "fc7a435c55c819ee51721f35173e834c16be09eca0335a01186638f96108da99",
+    "valid.json": "b0a9625ea691405b39f5ee0e5429ae004507dc33d4d3a594ff6fd951ac99e28d",
+    "test.json": "21bbf153986b36868a5e67d545c23979caa9a94d3932b7750f1360b0b575d01e"
+  },
+  "normalized_evaluation_file_sha256": "5ea3ac6664101f5f8da753f047aff4200c83242cf1de3c6e5a43059c8fa65eb3"
+}

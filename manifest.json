@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "generated": {
+    "generated/qwen-free-500": {
+      "count": 500,
+      "model": "qwen-3.8-27b",
+      "mode": "free",
+      "file": "dialogues.jsonl",
+      "sha256": "f38f7027151b91ea5e420a81572995965400d1bb36a77a0db4fff071cb0576c4",
+      "source_normalized_sha256": "3108976f41186cf10349f7c8ff7e1f1fda944d67f1b4291b34ddf57b43345f9f",
+      "generation_snapshot": "8175eae2109675db2b1178c1c7f8e81799a6af7b",
+      "formal_pairs_sha256": "a611850b1463584c3fbecb17f86aed460d4f88f6589e77724488e2850699576f"
+    },
+    "generated/qwen-static-500": {
+      "count": 500,
+      "model": "qwen-3.8-27b",
+      "mode": "static",
+      "file": "dialogues.jsonl",
+      "sha256": "efee01ff3deb6d016238069134f83f4cadc712ef49662f977b2a7d0155fb7a7f",
+      "source_normalized_sha256": "4aee4114cf7a031758dd1d2043a6c2f4a56c78ea9738c3eb9f78c460fa036ab2",
+      "generation_snapshot": "8175eae2109675db2b1178c1c7f8e81799a6af7b",
+      "formal_pairs_sha256": "a611850b1463584c3fbecb17f86aed460d4f88f6589e77724488e2850699576f"
+    },
+    "generated/qwen-adaptive-500": {
+      "count": 500,
+      "model": "qwen-3.8-27b",
+      "mode": "adaptive",
+      "file": "dialogues.jsonl",
+      "sha256": "4b89d33e2505fd40775ccfac17127462522d1f00f07a9b45557afbb7ff89ece1",
+      "source_normalized_sha256": "75cd6e9d62fe16e7d7eed8237469ab1976b9804be8d350433754a8ea628a18f4",
+      "generation_snapshot": "8175eae2109675db2b1178c1c7f8e81799a6af7b",
+      "formal_pairs_sha256": "a611850b1463584c3fbecb17f86aed460d4f88f6589e77724488e2850699576f"
+    },
+    "generated/gemma4-free-500": {
+      "count": 500,
+      "model": "gemma-4-31b-it",
+      "mode": "free",
+      "file": "dialogues.jsonl",
+      "sha256": "4148ca3d2bac49d07a3cec634fa30dc08882919d81e1360bd64756d191cd0ff6",
+      "source_normalized_sha256": "83acc8086842dce3fbf609e9d5fb2107334f8fe7dcea08c82bfd7354c56b7ecc",
+      "generation_snapshot": "8175eae2109675db2b1178c1c7f8e81799a6af7b",
+      "formal_pairs_sha256": "a611850b1463584c3fbecb17f86aed460d4f88f6589e77724488e2850699576f"
+    },
+    "generated/gemma4-static-500": {
+      "count": 500,
+      "model": "gemma-4-31b-it",
+      "mode": "static",
+      "file": "dialogues.jsonl",
+      "sha256": "8b9ec4dc12265ea992081f4fca8cddd109b94017bfebd6524f9ed24760f4dfd0",
+      "source_normalized_sha256": "7aa156a792f9aa1f6380624978108fd0f9561a67240761d8d0052b11c423627c",
+      "generation_snapshot": "8175eae2109675db2b1178c1c7f8e81799a6af7b",
+      "formal_pairs_sha256": "a611850b1463584c3fbecb17f86aed460d4f88f6589e77724488e2850699576f"
+    },
+    "generated/gemma4-adaptive-500": {
+      "count": 500,
+      "model": "gemma-4-31b-it",
+      "mode": "adaptive",
+      "file": "dialogues.jsonl",
+      "sha256": "9c20844966cba8b324ce263097fd7e1848218f5d08d67f10abc542bb8583abda",
+      "source_normalized_sha256": "617ee798f2386c7c1f9cfb71daa603f0c14283f2ff5dd6410c72bafc059b6249",
+      "generation_snapshot": "8175eae2109675db2b1178c1c7f8e81799a6af7b",
+      "formal_pairs_sha256": "a611850b1463584c3fbecb17f86aed460d4f88f6589e77724488e2850699576f"
+    }
+  },
+  "reference_samples": {
+    "redial": {
+      "count": 1500,
+      "ids_sha256": "b4423912e7237b98286947a38ef7e401d2d10a221b39949d8c31cb3229737dc9",
+      "normalized_evaluation_sha256": "0b041c6312d6d86e61b0ba3353cfeac0add9da254fca4efb3dcf80b83217919d"
+    },
+    "inspired": {
+      "count": 999,
+      "ids_sha256": "426e3b280a8bde7f539fd62e3393a3d747ce4e513007ef7f5a8a617fd1660e92",
+      "normalized_evaluation_sha256": "2b2077ea6c7caf62d9a119ad3a08ba621b121eb76f844acdb64341e9f719d97f"
+    },
+    "pearl": {
+      "count": 1500,
+      "ids_sha256": "1da0363dc98136b880f46ccd95f22bedbf441e0013d50215eb82a2af493a6106",
+      "normalized_evaluation_sha256": "5ea3ac6664101f5f8da753f047aff4200c83242cf1de3c6e5a43059c8fa65eb3"
+    },
+    "distillrecdial": {
+      "count": 1500,
+      "ids_sha256": "3058ac8384c40414841e500b7d95f7ea49a3d1b0e9e2e977498a946ad9ed1727",
+      "normalized_evaluation_sha256": "e9a210097f67b01fb2d9cef93d66f49480a1e61bf588b3fbcf5de90d292a792f"
+    },
+    "md_dicer": {
+      "count": 1500,
+      "ids_sha256": "927892f0f62feff9cc007489e2ef2667047d6b24e475b9105f0b706127ca4664",
+      "normalized_evaluation_sha256": "0ebfe6f8f8f2e61a15d8d7ab8e7c0abdeacf2e48805345c85ce54b854450f0e9"
+    }
+  }
+}
