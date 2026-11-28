@@ -1,0 +1,2006 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../img/favicon.ico">
+        <title>utils.llm_calls - OmniSim API</title>
+        <link href="../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../css/brands.min.css" rel="stylesheet">
+        <link href="../css/solid.min.css" rel="stylesheet">
+        <link href="../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <link href="../assets/_mkdocstrings.css" rel="stylesheet">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../index.html">OmniSim API</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href="../index.html" class="nav-link">Overview</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../run.html" class="nav-link">run</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../utils.html" class="nav-link">utils</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="ack_question.html" class="nav-link">utils.ack_question</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="argument_list.html" class="nav-link">utils.argument_list</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="configurator.html" class="nav-link">utils.configurator</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="constraint_match.html" class="nav-link">utils.constraint_match</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="constraints.html" class="nav-link">utils.constraints</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="dataset.html" class="nav-link">utils.dataset</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="derived.html" class="nav-link">utils.derived</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="dialogue.html" class="nav-link">utils.dialogue</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="dialogue_files.html" class="nav-link">utils.dialogue_files</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="hm/preprocessor.html" class="nav-link">utils.hm.preprocessor</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="json_reply.html" class="nav-link">utils.json_reply</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="line_checks.html" class="nav-link">utils.line_checks</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="llm_calls.html" class="nav-link active" aria-current="page">utils.llm_calls</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="llm_replay.html" class="nav-link">utils.llm_replay</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="local_embeddings.html" class="nav-link">utils.local_embeddings</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="logger.html" class="nav-link">utils.logger</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="names.html" class="nav-link">utils.names</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="negation.html" class="nav-link">utils.negation</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="offline_attributes.html" class="nav-link">utils.offline_attributes</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="opening.html" class="nav-link">utils.opening</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="phrase_variants.html" class="nav-link">utils.phrase_variants</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="plot.html" class="nav-link">utils.plot</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="profiles.html" class="nav-link">utils.profiles</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="question_order.html" class="nav-link">utils.question_order</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="quick_start.html" class="nav-link">utils.quick_start</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="ranges.html" class="nav-link">utils.ranges</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="reaction.html" class="nav-link">utils.reaction</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="rec_line.html" class="nav-link">utils.rec_line</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="resume.html" class="nav-link">utils.resume</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="retrieval.html" class="nav-link">utils.retrieval</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="retrieval/backend.html" class="nav-link">utils.retrieval.backend</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="retrieval/bm25.html" class="nav-link">utils.retrieval.bm25</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="retrieval/filters.html" class="nav-link">utils.retrieval.filters</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="retrieval/gate.html" class="nav-link">utils.retrieval.gate</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="retrieval/local_index.html" class="nav-link">utils.retrieval.local_index</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="retrieval/local_search.html" class="nav-link">utils.retrieval.local_search</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="retrieval/query_parse.html" class="nav-link">utils.retrieval.query_parse</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="retrieval/ref_lookup.html" class="nav-link">utils.retrieval.ref_lookup</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="retrieval/sampling.html" class="nav-link">utils.retrieval.sampling</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="simulator.html" class="nav-link">utils.simulator</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="target_files.html" class="nav-link">utils.target_files</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="text_cleanup.html" class="nav-link">utils.text_cleanup</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="user_profile_builder.html" class="nav-link">utils.user_profile_builder</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="user_variants.html" class="nav-link">utils.user_variants</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="utils.html" class="nav-link">utils.utils</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../scripts/build_local_index.html" class="nav-link">scripts.build_local_index</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../scripts/fetch_embedding_model.html" class="nav-link">scripts.fetch_embedding_model</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../scripts/prepare_cache.html" class="nav-link">scripts.prepare_cache</a>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="line_checks.html" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="llm_replay.html" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#utilsllm_calls" class="nav-link">utils.llm_calls</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#utils.llm_calls" class="nav-link">llm_calls</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="utilsllm_calls">utils.llm_calls</h1>
+<p>Source: <code>utils/llm_calls.py</code></p>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<h2 id="utils.llm_calls" class="doc doc-heading">
+            <code>utils.llm_calls</code>
+
+
+</h2>
+
+    <div class="doc doc-contents first">
+
+        <p>utils.llm_calls — the single entry point for chat / embedding calls of the dialogue run.</p>
+<p>Every call site calls <code>chat(client, site, **kwargs)</code> / <code>embed(client, site, **kwargs)</code> instead of
+<code>client.chat.completions.create(**kwargs)</code> / <code>client.embeddings.create(**kwargs)</code>. The kwargs, the return
+value and the exceptions are exactly those of the client; the wrapper only counts, per call site, the calls and
+the errors (into the record of the current conversation, or of the run when no conversation is active).
+An error is marked with <code>exc.omnisim_llm_site</code> and re-raised unchanged.</p>
+<p>The places that replace a failed call by fallback content call <code>fallback(site, exc, value, config)</code>: one
+WARNING (secrets masked), one count, and the fallback value is returned.</p>
+<p>Conversations: <code>simulate_free</code> / <code>simulate_adaptive</code> are wrapped by <code>@conversation</code>, which starts a fresh
+record in the worker thread, and in <code>finally</code> merges it exactly once into the active <code>RunSummary</code>. A
+conversation stopped by an LLM / embedding error keeps its partial transcript as <code>&lt;tmp name&gt;.aborted</code> with a
+<code>System: &lt;ABORTED&gt;...</code> line. A saved conversation with fallbacks ends with a <code>System: &lt;FALLBACK&gt;...</code> line.</p>
+<p>Run: <code>run_simulation</code> creates a <code>RunSummary</code> (<code>activate_run</code>); it is written to
+<code>{outputs_folder}/{dataset}/{mode}/run_summary_{run_ts}.json</code> and gives run.py its exit code (see RunSummary.exit_code).
+Counted fallbacks alone do not make that exit code nonzero; inspect the summary counters.</p>
+<p>Truncated replies: every chat reply's <code>finish_reason</code> is counted per site. <code>length</code> (cut off by max_tokens) logs a
+WARNING and the call is made once more with twice the site's max_tokens; a second <code>length</code> raises ReplyTruncated,
+which takes the site's usual error path (fallback content, or the conversation stops), so cut-off text never enters
+the dialogue. A response without finish_reason (recorded or fake responses, the ThetaEdgeCloud client) counts as
+'none' and is used as it is.</p>
+<p>Dialogue call sites use these wrappers so errors and usage reach the run summary.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="utils.llm_calls.ConfigError" class="doc doc-heading">
+            <code>ConfigError</code>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="ValueError">ValueError</span></code></p>
+
+
+
+        <p>A configuration error: run_simulation stops with status aborted at 'config' and exit code 3;
+run.py exits with 3 too when the error comes before the run summary exists (or with --build-index).</p>
+
+
+
+
+
+
+
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="utils.llm_calls.RunAborted" class="doc doc-heading">
+            <code>RunAborted</code>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="Exception">Exception</span></code></p>
+
+
+
+        <p>Stops run_simulation before any conversation is dispatched (stage: 'config' | 'startup_check' | 'profiles';
+'config': a configuration error found at the start).</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="utils.llm_calls.ReplyTruncated" class="doc doc-heading">
+            <code>ReplyTruncated</code>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="Exception">Exception</span></code></p>
+
+
+
+        <p>A chat reply cut off by max_tokens (finish_reason 'length') again after the retry with twice the max_tokens,
+or cut off at a site that sets no max_tokens (nothing to double). Raised from chat, so it takes the site's
+error path like any failed call.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="utils.llm_calls.LLMCallFailed" class="doc doc-heading">
+            <code>LLMCallFailed</code>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="Exception">Exception</span></code></p>
+
+
+
+        <p>on_llm_error: fail — raised by fallback instead of returning fallback text; stops the conversation.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="utils.llm_calls.Record" class="doc doc-heading">
+            <code>Record</code>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Calls, errors and fallbacks of one conversation (or of the run, outside any conversation).</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="utils.llm_calls.RunSummary" class="doc doc-heading">
+            <code>RunSummary</code>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Counts of one run_simulation call; merged from the conversations under a lock, written by the main thread.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="utils.llm_calls.RunSummary.resumed" class="doc doc-heading">
+            <code class="highlight language-python">resumed(rec)</code>
+
+</h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>A conversation kept from an earlier attempt of this run (utils.resume): counted as if it ran now.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="utils.llm_calls.RunSummary.dropped_outside" class="doc doc-heading">
+            <code class="highlight language-python">dropped_outside(strategy, identifier, exc)</code>
+
+</h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>An exception in a task before its conversation record started (or outside simulate_*).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="utils.llm_calls.RunSummary.stop_dispatch" class="doc doc-heading">
+            <code class="highlight language-python">stop_dispatch(reason, task, provider=None)</code>
+
+</h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Record why no new task may start for the rest of the run (a quota error, is_quota_exhausted): _run_parallel
+then skips the remaining tasks of this strategy and every later strategy. The first reason is kept.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="utils.llm_calls.RunSummary.profile_result" class="doc doc-heading">
+            <code class="highlight language-python">profile_result(info, failures)</code>
+
+</h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>info from utils.profiles.build_profiles: the profile cache file and its sha256 (after this run), the
+profile_model, the short-term reference date, users and regenerated users.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="utils.llm_calls.RunSummary.target_history_result" class="doc doc-heading">
+            <code class="highlight language-python">target_history_result(pairs_file, exclude_file, checked, found)</code>
+
+</h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>utils.profiles.targets_in_history at startup (user_item_pairs).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="utils.llm_calls.RunSummary.target_history_strategy" class="doc doc-heading">
+            <code class="highlight language-python">target_history_strategy(strategy, checked, found)</code>
+
+</h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>The E3 count for the dispatched tasks of one strategy (item_list).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="utils.llm_calls.RunSummary.exit_code" class="doc doc-heading">
+            <code class="highlight language-python">exit_code()</code>
+
+</h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>3 after a real error: a configuration error or another stop of the run (status aborted), a failed
+startup check, a conversation given up after an LLM / embedding error (aborted: on_llm_error fail; dropped:
+a call without fallback text failed) or not started because the run stopped (skipped); 1 for a crash or an
+interruption; 0 otherwise. Conversations that end as failed are normal, and so are the counted fallbacks
+(fallback text in place of a failed or rejected generation, a profile description left empty): they are in
+the run summary (fallbacks, profiles.failed_users) and the dialogue files (<FALLBACK>), not in the exit
+code (11-03 E2; before, any fallback gave 3).</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_calls.sanitize" class="doc doc-heading">
+            <code class="highlight language-python">sanitize(message) -&gt; str</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>The text of an exception on one line, with keys masked (mask_secrets) and cut to MAX_MESSAGE characters.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_calls.register_secret_env" class="doc doc-heading">
+            <code class="highlight language-python">register_secret_env(name)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Masks the value of one more environment variable from now on (the key named by chat_api_key_env).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_calls.mask_secrets" class="doc doc-heading">
+            <code class="highlight language-python">mask_secrets(text) -&gt; str</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Masks 'Bearer …', 'api-key=…' / 'key: …' style pairs, 'sk-…' tokens, and the values of the key environment
+variables (read from os.environ only to compare; never logged or written). Keeps line breaks (tracebacks).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_calls.check_on_llm_error" class="doc doc-heading">
+            <code class="highlight language-python">check_on_llm_error(config)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return the validated fallback or fail policy; raise ConfigError for other values.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_calls.current" class="doc doc-heading">
+            <code class="highlight language-python">current()</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>The record of the conversation running in this thread, or None.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_calls.set_task" class="doc doc-heading">
+            <code class="highlight language-python">set_task(key, repeat=None)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>quick_start._run_parallel: the key of the task running in this thread (identity_key: user, item, mode and
+repeat), and <code>repeat</code> — the task's repeat number n among the tasks of the same user and item, in task-list
+order — or (None, None) when it ends. Scripts may set a key alone (draws outside a conversation).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_calls.task_id" class="doc doc-heading">
+            <code class="highlight language-python">task_id()</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>The key of the running task. Outside <em>run_parallel (a simulate</em>* function called directly): the
+conversation's identity key; outside any conversation 'no task#0'.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_calls.identity_key" class="doc doc-heading">
+            <code class="highlight language-python">identity_key(user_id, item_id, mode, repeat=0)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return the conversation identity including user, target, mode and repeat index.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_calls.random_key" class="doc doc-heading">
+            <code class="highlight language-python">random_key(user_id, item_id, mode, repeat=0, include_mode=False)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return a random-stream identity, optionally including mode for independent mode draws.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_calls.rng_key" class="doc doc-heading">
+            <code class="highlight language-python">rng_key(config=None)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>The random key of the running conversation; outside a conversation the task key (scripts).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_calls.rng" class="doc doc-heading">
+            <code class="highlight language-python">rng(config, purpose)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>The conversation's stream for <code>purpose</code>: the same random.Random object for every call within one
+conversation (successive draws differ), a new one per conversation. Outside a conversation: one stream per
+task key and purpose, reset by set_task.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_calls.bag_draw" class="doc doc-heading">
+            <code class="highlight language-python">bag_draw(config, purpose, n)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>An index below n from the conversation's stream <code>purpose</code>, without replacement: a shuffled order of the n
+indices is used up before a new one is drawn (after the sixth pilot: the speaking intents). Its own
+stream, so the other streams stay aligned; the same pair draws the same in every group. Outside a conversation:
+a plain draw.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_calls.draw_template" class="doc doc-heading">
+            <code class="highlight language-python">draw_template(config, group, phrases, purpose=None, stream=None, allowed=None)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>(index, phrase) of one template of <code>phrases</code> (the activity's list of phrase group <code>group</code>), drawn with the
+conversation's stream <code>purpose</code> (J4): a template already drawn in this conversation is left
+out (no replacement) until every template of the group has been drawn; then the least recently drawn one is used
+again (counted: templates.reused_after_exhaustion). The identity is the source template (group + index in the
+activity's list), whether or not the line is rephrased afterwards. Each draw is logged and, when recording, kept
+in the recording as a 'template' entry (not in the dialogue text). Outside a conversation: a plain draw. stream:
+the caller's own generator (utils.opening / utils.plot draw with a new one per purpose) instead of rng(purpose);
+with nothing drawn before, the draw is the one stream.choice(phrases) gave before J4. allowed: the indices that
+may be drawn now (e.g. free mode's follow-ups before the first recommendation); None = all.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_calls.request_seed" class="doc doc-heading">
+            <code class="highlight language-python">request_seed(explicit=None)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>The <code>seed</code> of one chat request (chat_send_seed): a call site's own seed on the first request of a call;
+every other request — a call without one, a retry after an unclosed <think> or a cut-off reply, a rewrite after
+a failed check — takes a new number from the conversation's stream for its site, so a retry is not the same
+request again (a seeded endpoint would repeat its reply).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_calls.current_site" class="doc doc-heading">
+            <code class="highlight language-python">current_site()</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>The call site of the chat / embed call running in this thread, or None.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_calls.finish_reason" class="doc doc-heading">
+            <code class="highlight language-python">finish_reason(resp)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>choices[0].finish_reason of a chat reply, or None when it has none (recorded or fake responses, the
+ThetaEdgeCloud client).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_calls.last_full_sentence" class="doc doc-heading">
+            <code class="highlight language-python">last_full_sentence(text)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>The text up to its last full sentence (ending in. ! or ?, closing quotes or brackets after it kept), or ''.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_calls.chat" class="doc doc-heading">
+            <code class="highlight language-python">chat(client, site, **kwargs)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>client.chat.completions.create(**kwargs), counted under <code>site</code>.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_calls.embed" class="doc doc-heading">
+            <code class="highlight language-python">embed(client, site, role=None, **kwargs)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>client.embeddings.create(**kwargs), counted under <code>site</code>. role ('query' / 'document') is passed
+on only to a client that declares accepts_role (a local model with a query prefix); API requests are unchanged.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_calls.note_cleanup" class="doc doc-heading">
+            <code class="highlight language-python">note_cleanup(kind, site=None, n=1)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>An output cleanup / robustness event of the Cohere trial review (11-03 D1-D4), by kind (CLEANUP_KINDS) and
+call site: parse_trailing_text (D1: text after a JSON reply, ignored), truncation_sentence_cut (D2: a reply still
+cut off after the retry, kept up to its last full sentence), http_422_retry / http_422_failed (D3), and the D4
+cleanup of LLM lines (markdown_stripped, quote_*); rephrase_attribute_template_fallback (11-04 G1) and
+parser_truncated_json_ok (11-04 G2).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_calls.note_fixed_text" class="doc doc-heading">
+            <code class="highlight language-python">note_fixed_text(text)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>A template or variant-pool line of this conversation (drawn, or filled by utils.fill_phrase): fixed text,
+which the dialogue-line cleanup leaves as it is (utils.text_cleanup; 11-03 D4). Nothing outside a conversation.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_calls.note_retry" class="doc doc-heading">
+            <code class="highlight language-python">note_retry(status)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Called by a client that retries an HTTP request inside one logical call (the ThetaEdgeCloud client
+retries 409 / 429 / 503). Counted separately from the logical calls.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_calls.note_thinking" class="doc doc-heading">
+            <code class="highlight language-python">note_thinking(kind)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>An openai_compatible reply with an unclosed <think> block (or nothing after </think>): 'retried' when the
+client asks once more, 'recovered' when the retry gave a usable reply, 'failed' when it did not (
+prep: the call then takes its site's error path).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_calls.fallback" class="doc doc-heading">
+            <code class="highlight language-python">fallback(site, exc, value, config=None)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Called in the except clause of a call that has fallback content: one WARNING, one count, <code>value</code> back.
+With on_llm_error: fail, raises LLMCallFailed instead (the conversation stops).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_calls.error_kind" class="doc doc-heading">
+            <code class="highlight language-python">error_kind(exc)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>'service' (connection, timeout, 5xx, quota / auth status, rate limit, a missing recording) or 'content'.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_calls.record_to_dict" class="doc doc-heading">
+            <code class="highlight language-python">record_to_dict(rec)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Serialize a conversation Record while preserving counter, list and tuple types.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_calls.record_from_dict" class="doc doc-heading">
+            <code class="highlight language-python">record_from_dict(d)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Restore a conversation Record from the mapping produced by record_to_dict.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_calls.fallback_log" class="doc doc-heading">
+            <code class="highlight language-python">fallback_log()</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>[(site, error type)] of the fallbacks recorded so far by the current conversation (or the run).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_calls.startup_failed" class="doc doc-heading">
+            <code class="highlight language-python">startup_failed(exc)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>The connection test at the start of run_simulation failed: the run stops (whatever on_llm_error is).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_calls.is_llm_error" class="doc doc-heading">
+            <code class="highlight language-python">is_llm_error(exc)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return whether the exception carries an attributed OmniSim model-call site.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_calls.note_retrieval" class="doc doc-heading">
+            <code class="highlight language-python">note_retrieval(outcome)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>One recommendation round's retrieval: 'shown' (items were recommended), 'held' (the gate held the round
+although there were candidates) or 'empty' (no candidate left: filters, or every one already rejected).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_calls.note_flow" class="doc doc-heading">
+            <code class="highlight language-python">note_flow(key, n=1)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>The dialogue flow: ('questions', n) once per conversation with its number of
+questions; ('run', n) per run of consecutive questions (ended by a recommendation, or by the end of the
+conversation); ('forced', 'max_questions' | 'no_attributes') a recommendation the gate would have held, made
+because max_questions consecutive questions were asked or no askable attribute was left;
+'attributes_exhausted' once per static / adaptive conversation whose askable attributes ran out;
+'first_recommended' / 'first_hit' the first retrieval (right after the opening) recommended / hit the target.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_calls.note_stopped_by_exhaustion" class="doc doc-heading">
+            <code class="highlight language-python">note_stopped_by_exhaustion()</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>The conversation ended by max_rec_after_exhaustion (end reason attributes_exhausted; second review B7).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_calls.note_offline" class="doc doc-heading">
+            <code class="highlight language-python">note_offline(event, n=1)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>The adaptive mode's offline attributes (utils.offline_attributes; tier 2 batch 3): 'type_unmatched' once
+per conversation whose category names no type of the file; ('asked', attribute) / ('value', attribute) /
+('pass', attribute) per question about an offline attribute and its answer.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_calls.generation_key" class="doc doc-heading">
+            <code class="highlight language-python">generation_key(config, model, prompt, provider=None, endpoint=None, **sampling)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>What a cached LLM generation depends on besides its input (11-03 E1): the provider, the
+service address (None for providers without one), the model, the sha256 of the prompt template and the sampling
+parameters. A cache entry is reused only when all of them are unchanged, so a smoke run on another service,
+model, prompt or sampling never fills a formal run's cache. provider / endpoint: the service of the model that
+generates (the profile caches pass profiles.profile_service; default: the chat service).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_calls.note_target_rated_not_held_out" class="doc doc-heading">
+            <code class="highlight language-python">note_target_rated_not_held_out()</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>The target is among the user's rated items and not in profile_exclude_pairs: it is kept out of the
+recommender's exclusion set (simulator._get_excluded_ids), which then depends on the target.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_calls.note_opening" class="doc doc-heading">
+            <code class="highlight language-python">note_opening(tier)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>The level the opening category came from (utils.opening): 1 catalogue field, 2 text, 3 none.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_calls.note_title_drop" class="doc doc-heading">
+            <code class="highlight language-python">note_title_drop(context)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>A generated recommender line was dropped because it named a title outside the user's history and the
+catalogue (utils.profiles.titles_allowed).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_calls.conversation_state" class="doc doc-heading">
+            <code class="highlight language-python">conversation_state()</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>A dict kept for the running conversation (optional generation per-conversation counts, e.g. history notes said); outside a
+conversation one module-level dict.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_calls.note_rc2" class="doc doc-heading">
+            <code class="highlight language-python">note_rc2(site, event, reasons=(), n=1)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>An optional generation check (A): event checked / rewritten / kept / fallback (or an
+item's own event, e.g. forced), reasons of a failed check. Only generation controls call it; the run summary has the
+block rc2_checks only when it was called.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_calls.rc2_summary" class="doc doc-heading">
+            <code class="highlight language-python">rc2_summary(counter)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>{site: {event: n,..., 'reasons': {reason: n}}} of note_rc2's counter.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_calls.note_plot" class="doc doc-heading">
+            <code class="highlight language-python">note_plot(event, reasons=())</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>utils.plot.paraphrase: paraphrased (one fragment to mention), rewritten (the first line gave the target away),
+kept, switched (the rewrite did too: the plot facet is given up for the turn); reasons: ngram / proper_noun /
+title / year / empty.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_calls.note_range" class="doc doc-heading">
+            <code class="highlight language-python">note_range(field, kind)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>utils.constraints: a range constraint of the parser, by how its interval was found: 'label' (the fixed
+table), 'number' (an explicit number phrase or [lo, hi]), 'unknown' (not in the table: soft, no range).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_calls.note_adaptive_attributes" class="doc doc-heading">
+            <code class="highlight language-python">note_adaptive_attributes(proposed, kept, dropped, defaulted)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>utils.extract_attributes_for_asking (adaptive): the LLM proposed <code>proposed</code> attributes, <code>kept</code> of
+them are item_attributes, <code>dropped</code> (names) are not; defaulted: none was kept, default_attributes are used.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_calls.note_facet" class="doc doc-heading">
+            <code class="highlight language-python">note_facet(facet)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>utils.plot.Facets: a conversation revealed this facet (once per conversation); restate_llm /
+nothing_more_drawn: one answer after all facets were said (utils.generate_user_responses_free_facets).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_calls.note_chit" class="doc doc-heading">
+            <code class="highlight language-python">note_chit(kind, event, context=None, reason=None)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Recommender chit-chat in a question or recommendation turn (simulator._unique_chit_chat): turns (turns of
+that kind), drawn (chit_chat_ratio drew a chit-chat line), kept, rewritten (the line failed a check and was
+generated once more), dropped (the new line failed too), template (drawn and kept as a
+rejection_acknowledgements phrase: a free question right after a rejection); reason: question (it asked something), name (a person
+the catalogue does not have), title (a title outside the user's history and the catalogue), repeat (already
+said in this conversation), empty.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_calls.note_names" class="doc doc-heading">
+            <code class="highlight language-python">note_names(event, site, names=())</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>simulator._name_checked / _unique_chit_chat: a recommender line was checked for person names
+outside its item information and the catalogue: checked, rewritten (it had one), kept (the rewrite had none),
+fallback (the rewrite had one too: a template, or no chit-chat line).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_calls.note_premise" class="doc doc-heading">
+            <code class="highlight language-python">note_premise(event, reasons=(), kind='reason')</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>plot.premise (discovery,  two steps since the fix of 2026-10-31, no rephrasing since
+2026-11-01): asked, tags_extracted, tags_rejected (a tag reply that failed check_tags; reasons under kind
+'tag_reason': format / words / number / proper_noun / title), tags_genre_dropped (a tag naming only genres, dropped;
+one per tag), genre_only (a target whose tags were all genre names: no tags), no_tags, kept (the filled sentence pattern passed the
+check and was said), no_preference ("no particular requirement for the story" / the next facet); reasons: ngram /
+proper_noun / title / year / number / no_text / no_tags.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_calls.note_question_check" class="doc doc-heading">
+            <code class="highlight language-python">note_question_check(event, reason=None, fallback=False)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>simulator._checked_question: an attribute question was checked: checked,
+rewritten (reason 'empty' / 'meta' / 'listing' / 'discovery'), kept (the rewrite passed), template (the rewrite
+failed too: a template of adaptive_pref_questions is used). fallback: the question was written by the chat model
+because the attribute question pool has none for the attribute (11-02 P5), counted apart too.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_calls.note_attribute_leak" class="doc doc-heading">
+            <code class="highlight language-python">note_attribute_leak(event, reasons=())</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>simulator._leak_checked_answer: a non-column attribute answer was checked like a plot line;
+rewritten (it gave the target away), kept (the rewrite passed), forgotten (the rewrite failed too: a
+no-preference reply; the event records this fallback); reasons: ngram / proper_noun /
+title / year / empty.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_calls.note_exact" class="doc doc-heading">
+            <code class="highlight language-python">note_exact(event, act, fields=())</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>simulator._checked_user_line: a user line said the target's exact year or rating ('hit', with the
+fields), the line made once more did not ('rewritten'), or did too and a line without that facet was used
+('removed').</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_calls.note_negation" class="doc doc-heading">
+            <code class="highlight language-python">note_negation(event, act, hits=())</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>simulator._checked_user_line: a user answer / reject line negated a value of the target (event 'hit', with
+the (field, value) pairs), the line made once more did not ('rewritten'), or did too and a generic line was used
+('fallback').</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_calls.note_relaxation" class="doc doc-heading">
+            <code class="highlight language-python">note_relaxation(kinds)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>utils.constraints.relax: the relaxation steps of one retrieval, counted per type.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_calls.note_profile_use" class="doc doc-heading">
+            <code class="highlight language-python">note_profile_use(stage, role, parts)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>utils.profiles.profile_view: which parts of the profile went into a prompt (the run log gets one INFO line;
+the run summary counts them per stage and part).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_calls.note_empty_filter" class="doc doc-heading">
+            <code class="highlight language-python">note_empty_filter(reason, value, column, dataset=None)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Called by the retrieval when a hard filter on its own left no candidate for a reason that repeats on every
+retrieval of the conversation (utils.retrieval.filters.build_mask <code>reasons</code>). Counts the empty retrieval; logs one
+WARNING per conversation and reason. Outside a conversation it does nothing. Visibility only: the retrieval
+result, the dialogue and the calls are unchanged.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_calls.is_quota_exhausted" class="doc doc-heading">
+            <code class="highlight language-python">is_quota_exhausted(exc, provider)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>The stop reason when <code>exc</code> is a registered quota error of <code>provider</code> (QUOTA_ERRORS), else None.
+LLMCallFailed (on_llm_error: fail) is unwrapped first.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_calls.provider_of" class="doc doc-heading">
+            <code class="highlight language-python">provider_of(exc, config)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>The provider that made the failed call: the embeddings provider for an embedding call site, else the chat
+provider (both read from the config as utils.get_openai_clients does).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_calls.fallback_line" class="doc doc-heading">
+            <code class="highlight language-python">fallback_line(rec=None)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>'<FALLBACK> fallbacks=N sites=a:1,b:2 errors=T:3' for the current conversation, or None without fallbacks.
+No brackets or quotes: tools scan conversation lines for '(item id)' and quoted titles.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_calls.saved" class="doc doc-heading">
+            <code class="highlight language-python">saved(final_file, succeed)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>The conversation's final file exists (simulator._save_conversation, before the tmp file is removed): noted
+in the record, and in the completion list of a resumable run (utils.resume).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_calls.conversation" class="doc doc-heading">
+            <code class="highlight language-python">conversation(func)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Decorator of simulate_free / simulate_adaptive: a fresh record for this conversation, merged exactly once
+(in finally) into the active RunSummary. An LLM / embedding error that stops the conversation keeps the
+transcript as.aborted; any other exception leaves the tmp file when the option is disabled.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_calls.activate_run" class="doc doc-heading">
+            <code class="highlight language-python">activate_run(summary)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Attach the active run summary used by process-wide call accounting.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_calls.active_run" class="doc doc-heading">
+            <code class="highlight language-python">active_run()</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return the current run summary, or None when no run is active.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_calls.deactivate_run" class="doc doc-heading">
+            <code class="highlight language-python">deactivate_run()</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Clear the active run summary after execution finishes.</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../js/base.js"></script>
+        <script src="../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

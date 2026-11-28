@@ -1,6 +1,15 @@
-"""Download one revision of a local embedding model once, then run offline.
-Writes the files to --out (set embeddings_local_path to it) and prints / stores the sha256 of model.safetensors (set
-embeddings_weights_sha256 to it). Example: README, "Optional: local embeddings"."""
+"""
+Download one revision of a local embedding model once, then run offline.
+
+    python scripts/fetch_embedding_model.py --model google/embeddinggemma-2 \
+        --revision f9972ac22e696a105c482202646979e33e4b5a1e --out ~/models/embeddinggemma-2
+
+The files go to --out (a plain directory: set embeddings_local_path to it, in an overlay config of this machine).
+The sha256 of model.safetensors (null if that file is absent) is printed and written
+to <out>/WEIGHTS_SHA256. --expect-sha256 rejects a missing or mismatched file. Put the verified digest in the dataset config as
+embeddings_weights_sha256, so every later load checks it. This script is the only place that downloads; the
+library loads with local files only unless embeddings_allow_download is true.
+"""
 import argparse
 import hashlib
 import json
@@ -8,7 +17,6 @@ import os
 import sys
 
 
-# sha256 of a file, read in 1 MB chunks.
 def sha256_file(path):
     h = hashlib.sha256()
     with open(path, 'rb') as f:
@@ -17,7 +25,6 @@ def sha256_file(path):
     return h.hexdigest()
 
 
-# Downloads the revision, writes WEIGHTS_SHA256, checks --expect-sha256.
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     ap.add_argument('--model', required=True, help='Hugging Face model id')

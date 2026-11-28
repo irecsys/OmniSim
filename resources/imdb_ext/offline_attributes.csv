@@ -1,0 +1,7 @@
+type,key,display_name,description,duplicate_of,reason,within_type_duplicate_of,rank,used
+movie,setting,story setting,The specific time period and geographical location where the story takes place.,,The specific time and location of the story is distinct from the general genre or country of origin.,,2,true
+movie,tone,emotional tone,"The overall emotional atmosphere, such as dark, whimsical, or suspenseful.",,The emotional atmosphere is a distinct attribute from the genre or the type of story.,,1,true
+movie,pacing,narrative pacing,"The speed at which the narrative unfolds, ranging from slow-burn to fast-paced.",,The speed of the narrative is not covered by any of the existing attributes.,,4,false
+movie,visual_style,visual style,"The aesthetic look of the film, including cinematography, color palette, and art direction.",,The aesthetic look and cinematography are distinct from genre or production companies.,,5,false
+movie,theme,central theme,"The central ideas or messages explored, such as redemption, survival, or love.",what kind of story they would like,The central ideas or messages explored are essentially the same information as the kind of story the user wants.,,,false
+movie,character_arc,character journey,"The nature of the protagonist's journey, focusing on growth, decline, or transformation.",,The protagonist's specific journey and transformation are distinct from the general genre or story type.,,3,true

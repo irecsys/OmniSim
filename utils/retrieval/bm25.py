@@ -1,20 +1,10 @@
-"""
-BM25 over the kNN candidates with SQLite FTS5 (replacement point R3 of local_search; the
-verification tools in legacy_es_equivalence/ inject a Lucene replica here).
+"""Score retrieval candidates with SQLite FTS5 BM25.
 
-v1 runs an ES `match` query on the aggregated bm25_details field, restricted to the kNN candidate
-ids, and keeps the raw `_score` of every candidate that matches. Here: FTS5 MATCH on items_fts
-restricted to the candidate rowids; FTS5's bm25() is "lower is better", so the raw score is its
-negation. Collection statistics (IDF, average length) are over the whole table, as in ES.
-
-The tokenizer is the index's (config `bm25_tokenizer`, default unicode61 remove_diacritics 0;
-trigram for CJK). The query is split into words (query_parse.py) and each word is passed as a
-quoted phrase, which FTS5 tokenizes with the index tokenizer — with trigram that is a substring
-match, and words shorter than 3 characters match nothing.
-
-FTS5's bm25() (k1=1.2, b=0.75) differs from Lucene's (IDF form, tokenizer, length encoding), so
-λ > 0 rankings differ from v1.
-"""
+The MATCH query is restricted to candidate row IDs; IDF and average length use
+the complete table. Negating FTS5's score makes larger values better. Tokenization
+uses the index tokenizer: unicode61 for word-based matching or trigram for
+substring matching. With trigram, words shorter than three characters do not match.
+The implementation uses FTS5 scoring semantics, not Lucene scoring semantics."""
 from utils.retrieval.query_parse import to_fts5_query
 
 

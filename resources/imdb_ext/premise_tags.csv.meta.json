@@ -1,0 +1,22 @@
+{
+  "model": "qwen-3.8-27b",
+  "data_sha256": "b5004737c7ea44dce2778b3c140f5c34ee97234c9172bef3ca7fcef2d5482291",
+  "prompt_sha256": "21433961877dacae7452b0317322494eb0aaf78584a07e6edb483b4a1331cb24",
+  "schema": [
+    "item_id",
+    "tags",
+    "status",
+    "genre_dropped"
+  ],
+  "unique_key": [
+    "item_id"
+  ],
+  "sha256": "b8fad010e57191c154644710d62edce992307b0d27dc2e5e358f418f2d31ed0a",
+  "targets": 1507,
+  "source_sha256": [
+    "7ad521ac297f31c1da796b6fcb23676bdbb85fe9d990352c7e74a35b0ff25113",
+    "c6dcce0f8368d31c5214cf3b99a85c1b49078b97832a226f52fbc6906ef68e81",
+    "12bda91557f19f3e3de87a2899226b1613fed90d2b449e5cb20764f6d1b3bdfe"
+  ],
+  "merge": "Equal semantic rows deduplicated; non-runtime partition column removed; no new generation."
+}

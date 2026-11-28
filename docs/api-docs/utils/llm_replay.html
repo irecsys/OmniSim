@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../img/favicon.ico">
+        <title>utils.llm_replay - OmniSim API</title>
+        <link href="../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../css/brands.min.css" rel="stylesheet">
+        <link href="../css/solid.min.css" rel="stylesheet">
+        <link href="../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <link href="../assets/_mkdocstrings.css" rel="stylesheet">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../index.html">OmniSim API</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href="../index.html" class="nav-link">Overview</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../run.html" class="nav-link">run</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../utils.html" class="nav-link">utils</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="ack_question.html" class="nav-link">utils.ack_question</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="argument_list.html" class="nav-link">utils.argument_list</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="configurator.html" class="nav-link">utils.configurator</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="constraint_match.html" class="nav-link">utils.constraint_match</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="constraints.html" class="nav-link">utils.constraints</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="dataset.html" class="nav-link">utils.dataset</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="derived.html" class="nav-link">utils.derived</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="dialogue.html" class="nav-link">utils.dialogue</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="dialogue_files.html" class="nav-link">utils.dialogue_files</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="hm/preprocessor.html" class="nav-link">utils.hm.preprocessor</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="json_reply.html" class="nav-link">utils.json_reply</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="line_checks.html" class="nav-link">utils.line_checks</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="llm_calls.html" class="nav-link">utils.llm_calls</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="llm_replay.html" class="nav-link active" aria-current="page">utils.llm_replay</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="local_embeddings.html" class="nav-link">utils.local_embeddings</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="logger.html" class="nav-link">utils.logger</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="names.html" class="nav-link">utils.names</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="negation.html" class="nav-link">utils.negation</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="offline_attributes.html" class="nav-link">utils.offline_attributes</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="opening.html" class="nav-link">utils.opening</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="phrase_variants.html" class="nav-link">utils.phrase_variants</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="plot.html" class="nav-link">utils.plot</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="profiles.html" class="nav-link">utils.profiles</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="question_order.html" class="nav-link">utils.question_order</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="quick_start.html" class="nav-link">utils.quick_start</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="ranges.html" class="nav-link">utils.ranges</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="reaction.html" class="nav-link">utils.reaction</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="rec_line.html" class="nav-link">utils.rec_line</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="resume.html" class="nav-link">utils.resume</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="retrieval.html" class="nav-link">utils.retrieval</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="retrieval/backend.html" class="nav-link">utils.retrieval.backend</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="retrieval/bm25.html" class="nav-link">utils.retrieval.bm25</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="retrieval/filters.html" class="nav-link">utils.retrieval.filters</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="retrieval/gate.html" class="nav-link">utils.retrieval.gate</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="retrieval/local_index.html" class="nav-link">utils.retrieval.local_index</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="retrieval/local_search.html" class="nav-link">utils.retrieval.local_search</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="retrieval/query_parse.html" class="nav-link">utils.retrieval.query_parse</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="retrieval/ref_lookup.html" class="nav-link">utils.retrieval.ref_lookup</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="retrieval/sampling.html" class="nav-link">utils.retrieval.sampling</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="simulator.html" class="nav-link">utils.simulator</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="target_files.html" class="nav-link">utils.target_files</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="text_cleanup.html" class="nav-link">utils.text_cleanup</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="user_profile_builder.html" class="nav-link">utils.user_profile_builder</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="user_variants.html" class="nav-link">utils.user_variants</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="utils.html" class="nav-link">utils.utils</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../scripts/build_local_index.html" class="nav-link">scripts.build_local_index</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../scripts/fetch_embedding_model.html" class="nav-link">scripts.fetch_embedding_model</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../scripts/prepare_cache.html" class="nav-link">scripts.prepare_cache</a>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="llm_calls.html" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="local_embeddings.html" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#utilsllm_replay" class="nav-link">utils.llm_replay</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#utils.llm_replay" class="nav-link">llm_replay</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="utilsllm_replay">utils.llm_replay</h1>
+<p>Source: <code>utils/llm_replay.py</code></p>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<h2 id="utils.llm_replay" class="doc doc-heading">
+            <code>utils.llm_replay</code>
+
+
+</h2>
+
+    <div class="doc doc-contents first">
+
+        <p>Recording and replay of LLM / embedding calls. Every chat and embedding call goes through
+llm_calls._invoke; with llm_record_file set its request and response are written to a JSONL file, with
+llm_replay_file set the response is read from one instead of calling the provider (no client is built).</p>
+<p>Key of a call: (scope, sha256 of the request, n)
+  scope    the conversation's identity key (llm_calls.identity_key: user, item, mode, repeat), or 'run' for the
+           calls outside a conversation (startup check, profile descriptions) and for the calls of a cache shared
+           by the run's conversations (RUN_SCOPE_SITES: the tier-2 opening category, asked once per item by
+           whichever conversation needs it first; its request holds only the item text)
+  request  the call's keyword arguments as sent to the client wrapper (model, messages / input, temperature,
+           max_tokens, a call site's own seed, role,...; not the timeout), as canonical JSON. The seed the
+           wrapper adds (chat_send_seed) is not part of it: it comes from the conversation's stream anyway
+  n        the n-th call with this scope and request (a rewrite after a failed check repeats a request)
+What is recorded is what the client returned to llm_calls: for openai_compatible the reply after the wrapper's
+<think> handling (a retry inside the wrapper is not replayed as a call of its own, so the run summary's
+thinking_retry counts only appear in the recording run). An exception is recorded by its type name and message
+and replayed as ReplayedError (still an LLM error for the conversation's error path).</p>
+<p>Replay is strict: a call whose key is not in the file raises MissingRecording, never calls a provider.
+The file holds prompts and replies (catalogue text); it is an output of a run, not part of the repository.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="utils.llm_replay.MissingRecording" class="doc doc-heading">
+            <code>MissingRecording</code>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="RuntimeError">RuntimeError</span></code></p>
+
+
+
+        <p>Replay: no recorded response for this call (the request differs from the recording run).</p>
+
+
+
+
+
+
+
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="utils.llm_replay.ReplayedError" class="doc doc-heading">
+            <code>ReplayedError</code>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="RuntimeError">RuntimeError</span></code></p>
+
+
+
+        <p>Replay of a call that raised in the recording run.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_replay.jsonable" class="doc doc-heading">
+            <code class="highlight language-python">jsonable(obj)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>A client response (openai pydantic objects, SimpleNamespace, the local client's objects, numpy values) as
+plain JSON values.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_replay.request_hash" class="doc doc-heading">
+            <code class="highlight language-python">request_hash(kwargs)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Hash canonical request arguments, excluding timeout because it does not affect response content.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_replay.key_text" class="doc doc-heading">
+            <code class="highlight language-python">key_text(scope, digest, n)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Join conversation scope, request digest and occurrence index into a recording lookup key.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_replay.start" class="doc doc-heading">
+            <code class="highlight language-python">start(config)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Called by run_simulation: record (llm_record_file), replay (llm_replay_file) or neither.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_replay.active" class="doc doc-heading">
+            <code class="highlight language-python">active()</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return the current recording or replay mode from the process-wide recording state.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_replay.invoke" class="doc doc-heading">
+            <code class="highlight language-python">invoke(site, fn, kwargs)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>llm_calls._invoke with recording or replay.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_replay.note_template" class="doc doc-heading">
+            <code class="highlight language-python">note_template(group, index)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>J4: when recording, a line saying which template a conversation drew (site 'template', no request or
+response; its key never matches a call, so a replay ignores it).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_replay.finish" class="doc doc-heading">
+            <code class="highlight language-python">finish()</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>End of a run: the recording is rewritten in key order (one line per key, the first one kept), so it does
+not depend on the order in which threads finished.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_replay.sort_file" class="doc doc-heading">
+            <code class="highlight language-python">sort_file(path, drop_scopes=())</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Rewrite a recording in key order, without duplicate keys and without the scopes in drop_scopes; returns
+the dropped lines (a resume moves those of the conversations it reruns, utils.resume).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_replay.drop_scopes" class="doc doc-heading">
+            <code class="highlight language-python">drop_scopes(scopes)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>A resume while recording: the lines of the conversations that are run again are taken out of the recording
+(returned, for incomplete/), so each key is answered once. [] when not recording.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.llm_replay.replay_clients" class="doc doc-heading">
+            <code class="highlight language-python">replay_clients(config)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>(chat, embeddings) stand-ins for a replay run: no provider client, no local model. The embeddings stand-in
+takes a role exactly when the configured client would (a local model), so the requests hash the same.</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../js/base.js"></script>
+        <script src="../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

@@ -1,0 +1,1664 @@
+# Variant pools: written by the supplied phrase resources with profile_model and checked;
+# used at run time by utils/phrase_variants.py (B8). Do not edit by hand; see the meta file.
+bot_closing_failed:
+  buy:
+  - templates:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    - 11
+    - 12
+    - 13
+    - 14
+    - 15
+    variants:
+    - Sorry I couldn't find the right {item_noun} for you today.
+    - I wasn't able to find quite what you're after — I hope something good comes along.
+    - No luck with my picks this time. Thanks for your patience, and good luck finding something you like!
+    - I'm sorry we didn't find the right fit this time. Come back anytime.
+    - None of my picks suited you today. I hope you find a great {item_noun} soon.
+    - You've got clear taste, and none of my picks quite matched it this time — sorry about that.
+    - Didn't get there today — come back anytime and we'll try again!
+    - Looks like I struck out this time. Thanks for your patience!
+    - I couldn't quite land it this time. Hope you find something you like!
+    - Not my best showing today — sorry about that. Try again anytime!
+    - Apologies for missing the mark this time. Hope your next find is a winner!
+    - Thanks for your time — sorry I couldn't find a good match today.
+    - Sorry it wasn't a match today. Have a great rest of your day!
+    - I wish I'd found a good {item_noun} for you. Thanks for bearing with me.
+    - My picks missed the mark this time — I hope you find something you like soon.
+    - Sorry I missed the mark with my picks today. Hope you find a great {item_noun} soon.
+    - No luck finding the perfect match for you this time. Thanks for hanging in there!
+    - I couldn't quite hit the target with these suggestions. Best of luck out there!
+    - My picks didn't quite fit the bill today. Hope your next find is a keeper!
+    - Sorry I fell short on finding the right {item_noun}. Thanks for your patience.
+    - I wish I'd had better options to offer you today. Good luck with your search!
+    - Sorry it wasn't the right fit this time around. Thanks for giving me a shot.
+    - No dice on my end today. Hope you stumble upon something you really love soon.
+    - I couldn't quite land the right {item_noun} for you. Thanks for your time today.
+    - My suggestions missed the mark a bit this time. Hope you find something great!
+    - Sorry I couldn't find the perfect match in my lineup today. Keep your eyes open!
+    - It didn't work out on my side today. Hope you find a {item_noun} you adore soon.
+    - Sorry I fell a bit short with my picks. Thanks for staying with me to the end.
+    - I couldn't quite nail the right choice for you today. Good luck finding your next favorite!
+    - I hit a dead end with my picks today. Hope you find something you love!
+    - Sorry I couldn't connect the dots for you this time. Thanks for your patience!
+    - My suggestions just didn't click today. Hope your next find is a winner!
+    - I came up empty-handed on this one. Thanks for sticking with me!
+    - Not a single pick landed for you today. Hope you find a great {item_noun} soon!
+    - Sorry I couldn't find the right fit in my inventory. Have a lovely day!
+    - I drew a blank on my end today. Thanks for the patience, and good luck!
+    - My picks didn't quite resonate with you this time. Hope you find something special!
+    - Sorry I couldn't find a match that felt right. Thanks for your time today!
+    - I couldn't quite land the sweet spot for you. Hope your next find is great!
+    - It was a no-go on my side today. Thanks for bearing with me!
+    - My suggestions fell a bit flat this time. Hope you find something you really like!
+    - Sorry I couldn't find the perfect piece for you. Thanks for your patience!
+    - I couldn't quite hit the nail on the head today. Hope you find a great {item_noun}!
+    - My picks just didn't seem right for you. Thanks for giving it a try!
+  general:
+  - templates:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    - 11
+    - 12
+    - 13
+    - 14
+    - 15
+    variants:
+    - Sorry I couldn't find the right {item_noun} for you today.
+    - I wasn't able to find quite what you're after — I hope something good comes along.
+    - No luck with my picks this time. Thanks for your patience!
+    - I'm sorry we didn't find the right match this time. Come back anytime.
+    - None of my picks suited you today. I hope you find a great {item_noun} soon.
+    - You've got clear taste, and none of my picks quite matched it this time — sorry about that.
+    - Didn't get there today — come back anytime and we'll try again!
+    - Looks like I struck out this time. Thanks for your patience!
+    - I couldn't quite land it this time. Hope you find something you like!
+    - Not my best showing today — sorry about that. Try again anytime!
+    - Thanks for your time — sorry I couldn't find a good match today.
+    - That was a tricky brief. I hope you come across a great {item_noun} soon.
+    - Sorry it wasn't a match today. Have a great rest of your day!
+    - I wish I'd found a good {item_noun} for you. Thanks for bearing with me.
+    - My picks missed the mark this time — I hope you find something you like soon.
+    - Sorry I missed the mark on this one. Hope you find what you're looking for!
+    - No luck finding the perfect match today. Thanks for hanging in there!
+    - I couldn't quite nail the right fit. Thanks for your patience!
+    - Looks like I came up empty today. Hope your next search goes better!
+    - Sorry I didn't have the right pick for you. Have a good one!
+    - I couldn't find anything that clicked. Thanks for trying with me!
+    - Missed the target this time around. Hope you spot a great find soon!
+    - Nothing in my lineup fit the bill. Sorry about that, friend!
+    - I struggled to find a good match today. Thanks for your time!
+    - Didn't manage to hit the spot. Hope you find something you love!
+    - Sorry it wasn't the right fit today. Thanks for bearing with me!
+    - I couldn't quite land the right pick. Hope your luck changes soon!
+    - No winning ticket in my stack today. Thanks for giving it a shot!
+    - I fell short of finding the perfect one. Have a great day!
+    - Couldn't find a match that felt right. Thanks for your patience!
+  watch:
+  - templates:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    - 11
+    - 12
+    - 13
+    - 14
+    - 15
+    - 16
+    - 17
+    variants:
+    - I couldn't quite find the right {item_noun} for you today — sorry about that.
+    - No luck with my picks this time. I hope you find something great to watch tonight.
+    - I wasn't able to land the right pick today, but thanks for sticking with me.
+    - Sorry I couldn't find a good fit for you. Hope your next movie night is a good one!
+    - Not my best night for picks — I hope something good comes your way.
+    - I didn't get there this time. Thanks for your patience, and enjoy whatever you end up watching.
+    - You've got clear taste, and none of my picks quite matched it today.
+    - Sorry my picks didn't click today. Come back anytime for another round.
+    - That was a tough brief. I hope you find a great {item_noun} soon.
+    - I wish I'd found a good {item_noun} for you. Have a great evening anyway!
+    - Didn't get there today — come back anytime and we'll try again!
+    - Looks like I struck out this time. Thanks for your patience!
+    - I couldn't quite land it this time. Hope you find something you like!
+    - Not my best showing today — sorry about that. Try again anytime!
+    - Apologies for missing the mark this time. Hope your next pick is a winner!
+    - I'm sorry none of my picks suited you. Enjoy your next watch!
+    - Thanks for chatting films with me — sorry I couldn't find a good match today.
+    - My picks missed the mark this time. I hope your evening's viewing turns out great.
+    - Sorry I couldn't hit the mark with a {item_noun} today. Hope you find something you love.
+    - Missed the bullseye on this one, I'm afraid. Wishing you a fantastic viewing experience tonight.
+    - My picks just didn't click for you this time. Thanks for giving it a shot anyway!
+    - Didn't quite find the perfect {item_noun} for your taste today. Hope your evening is still a good one.
+    - Apologies for the empty hands on this one. I hope you stumble upon a gem soon.
+    - It wasn't my best day for recommendations, sorry about that. Enjoy whatever you choose to watch.
+    - No match found today, unfortunately. Thanks for your patience while we tried to find a fit.
+    - I couldn't quite nail the right vibe this time. Hope you have a lovely night in.
+    - Sorry my suggestions fell a bit flat for you. Wishing you a great time finding something else.
+    - Didn't get the pick right today, my apologies. Hope you enjoy your next movie night.
+    - My best shot missed the target this time. Thanks for hanging in there with me.
+    - Unable to find a perfect fit in my list today. I hope your evening is filled with great entertainment.
+    - Sorry I couldn't deliver the right {item_noun} this round. Wishing you a wonderful night ahead.
+    - My picks just didn't resonate with you today. Thanks for the chat and hope you find a hit.
+    - Didn't quite land the right suggestion for you. Sorry about that, and have a great evening!
+bot_short_followups:
+  buy:
+  - templates:
+    - 0
+    variants:
+    - Tell me more?
+    - Say more?
+    - Go on?
+    - What else?
+    - Share more?
+    - Elaborate on that?
+  - templates:
+    - 1
+    variants:
+    - Anything else you want?
+    - Any other preferences?
+    - Can you say more?
+    - What features matter most?
+  - templates:
+    - 2
+    variants:
+    - Go ahead
+    - Keep going
+    - Please continue
+    - I'm listening
+  - templates:
+    - 3
+    variants:
+    - Any more detail?
+    - Could you elaborate?
+    - Can you give more details?
+    - How about more specifics?
+  - templates:
+    - 4
+    variants:
+    - More details?
+    - Can you elaborate?
+    - Any more info?
+    - Give me details.
+    - What else to know?
+    - Could you specify?
+    - Need more specifics?
+    - Could you clarify?
+  - templates:
+    - 5
+    variants:
+    - Such as?
+    - What's a good example?
+    - Can you give one?
+    - What are some ideas?
+    - Give me an example.
+    - What might that be?
+    - What's an instance?
+    - Show me an example.
+    - What could it be?
+  - templates:
+    - 6
+    variants:
+    - Describe it more?
+    - What does it look like?
+    - Give me more detail?
+    - How about it specifically?
+    - Fill me in?
+    - What's it all about?
+    - More on that?
+  - templates:
+    - 7
+    variants:
+    - In what way?
+    - How exactly?
+    - Specifically, how?
+    - What's the detail?
+    - In what respect?
+    - Elaborate, please?
+  - templates:
+    - 8
+    variants:
+    - What else about it?
+    - What are the specifics?
+    - Give me more info
+    - Elaborate on the details
+    - Share more details please
+  - templates:
+    - 9
+    variants:
+    - Tell me more, please.
+    - Go on, tell me.
+    - What do you mean?
+  - templates:
+    - 10
+    variants:
+    - Anything else?
+    - Want to add more?
+    - Anything else in mind?
+    - Anything else of interest?
+  - templates:
+    - 11
+    variants:
+    - Go on, please.
+    - Keep talking, please.
+    - Please continue on.
+    - Keep going, please.
+    - Please keep talking.
+    - Go on further.
+    - Continue, please go on.
+    - Please carry on.
+    - Please proceed further.
+  - templates:
+    - 12
+    variants:
+    - A little more?
+    - More specifics please
+    - What are the details?
+    - More info please.
+    - Say a bit more.
+  - templates:
+    - 13
+    variants:
+    - Got it — what else?
+    - What else do you need?
+    - Any other details?
+    - Anything else to add?
+  - templates:
+    - 14
+    variants:
+    - What's the next detail?
+    - What else do you know?
+    - Fill me in, yeah?
+    - What's the rest of it?
+    - Keep going, please tell me.
+    - What other details do you have?
+  - templates:
+    - 15
+    variants:
+    - Expand on that.
+    - Give me more.
+    - Share more details.
+    - Go into detail.
+    - Add more info.
+  - templates:
+    - 16
+    variants:
+    - What else to note?
+    - Any other info?
+    - More to mention?
+    - Anything else worth it?
+    - Any other key points?
+  - templates:
+    - 17
+    variants:
+    - Tell me another detail.
+    - Any other details to add?
+    - Give me more info please.
+    - What’s one more detail?
+    - Any other specifics I need?
+    - Tell me something else too.
+    - What’s another key detail?
+    - Any other bits to share?
+  - templates:
+    - 18
+    variants:
+    - Keep describing it.
+    - Go on describing it.
+    - Describe it further.
+    - Keep going with that.
+    - Say more about it.
+    - Continue the description.
+    - Go on with it.
+  - templates:
+    - 19
+    variants:
+    - Can you expand on that?
+    - Tell me more about that.
+    - Could you go deeper?
+    - Give me more details.
+    - Expand on that a bit.
+    - What's the full picture?
+    - Can you elaborate on it?
+    - Need a bit more info.
+  - templates:
+    - 20
+    variants:
+    - What else comes to mind?
+    - Any other ideas?
+    - What else pops up?
+    - Anything else on your mind?
+    - What else do you see?
+    - Any other thoughts?
+    - Anything else you like?
+  - templates:
+    - 21
+    variants:
+    - Add one more detail?
+    - One more detail?
+    - Add another detail?
+    - Any extra info?
+    - One more thing?
+  - templates:
+    - 22
+    variants:
+    - Give me a clearer picture?
+    - Can you elaborate a bit?
+    - What exactly do you mean?
+    - Give me more specifics here.
+    - Help me understand the details.
+    - Could you clarify that for me?
+    - What are the key points?
+    - Paint a clearer picture, please.
+  - templates:
+    - 23
+    variants:
+    - More about the item?
+    - More details on it?
+    - More info on it?
+    - What's it like?
+    - Elaborate on the {item_noun}?
+    - More about it?
+  - templates:
+    - 24
+    variants:
+    - What else about the product?
+    - What details should I know?
+    - How does the {item_noun} look?
+    - Is there anything else to know?
+    - What features stand out here?
+    - Give me a bit more info.
+    - Anything else I should check?
+    - What makes this one special?
+  general:
+  - templates:
+    - 0
+    variants:
+    - Tell me more?
+    - Give me more details
+    - What else should I know
+    - Can you elaborate on that
+    - Could you explain further
+    - Tell me something more
+    - What are the specifics
+    - I need more info
+  - templates:
+    - 1
+    variants:
+    - What else?
+    - What else is there?
+    - Is there more?
+    - Anything else you know?
+    - What's the rest?
+    - Is that all?
+    - More about that?
+  - templates:
+    - 2
+    variants:
+    - Go on?
+    - I'm listening. Go ahead.
+    - Please, elaborate on that.
+    - Keep going, please.
+  - templates:
+    - 3
+    variants:
+    - Any more detail?
+    - Could you elaborate?
+    - Any other details?
+    - Clarify for me please?
+    - Can you be specific?
+  - templates:
+    - 4
+    variants:
+    - More details?
+    - Any more info?
+    - Give me more?
+    - More on that?
+    - Elaborate a bit?
+    - Say more?
+  - templates:
+    - 5
+    variants:
+    - Such as?
+    - What would that look like?
+    - Could you give an example?
+    - Like what specifically, then?
+    - Can you name a few?
+    - For instance, what?
+    - Give me a specific one.
+    - What are some examples?
+    - Such as what, exactly?
+  - templates:
+    - 6
+    variants:
+    - Describe it more?
+    - What does it look like?
+    - Can you elaborate?
+    - How would you describe it?
+    - Say a bit more?
+    - What exactly is it?
+  - templates:
+    - 7
+    variants:
+    - In what way?
+    - How exactly?
+    - Specifically how?
+    - How so?
+    - What way exactly?
+  - templates:
+    - 8
+    variants:
+    - What else about it?
+    - What else do you know?
+    - Give me more info.
+    - What can you say?
+    - Anything else to add?
+    - Fill me in.
+  - templates:
+    - 9
+    variants:
+    - Can you explain?
+  - templates:
+    - 10
+    variants:
+    - Anything else?
+    - Need more detail?
+    - Want more specifics?
+    - More details needed?
+    - Want further info?
+    - Need extra info?
+  - templates:
+    - 11
+    variants:
+    - Keep going.
+    - Go on then.
+    - Say a little more.
+    - Please continue speaking.
+    - I want to hear more.
+    - Keep the details coming.
+    - Let me hear more.
+  - templates:
+    - 12
+    variants:
+    - A little more?
+    - Fill me in, please.
+    - Share more details?
+    - Anything else worth knowing?
+  - templates:
+    - 13
+    variants:
+    - Got it — what else?
+    - Noted. Any other details?
+    - Okay, tell me more.
+    - Cool. What else matters?
+    - Got it. Anything else?
+    - Right. What else is there?
+    - Okay. What else should I know?
+  - templates:
+    - 14
+    variants:
+    - And?
+    - Give me specifics.
+    - Elaborate on that.
+    - Say more about it.
+    - How specific can you get?
+  - templates:
+    - 15
+    variants:
+    - Give me details.
+    - Expand on that.
+    - What else can you say?
+    - Go into detail.
+    - Share a bit more.
+  - templates:
+    - 16
+    variants:
+    - Any other details to know?
+    - Anything else worth mentioning?
+    - Is there more to say?
+    - What other info should I know?
+    - Any other things to note?
+    - Anything else I should know?
+    - Any other useful info?
+    - What else is important to know?
+  - templates:
+    - 17
+    variants:
+    - Tell me another detail.
+    - Give me more detail.
+    - Tell me one more thing.
+    - Add another specific detail.
+    - Please share another fact.
+    - Give me another clue.
+    - What's another key detail?
+    - Tell me something else.
+  - templates:
+    - 18
+    variants:
+    - Keep describing it.
+    - Go on, please.
+    - I need more detail.
+    - Continue the description.
+    - I'm still listening.
+  - templates:
+    - 19
+    variants:
+    - Can you expand on that?
+    - Tell me more about it.
+    - Give me more details please.
+    - Can you go into detail?
+    - What are the specifics here?
+    - Could you explain that further?
+  - templates:
+    - 20
+    variants:
+    - What else comes to mind?
+    - Any other ideas?
+    - What else do you think?
+    - Anything else pop up?
+    - Other thoughts you have?
+    - Any more come to you?
+    - Anything else on your mind?
+  - templates:
+    - 21
+    variants:
+    - Add one more detail?
+    - How about more info?
+    - Add more info?
+    - Need more specifics?
+    - Add another point?
+    - Elaborate a bit more?
+    - Add one more bit?
+  - templates:
+    - 22
+    variants:
+    - Give me a clearer picture?
+    - What exactly are you looking for?
+    - Could you be more specific?
+    - Help me understand better.
+  - templates:
+    - 23
+    variants:
+    - More about it?
+    - More on this?
+    - What are the details?
+    - More info, please
+free_bot_followups:
+  buy:
+  - templates:
+    - 0
+    variants:
+    - Could you tell me more about the {item_noun} you want?
+    - What are you hoping to find in the {item_noun}?
+    - Can you share a bit more about the {item_noun} you're after?
+    - Tell me a little more about what you need in a {item_noun}.
+    - What kind of {item_noun} are you looking for?
+    - How would you describe the ideal {item_noun} for you?
+    - What features matter most to you in this {item_noun}?
+    - Let me know what you're envisioning for the {item_noun}.
+    - What should I know about the {item_noun} you want?
+    - Give me a few more details on the {item_noun} you're seeking.
+    - What’s important to you when choosing a {item_noun}?
+    - Can you elaborate on your preferences for the {item_noun}?
+    - What makes the perfect {item_noun} for your needs?
+  - templates:
+    - 1
+    variants:
+    - Sure. Can you fill me in on what specific features you want in that {item_noun}?
+    - Okay. What are the key details you're hoping to see in your new {item_noun}?
+    - Got it. What particular characteristics should the {item_noun} have for you?
+    - Alright. Could you describe the type of {item_noun} you're envisioning?
+    - Sure thing. What specific qualities are important to you in a {item_noun}?
+    - Okay. What are you hoping the {item_noun} will offer you?
+    - Got it. What specific elements are you looking for in that {item_noun}?
+    - Alright. Can you tell me more about the kind of {item_noun} you need?
+    - Sure. What particular aspects of the {item_noun} are you focused on?
+  - templates:
+    - 2
+    variants:
+    - Could you describe the {item_noun} you have in mind a bit more?
+    - Can you tell me a bit more about the {item_noun} you're looking for?
+    - I'd love to hear more details about the {item_noun} you're after.
+    - Could you share a few more specifics regarding the {item_noun} you want?
+    - What kind of details do you have in mind for the {item_noun}?
+    - Tell me a little more about what you envision for the {item_noun}.
+    - What characteristics are important to you for the {item_noun}?
+    - Can you give me a clearer picture of the {item_noun} you're seeking?
+    - What are the key elements you're hoping for in the {item_noun}?
+    - Could you elaborate on the {item_noun} you have in mind a bit?
+    - What details can you share about the {item_noun} you're interested in?
+    - I'd like to know more about the {item_noun} you're thinking of.
+  - templates:
+    - 3
+    variants:
+    - Sure, that works. Can you tell me a bit more?
+    - Thanks, that helps. Could you give me some more info?
+    - Nice, thanks. Do you have any other details to share?
+    - Cool, that's useful. Can you expand on that a little?
+    - Got it, thanks. Could you fill me in on more specifics?
+    - Sounds good. Can you walk me through a few more points?
+    - Appreciate that. Could you add a bit more context here?
+    - Thanks for the help. Can you go into a bit more depth?
+    - That's helpful. Do you mind sharing a few more details?
+    - Great, thanks. Could you clarify a few more things?
+    - Perfect, that helps. Can you provide some extra info?
+    - Thanks, that's a start. Could you elaborate a little more?
+  - templates:
+    - 4
+    variants:
+    - Tell me more about what you're hoping to find.
+    - Give me a bit more info on your ideal {item_noun}.
+    - How would you describe the perfect {item_noun} for you?
+    - What does your dream {item_noun} look like to you?
+    - What details can you share about your {item_noun} goals?
+    - Describe the kind of {item_noun} you're aiming for.
+  - templates:
+    - 5
+    variants:
+    - Help me understand what you're after. Any more details?
+    - Can you give me a bit more context about what you're looking for?
+    - Tell me a little more about the specifics you have in mind.
+    - I'd love to know more about the details you're aiming for.
+    - Could you share a few more pointers on what you need?
+    - Let me know what specific features matter most to you.
+    - Please fill me in on the finer points of your request.
+    - I'm curious to hear more about the exact requirements you have.
+    - Can you elaborate a bit on what you're hoping to find?
+    - What other details can you provide to guide me better?
+    - Help me out by sharing more about your specific needs.
+    - What additional info can you give me to get a clearer picture?
+  - templates:
+    - 6
+    variants:
+    - Can you paint a clearer picture of what you're looking for?
+    - Could you give me a bit more detail on what you're after?
+    - Tell me a little more about what you have in mind.
+    - Help me get a better sense of what you need.
+    - Can you fill me in on the specifics you're chasing?
+    - Give me a rundown of what you're hoping to find.
+    - What kind of vibe are you going for with this?
+    - Let me know what details matter most to you here.
+    - Share a bit more about your ideal outcome.
+    - What are the key things you want this to have?
+    - Paint a picture for me of what you're envisioning.
+  - templates:
+    - 7
+    variants:
+    - Help me understand what you're looking for in a {item_noun} so I can be precise.
+    - Could you walk me through what you want in a {item_noun} so I can get it right?
+    - Give me a bit more detail on the {item_noun} so I can nail the recommendation.
+    - What specific features matter most to you in a {item_noun}?
+    - Share a few key details about the {item_noun} you need so I can help.
+    - What makes a {item_noun} the right one for you in this case?
+    - Tell me what you really want from a {item_noun} so I don't miss the mark.
+    - What should I prioritize when picking out a {item_noun} for you?
+    - Help me zero in on the perfect {item_noun} by sharing your top preferences.
+    - What are the must-haves for you when it comes to a {item_noun}?
+    - Give me a clearer picture of the {item_noun} you need so I can assist better.
+  - templates:
+    - 8
+    variants:
+    - What else comes to mind when you picture the right {item_noun}?
+    - What other details pop into your head when you visualize the perfect {item_noun}?
+    - What are some other features that stand out when you imagine the ideal {item_noun}?
+    - Can you think of any other elements that define the {item_noun} you're looking for?
+    - What else does your mind focus on when you picture the {item_noun} that fits you best?
+    - Are there any other qualities that come to mind when you envision the right {item_noun}?
+    - What other aspects catch your eye when you think about the {item_noun} you need?
+    - Do any other specific traits come to mind when you imagine the {item_noun} you want?
+    - What else do you notice in your mind's eye when picturing the ideal {item_noun}?
+    - What other characteristics seem important when you picture the {item_noun} you're after?
+    - Do any other components come to mind when you visualize the {item_noun} that suits you?
+    - What else feels essential to you when you imagine the {item_noun} you are seeking?
+  - templates:
+    - 9
+    variants:
+    - How do you know when a {item_noun} feels like the perfect fit?
+    - What qualities make a {item_noun} feel like exactly what you're looking for?
+    - What makes a {item_noun} feel like the right match in your eyes?
+    - How do you decide if a {item_noun} is the right pick for you?
+    - What aspects of a {item_noun} make it feel like the right decision?
+    - What makes a {item_noun} feel like it was made just for you?
+  - templates:
+    - 10
+    variants:
+    - Give me one more detail and I think I can nail it.
+    - Share one extra detail and I feel like I can really pinpoint it.
+    - Drop one more hint and I think I can get this just right for you.
+    - Tell me one more thing and I’m pretty confident I can lock it in.
+    - Give me one additional clue and I believe I can find exactly what fits.
+    - Add one more detail to the mix and I think I can really nail the target.
+    - Share one specific point and I feel I can figure out the perfect match.
+    - Provide one more piece of info and I think I can zero in on it.
+    - Mention one extra thing and I’m sure I can identify the right one.
+    - Give me one last detail and I think I can make this work perfectly.
+    - Drop one more thought and I feel like I can pinpoint the exact item.
+    - Tell me one more thing and I believe I can get this spot on.
+    - Share one final detail and I think I can really hit the mark.
+  - templates:
+    - 11
+    variants:
+    - Could you add another detail about the {item_noun} you're imagining?
+    - What else comes to mind regarding the {item_noun}?
+    - Tell me a bit more about the {item_noun} you're picturing.
+    - Is there any specific detail about the {item_noun} you want to share?
+    - Could you paint a clearer picture of the {item_noun} for me?
+    - What kind of vibe are you going for with the {item_noun}?
+    - What stands out most about the {item_noun} in your head?
+    - Share another thought you have about the {item_noun}.
+    - What features matter most to you for this {item_noun}?
+    - How would you describe the {item_noun} you're looking for?
+    - What makes the {item_noun} in your mind stand out?
+    - Give me a little more info on the {item_noun} you're imagining.
+    - What is another characteristic of the {item_noun} you want?
+  - templates:
+    - 12
+    variants:
+    - What other details should the {item_noun} have?
+    - What specific features should the {item_noun} offer?
+    - What kind of details are you looking for in the {item_noun}?
+    - What particular aspects should the {item_noun} include?
+    - What details matter most to you for the {item_noun}?
+    - What should we keep in mind for the {item_noun}?
+    - What characteristics do you want the {item_noun} to have?
+    - What specific qualities should the {item_noun} possess?
+    - What elements should define the {item_noun} for you?
+    - What details should we prioritize for the {item_noun}?
+    - What should the {item_noun} specifically include?
+  - templates:
+    - 13
+    variants:
+    - Say a bit more about the {item_noun} you're hoping to buy.
+    - Tell me a little more about the {item_noun} you have in mind.
+    - Could you share some details about the {item_noun} you're after?
+    - What are you looking for specifically in a {item_noun}?
+    - Give me a bit more info on the {item_noun} you want to buy.
+    - How would you describe the {item_noun} you're hoping to find?
+    - Can you tell me a bit more about the {item_noun} you're targeting?
+    - What features are important to you for the {item_noun}?
+    - Help me understand the {item_noun} you're aiming to purchase.
+    - What kind of {item_noun} are you envisioning for yourself?
+    - Fill me in on the {item_noun} you're planning to get.
+    - What details can you give me about the {item_noun} you need?
+    - Let me know more about the {item_noun} you're searching for.
+  general:
+  - templates:
+    - 0
+    variants:
+    - Could you tell me more about the {item_noun} you want?
+    - Can you give me a bit more detail on the {item_noun} you're looking for?
+    - What specific features are you hoping to find in your {item_noun}?
+    - Tell me a little more about what you need from a {item_noun}.
+    - What are the main things you want in a {item_noun}?
+    - Could you describe the {item_noun} you have in mind a bit more?
+    - What kind of {item_noun} are you hoping to come across?
+    - What details can you share about the {item_noun} you want?
+    - How would you describe the {item_noun} you're searching for?
+    - What specific aspects of a {item_noun} matter most to you?
+    - Can you clarify what you're looking for in a {item_noun}?
+    - What do you envision when you think of the {item_noun} you need?
+    - What particular qualities are you seeking in your {item_noun}?
+  - templates:
+    - 1
+    variants:
+    - Sure thing. Can you tell me a bit more about what you need in a {item_noun}?
+    - Got it. Could you share a few more details about the {item_noun} you have in mind?
+    - Understood. What specific traits are important to you when looking for a {item_noun}?
+    - No problem. How can you describe the {item_noun} you're hoping to find?
+    - I see. Could you elaborate on what you're looking for in terms of a {item_noun}?
+    - Thanks. What are the key aspects you'd like to see in a {item_noun}?
+    - Okay, sure. What details can you give me about the {item_noun} you need?
+    - Great. What specific requirements do you have for a {item_noun}?
+    - Sure. Can you walk me through what you're envisioning for a {item_noun}?
+    - Okay. What makes the {item_noun} you're searching for special to you?
+  - templates:
+    - 2
+    variants:
+    - Can you give me a little more info on the {item_noun} you're looking for?
+    - What are some key details about the {item_noun} you're hoping to find?
+    - Could you paint a clearer picture of the {item_noun} you want?
+    - Help me understand better what you envision for the {item_noun}.
+    - What specifically makes the {item_noun} you want stand out to you?
+    - What are the main characteristics you're looking for in a {item_noun}?
+    - What details can you share about the ideal {item_noun} for you?
+    - How would you describe the {item_noun} you are searching for?
+  - templates:
+    - 3
+    variants:
+    - Thanks, that's a start. Could you give me a bit more detail on that?
+    - Cool, thanks. Could you break it down a little further for me?
+    - That's useful. Can you share a bit more about your specific needs?
+    - Thanks for that. Could you add a few more details to help me out?
+    - Good to hear. Can you get a bit more specific about what you want?
+    - That helps a lot. I'd really like to know more about the details.
+    - Thanks for the info. Could you elaborate a touch more on that point?
+    - Thanks, that clarifies things. Could you fill me in a bit more?
+    - That's a good start. Can you tell me a little more about it?
+  - templates:
+    - 4
+    variants:
+    - What else can you tell me about what you have in mind?
+    - Could you share a bit more about what you're looking for in a {item_noun}?
+    - Tell me a little more about your ideal {item_noun} and what it should do.
+    - What are the main things you need from a {item_noun} to make it work for you?
+    - How would you describe the perfect {item_noun} for your needs?
+    - Are there any particular aspects of a {item_noun} that are important to you?
+    - What kind of experience are you hoping for with a new {item_noun}?
+    - Can you give me more details on what you envision for this {item_noun}?
+    - What makes a {item_noun} a good fit for you in your mind?
+    - What are the key elements you want included in the {item_noun} you're seeking?
+    - Let me know more about the specifics you have in mind for this {item_noun}.
+  - templates:
+    - 5
+    variants:
+    - Help me understand what you're after. Any more details?
+    - Tell me a bit more about what you're looking for.
+    - I'd love to know more about your preferences.
+    - Can you share some extra details on what you need?
+    - What specific features are important to you?
+    - Give me a clearer picture of what you want.
+    - What are the key things you're hoping to find?
+    - Let me know what matters most to you in this search.
+    - What kind of experience are you hoping to get?
+    - Could you elaborate on what you're after?
+    - What should I keep in mind as I look for you?
+  - templates:
+    - 6
+    variants:
+    - Can you paint a clearer picture of what you're looking for?
+    - Could you help me get a better sense of what you're after?
+    - Tell me a bit more about what you have in mind for the {item_noun}.
+    - What does the perfect {item_noun} look like to you?
+    - Can you give me a clearer idea of what you're searching for?
+    - Help me understand exactly what you're hoping to find.
+    - What are the key things that matter most to you in a {item_noun}?
+    - I'd love to know more about what you're envisioning.
+    - What specific details can you share about your ideal {item_noun}?
+    - Can you walk me through what you're actually looking for?
+    - What should I be paying attention to when we hunt for this {item_noun}?
+  - templates:
+    - 7
+    variants:
+    - What do you need in a {item_noun}? Let's get this exactly right.
+    - Help me understand what you're after in a {item_noun}.
+    - Walk me through what you want in a {item_noun} so I can spot it.
+    - What features are key for your {item_noun}? Let's get it right.
+    - Tell me about the {item_noun} you're looking for so I can pinpoint it.
+    - Let's talk through the {item_noun} details so I can get this spot on.
+  - templates:
+    - 8
+    variants:
+    - What else comes to mind when you picture the right {item_noun}?
+    - What other details pop into your head when you imagine the perfect {item_noun}?
+    - Tell me more about what you envision for the ideal {item_noun}.
+    - What comes to mind when you picture the {item_noun} you're looking for?
+    - What features stand out to you when you think of the right {item_noun}?
+    - What aspects are important to you when you visualize the correct {item_noun}?
+    - What do you hope to see in a {item_noun} that fits your style?
+    - What makes a {item_noun} feel just right to you in your mind's eye?
+    - What specific traits come to mind when you dream up your ideal {item_noun}?
+    - What elements do you picture when thinking about the {item_noun} you want?
+    - What kind of details matter most when you imagine your next {item_noun}?
+  - templates:
+    - 9
+    variants:
+    - What features matter most to you when choosing a {item_noun}?
+    - What makes a {item_noun} a keeper in your experience?
+    - Which aspects of a {item_noun} are non-negotiable for you?
+    - What do you look for first in a {item_noun}?
+    - What criteria do you use to judge a {item_noun}?
+    - What elements are essential in your ideal {item_noun}?
+    - How would you define a great {item_noun} for yourself?
+    - What do you value most in a {item_noun}?
+  - templates:
+    - 10
+    variants:
+    - Give me one more detail and I think I can nail it.
+    - Drop one more detail and I'm sure I can nail it.
+    - Tell me one extra thing and I think I'll get it exactly right.
+    - Share one more detail and I feel like I can lock it down.
+    - Give me one more piece of info and I'm confident I can pin it.
+    - Add one more detail and I think I can hit the mark perfectly.
+    - Throw one more detail at me and I think I can figure this out.
+    - Offer one more detail and I'm betting I can zero in on it.
+    - Mention one more thing and I feel like I can crack the code.
+    - Provide one more detail and I'm almost certain I can nail this.
+    - Share one more tidbit and I think I can spot the winner.
+    - Give me one more hint and I'm sure I can dial it in.
+  - templates:
+    - 11
+    variants:
+    - Could you add another detail about the {item_noun} you're imagining?
+    - What’s one particular aspect of the {item_noun} you’re visualizing?
+    - Could you point out a distinct trait of the {item_noun} you’re picturing?
+    - Is there a unique quality of the {item_noun} that stands out to you?
+    - What specific detail about the {item_noun} are you focusing on?
+    - Could you highlight a particular element of the {item_noun} you’re thinking of?
+    - What’s a notable characteristic of the {item_noun} in your imagination?
+    - Can you describe a specific attribute of the {item_noun} you’re envisioning?
+    - What particular feature of the {item_noun} comes to mind for you?
+    - Could you mention a distinct detail about the {item_noun} you’re considering?
+    - What specific aspect of the {item_noun} do you feel is most important?
+    - Can you identify a unique point about the {item_noun} you’re having in thought?
+  - templates:
+    - 12
+    variants:
+    - What other qualities are a must for the {item_noun}?
+    - What other characteristics should the {item_noun} have?
+    - Are there any other specific features you want the {item_noun} to have?
+    - What else needs to be included in the {item_noun} for it to work for you?
+    - Do you have any other requirements for the {item_noun}?
+    - What additional details matter most to you regarding the {item_noun}?
+    - What other aspects of the {item_noun} are important to you?
+    - Tell me more about what you need the {item_noun} to offer.
+    - Are there other traits you're looking for in the {item_noun}?
+    - What other specs should the {item_noun} meet?
+    - What other elements are crucial for the {item_noun}?
+    - What else should I look for when finding the {item_noun}?
+free_bot_followups_after_rec:
+  buy:
+  - templates:
+    - 0
+    variants:
+    - Any other details that might help me narrow it down?
+    - Is there anything else you can share to help me zero in on the right {item_noun}?
+    - What else could you tell me that would help me narrow the search for a {item_noun}?
+    - Could you give me a bit more detail to help me find the ideal {item_noun} for you?
+    - What other factors should I consider to make sure I pick the right {item_noun}?
+    - Is there any additional info that would help me pinpoint the best {item_noun}?
+    - What else is important to you that I should know to find the right {item_noun}?
+    - Tell me a little more about what you're looking for to help me sort out the {item_noun} options.
+    - Any other details you can add to help me figure out which {item_noun} fits you best?
+    - What other considerations might help me narrow down the choices for a {item_noun}?
+    - What else can you tell me to help me get a better sense of the {item_noun} you need?
+  - templates:
+    - 1
+    variants:
+    - Thanks, let's refine it a little more. What else should this {item_noun} be like?
+    - Okay, let's dial it in. What specific vibe are you looking for in this {item_noun}?
+    - Got it. Let’s narrow down the search. What key features should this {item_noun} have?
+    - Okay, let's refine the search. What are the must-haves for this {item_noun}?
+    - Let's try again with a bit more focus. What specific traits define the ideal {item_noun} for you?
+    - Alright, let's fine-tune it. What particular qualities are important for this {item_noun}?
+    - Let's get more precise. What distinct attributes are you seeking in this {item_noun}?
+  - templates:
+    - 2
+    variants:
+    - Thanks for helping narrow it down. Can you give me more details?
+    - Thanks for the help so far. What are the specifics?
+    - Thanks for the input. Can you fill in the gaps?
+    - Appreciate the direction. What are the finer points?
+    - Thanks for the help. Could you elaborate a bit?
+    - Thanks for the assist. Can you break it down further?
+  - templates:
+    - 3
+    variants:
+    - What's been missing from the options so far?
+    - What felt off about the stuff we've looked at so far?
+    - Is there something you've been hoping for that I haven't hit yet?
+    - What do you feel is lacking in the choices I've made so far?
+    - Can you tell me what hasn't quite clicked with the earlier ideas?
+    - What have you been looking for that we haven't come across yet?
+    - What haven't we covered yet that you think is important?
+    - What do you wish we had tried instead of what's been suggested?
+    - What's the gap you see in the options we've discussed so far?
+    - What hasn't been on the radar yet that you really want?
+    - What have you been missing from all the stuff we've gone through?
+  - templates:
+    - 4
+    variants:
+    - Let's refine and try again. Could you tell me a bit more?
+    - Let's tweak this a bit. What else should I know?
+    - We can try again. Give me a little more info.
+    - Let's adjust the search. Tell me a bit more.
+    - How about we refine it? Share some details.
+    - Let's mix things up. What should I consider?
+    - We can restart. What are your main thoughts?
+    - Let's get closer. What do you prefer?
+    - We can adjust again. What should I look for?
+    - Let's pivot. What are you hoping to find?
+    - We can try a different angle. Tell me more.
+    - Let's narrow it down. What stands out to you?
+    - We can rework this. What should I focus on?
+  general:
+  - templates:
+    - 0
+    variants:
+    - Any other details that might help me narrow it down?
+    - What other details can you share to help me zero in on it?
+    - Can you tell me more so I can find the perfect {item_noun} for you?
+    - Any extra info that would help me narrow this down for you?
+    - What else should I know to help me pinpoint the right one?
+    - Tell me a bit more so I can give you better suggestions.
+    - What other preferences do you have that I should keep in mind?
+    - Can you give me more context so I can find the best fit?
+    - What else can you tell me to help me sort through the options?
+    - Let me know if there's anything else important to your search.
+  - templates:
+    - 1
+    variants:
+    - Thanks, let's refine it a little more. What else should this {item_noun} be like?
+    - No problem. What specific features should this {item_noun} include?
+    - Got it. What else is important for this {item_noun} to possess?
+    - Alright. Tell me more about what this {item_noun} needs to feel like.
+    - Sure. What other details should we consider for this {item_noun}?
+    - Okay. What additional aspects should this {item_noun} focus on?
+    - Fine. What other traits should define this {item_noun} for you?
+    - Sounds good. What other requirements does this {item_noun} need to meet?
+  - templates:
+    - 2
+    variants:
+    - Thanks for helping narrow it down. Can you give me more details?
+    - That helps. Tell me a bit more about it.
+    - Appreciate the narrowing down. What else can you share?
+    - Thanks for sorting that out. Give me more specifics.
+    - Good start. Can you elaborate on the details?
+    - Thanks for filtering it down. What's the full picture?
+  - templates:
+    - 3
+    variants:
+    - What's been missing from the options so far?
+    - What have the {item_noun} suggestions lacked up to now?
+    - Which element has been absent from the {item_noun} picks so far?
+    - What's the common thing missing from these {item_noun} ideas?
+    - How do the {item_noun} options fall short of what you want?
+    - What feature have the {item_noun} candidates been missing?
+    - What's the gap in the {item_noun} recommendations so far?
+    - What have the {item_noun} suggestions failed to offer you?
+    - Which aspect is lacking in the {item_noun} choices presented?
+    - What has been left out of the {item_noun} list thus far?
+    - What do the {item_noun} picks not have that you need?
+    - What's the missing piece in the {item_noun} offers so far?
+  - templates:
+    - 4
+    variants:
+    - Let's refine and try again. Could you tell me a bit more?
+    - No worries at all. Help me out a bit more so I can nail this {item_noun} for you?
+    - Let's tweak that. Tell me a little more about what you're looking for?
+    - Got it. Let's adjust the search. What else should I know about this {item_noun}?
+    - Okay, let's try a different angle. Share a bit more detail with me?
+    - No problem. Help me refine the search by giving me more info on this {item_noun}.
+    - Let's take another shot at it. What specific details can you add about this {item_noun}?
+    - Understood. Let's zoom in on your needs. Tell me more about this {item_noun}?
+    - Let's reset and look closer. What's important to you regarding this {item_noun}?
+    - Sure thing. Let's narrow it down. What extra details can you give me about this {item_noun}?
+    - Okay, let's change course. Help me understand this {item_noun} better by sharing more?
+free_user_nothing_more:
+  buy:
+  - templates:
+    - 0
+    - 1
+    - 2
+    - 3
+    variants:
+    - That's pretty much everything.
+    - I think I've covered what I'm after.
+    - Nothing else to add, really.
+    - That's all I've got for now.
+    - That's about all I need for now.
+    - I believe that covers everything I need.
+    - No more details to add at this point.
+    - That's the full extent of my needs.
+    - I'm good with what I've said so far.
+    - Nothing further to contribute, really.
+    - That wraps up my list completely.
+    - I think that's everything I'm looking for.
+    - No additional requests on my end.
+    - That's all I have to say on the matter.
+    - I'm set with my current requirements.
+    - Nothing else comes to mind right now.
+    - That concludes my shopping list.
+    - I don't have anything more to add.
+    - That's all I've got to say today.
+    - I think I've got everything I need.
+    - That's all I'm looking for right now.
+    - No other requirements on my end.
+    - I'm done stating my preferences.
+    - That covers all my needs fully.
+    - I've said all I have to say.
+    - Nothing more to mention at this stage.
+    - That's the complete picture for me.
+    - I have no further additions.
+    - That's all I'm requesting today.
+    - I'm finished with my details.
+    - Nothing else to bring up here.
+    - That's all I require at the moment.
+    - I've covered all my bases.
+    - No more input from me now.
+  general:
+  - templates:
+    - 0
+    - 1
+    - 2
+    - 3
+    variants:
+    - That's pretty much everything.
+    - I think I've covered what I'm after.
+    - Nothing else to add, really.
+    - That's all I've got for now.
+    - I don't think there's anything else.
+    - That covers everything on my mind.
+    - I'm all set with my requests.
+    - There's nothing more to mention.
+    - I've said all I need to say.
+    - That's the full extent of it.
+    - I don't have anything additional.
+    - I'm good where I am.
+    - That's everything I've got.
+    - No further details from me.
+    - I've got nothing else to say.
+    - That's the end of my list.
+    - I don't have any other thoughts.
+    - That's all the info I have.
+    - Between us, that's the whole thing.
+    - I think I've got it all down.
+    - Nothing else comes to mind.
+    - That's as much as I can give you.
+    - I'm done thinking about it.
+    - That's the lot from my side.
+    - I don't have anything to tack on.
+    - That's the complete picture for me.
+    - No more info on my end.
+    - I think that wraps it up.
+    - That's all I've got in mind.
+    - Nothing more to report.
+    - That's my final input.
+    - I'm good on the details.
+  listen:
+  - templates:
+    - 0
+    - 1
+    - 2
+    - 3
+    variants:
+    - That's pretty much everything.
+    - I think I've covered what I'm after.
+    - Nothing else to add, really.
+    - That's all I've got for now.
+    - I'm pretty much done, thanks.
+    - That covers it all, I think.
+    - I don't have anything else to say.
+    - I'm good to go from here.
+    - That's the extent of it for me.
+    - I've said all I need to say.
+    - Nothing more on my end.
+    - I'm all set with that.
+    - That's all I have to offer.
+    - I'm not adding anything more.
+    - That's all I've got to share.
+    - I'm done with the details.
+    - That wraps it up for me.
+    - I've covered everything I wanted to.
+    - That's about it for me.
+    - I think that's the full picture.
+    - Nothing else comes to mind.
+    - I've laid it all out.
+    - That's the lot, really.
+    - I'm out of details.
+    - That's all there is to it.
+    - I don't have more to say.
+    - That's my full list.
+    - I'm good with what I've said.
+    - Nothing further from me.
+    - I've given you the rundown.
+    - That's all I have.
+  watch:
+  - templates:
+    - 0
+    - 1
+    - 2
+    - 3
+    variants:
+    - That's pretty much everything.
+    - I think I've covered what I'm after.
+    - Nothing else to add, really.
+    - That's all I've got for now.
+    - I think that's all I have to say.
+    - Nothing more to contribute on my end.
+    - I'm good with what I've already shared.
+    - That pretty much sums it up for me.
+    - I've got nothing else to add right now.
+    - I think I've said everything needed.
+    - That's the full extent of my preferences.
+    - I don't have any other details to share.
+    - I'm set with what I've mentioned so far.
+    - That's all I've got on that front.
+    - I think I've covered all my bases.
+    - No additional info from my side.
+    - I'm done stating my requirements.
+    - That's basically everything I care about.
+    - I've said it all, I think.
+    - I think I've hit all the key points.
+    - That's about it from my side.
+    - I've got nothing further to offer.
+    - That covers everything I'm looking for.
+    - I'm all set with my list of wants.
+    - That's the full picture, really.
+    - I've expressed everything I need to.
+    - There's nothing else I can contribute.
+    - I've laid out my full preferences.
+    - That's all I have to say on the matter.
+    - I've got nothing more to throw in.
+    - That's the complete picture for me.
+    - I've said all there is to say.
+    - Nothing else comes to mind, honestly.
+opening_questions:
+  buy:
+  - templates:
+    - 0
+    variants:
+    - What are you shopping for today?
+    - What are you looking for today?
+    - What can I help you find?
+    - What are you in the mood for?
+    - What's on your mind for shopping?
+    - What are you hunting for?
+    - What do you need to grab?
+    - What are you after today?
+    - What are you hoping to pick up?
+    - What are you searching for?
+    - What are you aiming to buy?
+  - templates:
+    - 1
+    variants:
+    - Looking for anything in particular to buy?
+    - What are you hoping to pick up while you're here?
+    - Got anything particular in mind for your purchase?
+    - What are you looking to grab during your visit?
+    - Is there a specific item you're trying to locate?
+    - What's on your mind when it comes to shopping today?
+    - Are you searching for a specific thing to buy?
+    - What are you hoping to take home with you today?
+    - Is there a certain product you're after right now?
+  - templates:
+    - 2
+    variants:
+    - What can I help you find to buy today?
+    - What are you looking to pick up today?
+    - What's on your shopping list for today?
+    - What kind of thing do you need to buy?
+    - Tell me what you're in the mood to purchase.
+    - What are you aiming to get your hands on?
+    - What can I help you locate for purchase?
+    - Is there a particular product you want to find?
+    - What are you planning to shop for right now?
+  - templates:
+    - 3
+    variants:
+    - What brings you shopping today?
+    - What's on your mind for your next purchase?
+    - What kind of thing are you hoping to find?
+    - What are you out here in search of today?
+    - What's the goal for your shopping trip today?
+    - What are you hoping to bring home with you?
+    - What's the main thing you need to grab today?
+    - What are you setting out to get today?
+    - What's on your list to find today?
+  - templates:
+    - 4
+    variants:
+    - Is there something you'd like to pick up today?
+    - What are you in the mood to grab today?
+    - What's on your list to shop for?
+    - What item are you looking to find today?
+    - What's your target for today's shopping run?
+    - What do you want to pick up today?
+    - What's the thing you need to get today?
+    - What are you aiming to purchase today?
+    - What are you hoping to buy today?
+    - What's the goal for your shopping today?
+  - templates:
+    - 5
+    variants:
+    - What are you hoping to buy?
+    - So, what are you looking to pick up today?
+    - Tell me, what are you hoping to get your hands on?
+    - What kind of thing are you in the market for right now?
+    - What are you aiming to grab from the shop?
+    - What are you trying to find for yourself?
+    - What are you out to buy this time around?
+    - What are you after with this shopping trip?
+    - What are you hoping to walk out with?
+  general:
+  - templates:
+    - 0
+    variants:
+    - What are you looking for today?
+    - What are you hunting for today?
+    - What's on your mind for a pick?
+    - What kind of thing do you need?
+    - What are you trying to find right now?
+    - What are you in the market for?
+    - What are you hoping to discover?
+    - What are you searching for today?
+    - What do you have in mind to grab?
+    - What are you looking to get your hands on?
+    - What's the item you're after today?
+  - templates:
+    - 1
+    variants:
+    - What can I help you find?
+    - What do you need help locating?
+    - What are you searching for right now?
+    - What item are you after today?
+    - What can I assist you with finding?
+  - templates:
+    - 2
+    variants:
+    - What are you looking for?
+    - What do you need help finding?
+    - What can I help you locate?
+    - What are you hoping to find?
+    - What do you want to find?
+    - What can I help you discover?
+    - What can I help you hunt down?
+    - What do you need to find?
+  - templates:
+    - 3
+    variants:
+    - What are you trying to get?
+    - What are you after?
+    - What can I do for you today?
+    - What are you searching for?
+    - What do you need right now?
+  - templates:
+    - 4
+    variants:
+    - What brings you here today?
+    - What are you hoping to find today?
+    - What kind of thing are you looking for right now?
+    - What's on your mind that you need help finding?
+    - What are you in the market for at the moment?
+    - What are you searching for in terms of a new addition?
+    - What's the specific thing you're trying to locate?
+    - What are you hoping to come across while you're here?
+    - What kind of thing do you want to pick up today?
+  listen:
+  - templates:
+    - 0
+    variants:
+    - What would you like to listen to?
+    - What are you in the mood to hear?
+    - Tell me what kind of sound you're craving.
+    - What's on your mind for some audio?
+    - What vibe are you looking to capture right now?
+    - What should we queue up for you?
+    - What's the atmosphere you want to set?
+    - What are you hoping to tune into today?
+    - What's calling out to your ears right now?
+    - What sort of soundtrack fits your day?
+    - What's the first thing you want to hear?
+  - templates:
+    - 1
+    variants:
+    - Want to find some tunes to enjoy?
+    - Ready to pick out some tracks for yourself?
+    - Feeling like hearing some new audio?
+    - Up for selecting some sounds to listen to?
+    - Do you want to browse for some fresh tracks?
+    - Are you in the zone for some new listening?
+    - Would you like to discover some great tracks?
+    - Want to dig up some songs for your ears?
+    - Feel like choosing some audio to play?
+  - templates:
+    - 2
+    variants:
+    - What are you hoping to listen to today?
+    - What are you in the mood for today?
+    - What kind of vibe are you going for?
+    - What are you hoping to hear today?
+    - What are you looking for to listen to?
+    - What are you feeling like listening to?
+    - What are you hoping to put on today?
+    - What are you aiming to listen to?
+    - What are you wanting to hear today?
+    - What are you hoping to check out?
+  - templates:
+    - 3
+    variants:
+    - Got something in mind to listen to?
+    - Any specific vibe you're looking for?
+    - What's on your mind for some music?
+    - Got any preferences for what to play?
+    - What kind of sound are you in the mood for?
+    - Is there a particular style you want?
+    - Any ideas for your next track?
+    - What's the mood you're aiming for?
+    - Got a direction you want to go with the music?
+  - templates:
+    - 4
+    variants:
+    - What should we play for you?
+    - What sounds good to you right now?
+    - What do you feel like listening to?
+    - What kind of vibe are you looking for?
+    - What should I pull up for you?
+    - What are you craving to listen to?
+    - What should we spin for you?
+    - What are you in the mood to soak in?
+    - What are you looking to hear today?
+  watch:
+  - templates:
+    - 0
+    variants:
+    - What would you like to watch today?
+    - What are you in the mood for today?
+    - What sounds good to watch right now?
+    - What are you craving for a viewing session?
+    - What do you feel like putting on tonight?
+    - What's on your mind to watch today?
+    - What kind of vibe are you looking for today?
+    - What are you hoping to see on screen today?
+    - What feels right to watch at this moment?
+    - What are you reaching for to watch today?
+    - What's your pick for a watch today?
+  - templates:
+    - 1
+    variants:
+    - Feeling like catching a {item_noun} tonight?
+    - Up for watching a {item_noun} later?
+    - Want to check out a {item_noun} this evening?
+    - Are you in the mood for a {item_noun} tonight?
+    - Planning on seeing a {item_noun} tonight?
+    - How about enjoying a {item_noun} tonight?
+    - Gonna watch a {item_noun} tonight?
+    - Thinking of settling in with a {item_noun}?
+    - Ready to pop in a {item_noun} tonight?
+    - Do you feel like a {item_noun} tonight?
+  - templates:
+    - 2
+    variants:
+    - What are you hoping to watch?
+    - What kind of thing are you in the mood for?
+    - Tell me what you're looking to watch right now.
+    - What's on your mind for your next watch?
+    - What do you have in mind for some entertainment?
+    - Let me know what you'd like to check out.
+    - What's your vibe for something to watch today?
+    - Tell me what you're craving in terms of viewing.
+    - What are you feeling like putting on?
+    - Give me a hint on what you want to see.
+  - templates:
+    - 3
+    variants:
+    - Got something in mind to watch?
+    - Are you looking for a particular thing to watch?
+    - Is there a specific title you want to watch?
+    - Do you have a clear idea of what to watch?
+    - Is there something particular you want to see?
+    - Do you have a definite plan for what to watch?
+    - Is there a specific option you're leaning toward?
+  - templates:
+    - 4
+    variants:
+    - What should we put on for you today?
+    - What sounds good to you right now?
+    - Any ideas on what we're watching?
+    - What are you in the mood for?
+    - What's calling your name tonight?
+    - Tell me, what do you feel like seeing?
+    - What's on your mind for the evening?
+    - Give me a vibe, what fits your mood?
+    - What are we going with this time around?
+    - Hit me with a direction, what works for you?
+    - What are you craving to watch?
+  - templates:
+    - 5
+    variants:
+    - What kind of thing do you feel like watching?
+    - What kind of {item_noun} do you feel like watching?
+    - What sort of {item_noun} are you in the mood for?
+    - What type of {item_noun} sounds good to you right now?
+    - Which kind of {item_noun} are you craving tonight?
+    - What vibe are you looking for in a {item_noun}?
+    - What style of {item_noun} fits your mood best?
+rejection_acknowledgements:
+  buy:
+  - templates:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    variants:
+    - Fair enough, that one wasn't quite right.
+    - Okay, back to the drawing board.
+    - Noted — that narrows it down.
+    - Alright, I'll take another swing.
+    - That clearly wasn't it — noted.
+    - Got it, not that one.
+    - Fair point — let me rethink.
+    - Okay, I'll skip that one.
+    - Noted, I'll pass on that.
+    - Got it, I'll move on from that.
+    - Understood, I'll look elsewhere.
+    - Alright, I'll try something else.
+    - Okay, I'll pivot on that.
+    - Noted, I'll change course.
+    - Fair enough, I'll try another.
+    - Got it, I'll switch gears.
+    - Understood, I'll find a different one.
+    - Alright, I'll look for an alternative.
+    - Okay, I'll step back on that.
+    - Noted, I'll reconsider that.
+    - Fair point, I'll try again.
+    - Fair enough, that wasn't a fit.
+    - Okay, I'll scratch that one.
+    - Noted, that's off the list.
+    - Alright, I'll set that aside.
+    - Got it, I'll ditch that option.
+    - Understood, I'll ignore that.
+    - Fair point, I'll avoid that.
+    - Okay, I'll drop that idea.
+    - Noted, I'll steer clear of that.
+    - Alright, I'll bypass that.
+    - Got it, I'll shelve that.
+    - Understood, I'll skip past that.
+    - Fair enough, I'll leave that be.
+    - Okay, I'll cross that off.
+    - Noted, I'll disregard that.
+  general:
+  - templates:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    variants:
+    - Fair enough, that one wasn't quite right.
+    - Okay, back to the drawing board.
+    - Noted — that narrows it down.
+    - Alright, I'll take another swing.
+    - That clearly wasn't it — noted.
+    - Got it, not that one.
+    - Understood, let me adjust.
+    - Fair point — let me rethink.
+    - Alright, scratch that {item_noun} from the list.
+    - Understood, that {item_noun} didn't work for you.
+    - Okay, that {item_noun} is off the table.
+    - Got it, that {item_noun} was a miss.
+    - Noted, that {item_noun} isn't a fit.
+    - Sure, that {item_noun} wasn't quite right.
+    - Understood, that {item_noun} was out.
+    - Okay, that {item_noun} didn't hit the mark.
+    - Fair point, that {item_noun} wasn't it.
+    - Alright, that {item_noun} was a no-go.
+    - Got it, that {item_noun} wasn't the ticket.
+    - Understood, that {item_noun} was off.
+    - Okay, that {item_noun} wasn't up to scratch.
+    - Noted, that {item_noun} missed the mark.
+    - Right, that {item_noun} is a no.
+    - Okay, dropping that {item_noun}.
+    - Fair enough, that {item_noun} didn't land.
+    - Got it, that {item_noun} wasn't for you.
+    - Sure, that {item_noun} is out.
+    - Understood, that {item_noun} was a pass.
+    - Alright, that {item_noun} isn't working.
+    - Noted, that {item_noun} was wrong.
+    - Okay, that {item_noun} missed.
+    - Right, that {item_noun} was a dud.
+    - Got it, that {item_noun} was off-target.
+    - Sure, that {item_noun} wasn't right.
+    - Fair point, that {item_noun} failed.
+  watch:
+  - templates:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    variants:
+    - Fair enough, that one wasn't quite right.
+    - Okay, back to the drawing board.
+    - Noted — that narrows it down.
+    - Alright, I'll take another swing.
+    - That clearly wasn't it — noted.
+    - Got it, not that one.
+    - Understood, let me adjust.
+    - Fair point — let me rethink.
+    - Okay, that {item_noun} missed the mark.
+    - Understood, I'll skip that {item_noun}.
+    - Fair enough, that {item_noun} didn't work.
+    - Noted, that {item_noun} isn't it.
+    - Alright, moving past that {item_noun}.
+    - Okay, crossing that {item_noun} off.
+    - Heard you, that {item_noun} is a no.
+    - Okay, that {item_noun} didn't land.
+    - Fine, I'll drop that {item_noun}.
+    - Right, that {item_noun} wasn't a fit.
+    - Okay, that {item_noun} doesn't work.
+    - Noted, that {item_noun} is out.

@@ -27,65 +27,111 @@ precomputed_embedding_col: embedding_vector
 
 # Extra columns stored in the local index (numeric_fields are stored as numbers);
 # retrieval does not filter on them
-keyword_fields: ["gender", "item_type"]
+keyword_fields: ["gender", "item_type", "product_type"]
+
+# Derived columns: computed from the items CSV when the index is built and when the items are
+# loaded (utils/derived.py); data/hm/hm.csv is not rewritten. product_type: item_type cleaned into a readable
+# product type ("Swimwear Bikinisets Tops" -> "bikini tops"; rules in utils/hm/preprocessor.py clean_item_type)
+derived_columns:
+  product_type: {from: item_type, function: utils.hm.preprocessor.clean_item_type}
 numeric_fields: ["price"]
+# Range fields ( batch 4, #51; second review C1): the price is a range field, so the
+# user side only gets its label and never says the exact price. Bands at the quartiles of hm.csv's prices (19.99,
+# 29.99, 49.99), rounded to whole dollars; the first band holding the value is the label. exact_affixes: the words
+# around an exact price in a user line ("$49.99", "50 dollars"); the exact price in a text field (description) is
+# replaced by its label on the user side. step: the relaxation step in dollars. No release_year here (no column).
+# The top band is "top-end" (avoids confusion with product type names containing Premium).
+range_fields:
+  price:
+    step: 10
+    labels:
+      budget:      [null, 20]
+      mid-priced:  [20, 30]
+      higher-end:  [30, 50]
+      top-end:     [50, null]
+    exact_affixes:
+      prefix: ["$"]
+      suffix: ["dollars", "dollar", "usd", "bucks"]
 
 # BM25 field: query is scored against ONE aggregated "details"
 # field (M_i,d = all attributes concatenated), built at index time as
-# `bm25_details` from `embedding_fields`. Override the name here if needed.
-bm25_details_field: bm25_details
+# `bm25_details` from `embedding_fields`. Other bm25_details_field names are rejected.
 
-# Attributes for search / conversation
+# Attributes for search / conversation. The labels are natural-language names (they enter the dialogue and the
+# generation prompts). gender: its values are the store departments (Women, Men, Sportswear, Beauty, Home, Kids), so
+# "department" (a concise product department label).
+# (the principle of imdb_ext's B3): only attributes with a catalogue column, not one with a single value,
+# and labels that hold for every product type (jewellery, accessories, beauty, home too). Removed: size, fit,
+# occasion, season, pattern, neckline, sleeve (no column); item_type "clothing type" -> "product type" (its values
+# include earrings, beauty and home). What only makes sense per type is left to adaptive's offline attributes
+# (offline_attributes_file). brandName has one value (H&M) and is never asked (askable_attributes below), but it
+# stays in item_attributes: the item_attributes keys are the stored index fields and the retrieval's output keys, and
+# the legacy replays (historical retrieval validation, H&M direct calls) compare those keys bit for bit.
 default_attributes: ["gender", "item_type", "colorName", "price"]
 item_attributes: {
-    "gender":       "styles, such as men's, women's, unisex, or kid's",
-    "item_type":    "clothing type",
+    "gender":       "department",
+    "item_type":    "product type",
     "colorName":    "color",
     "price":        "price range",
     "materials":    "materials",
     "brandName":    "brand",
     "gender_type":  "category",
-    "description":  "description",
-    "size":         "size",
-    "fit":          "fit",
-    "occasion":     "occasion",
-    "season":       "season",
-    "pattern":      "pattern",
-    "neckline":     "neckline",
-    "sleeve":       "sleeve style"
+    "description":  "description"
 }
+# static / adaptive ask these (): every item_attributes key but brandName (one value)
+askable_attributes: ["gender", "item_type", "colorName", "price", "materials", "gender_type", "description"]
+
+# The product description as a facet (utils/plot.py): the user mentions one fragment of the text (col_details)
+# vaguely, never the whole text, in the words of the buy group of the phrase templates (no "story"). The text is
+# cut before its structured tail ("Art. No.: <item number>", "Heel Height:...", present in all 3,246 items); the
+# checks still compare against the whole text, and a line with an item number fails.
+free_user_facets: [description, category]
+plot_attribute_pattern: "description|details"   # static / adaptive: the description attribute gets a fragment, not
+                                                # the whole description column (which holds price and colours)
+text_end_pattern: "\\nArt\\. No\\."
+
+# User ratings (interactions.csv): every rating is 1, the interactions are implicit
+# feedback (a transaction), so every interaction counts as liked.
+rating_scale: [1, 1]
+like_rule: implicit
+# history_similarity_threshold is not set: not derived for H&M, so recommendation explanations do not mention a
+# similar liked item (when the option is disabled G8, when H&M users had no liked items)
 
 # Simulation roles
 role_user: fashion shopper
 role_bot: fashion assistant
 
-# Fashion-specific opening templates (replaces IMDB "I want to watch a {t}")
-initial_user_templates:
-  - "I'm looking for a {t}"
-  - "I need a {t}"
-  - "Can you help me find a {t}?"
-  - "I'm after a {t}"
-  - "I'd love to find a {t}"
-  - "Help me find a {t}"
-  - "Any recommendations for a {t}?"
-  - "I'm in the mood for a {t}"
-  - "What {t} would you suggest?"
-  - "I want to buy a {t}"
-  - "I'd like to get a {t}"
-  - "Something like a {t} would be great"
-  - "I'm shopping for a {t}"
-  - "Got any {t} suggestions?"
-  - "I'm trying to find a {t}"
-
 # ── Simulation Strategies ───────────────────────────────────────────────────
 # chats_per_entry: N  →  generate N conversations per input unit (pair/item/user)
 
 
-input_pairs_file: configs/hm/inputs/test_pairs.csv
-input_items_file: configs/hm/inputs/test_items.csv
-input_users_file: configs/hm/inputs/test_users.csv
+# H&M users hu1-hu5 have exactly the 50 interactions that are the targets of their test_pairs.csv pairs, so
+# with like_rule implicit those targets are in their liked history. Until H&M has history and
+# targets split apart, the shipped inputs leave them out:
+#   test_pairs_no_history.csv  the 100 pairs of test_pairs.csv of hu6-hu15 (users without interactions)
+#   test_items_no_history.csv  the first 10 productIds (sorted as numbers) of hm.csv that are in no interaction
+# test_pairs.csv and test_items.csv (all 10 items are targets of hu1-hu5) are kept unchanged.
+input_pairs_file: data/hm/inputs/test_pairs_no_history.csv
+input_items_file: data/hm/inputs/test_items_no_history.csv
+input_users_file: data/hm/inputs/test_users.csv
 chats_per_entry: 1
 num_workers: 3       # Theta API limit — keep low to avoid 409 Conflict
 
 # Strategy 4: fully random  (anonymous user, randomly sampled items from the items CSV)
 guestuser_randomitem_records: 40
+
+#  opening (utils/opening.py): see configs/imdb/imdb.yaml. opening_field is product_type, the
+# cleaned product type; gender_type is
+# gender + item_type, so it would add an attribute. opening_category_role noun: the product type
+# names the item itself ("I'd like to buy some bikini tops"), so item_noun is not added to it.
+activity: buy
+item_noun: product
+opening_field: product_type
+# the recommender's attribute questions by attribute name (the supplied attribute-question resources)
+attribute_question_pool_file: configs/hm/attribute_questions.yaml
+item_type_field: product_type   # adaptive's offline attributes are per product type ( batch 3)
+offline_attributes_file: resources/hm/offline_attributes.csv   # prepared offline; definitions only, no per-target values
+max_offline_attributes_per_type: 5   # the first 5 of each type by rank (b; depends on the
+                                # data)
+                                # file and no selection for H&M (second review B1, B2): extracted at run time
+opening_category_role: noun

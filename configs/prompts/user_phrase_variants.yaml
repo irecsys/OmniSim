@@ -1,0 +1,773 @@
+# Variant pools: written by the supplied phrase resources with profile_model and checked;
+# used at run time by utils/phrase_variants.py (B8). Do not edit by hand; see the meta file.
+# Manual review 11-07 applied by edit_user_pool.py: see "manual_edits" in the meta file.
+adaptive_no_preference:
+  general:
+  - templates:
+    - 0
+    variants:
+    - Not really.
+    - Not particularly.
+    - I'm totally open to it.
+    - I don't have a strong opinion.
+    - It doesn't really matter to me.
+    - I'm fine with anything.
+  - templates:
+    - 1
+    variants:
+    - Doesn't matter.
+    - I'm good with whatever.
+    - It's all the same to me.
+    - I don't really care.
+    - Take your pick.
+    - I'm flexible on that.
+  - templates:
+    - 2
+    variants:
+    - No strong feelings on that.
+    - I'm totally fine with whatever works.
+    - That's not really a dealbreaker for me.
+    - I don't have a preference on that.
+    - It's all good, I'm easy.
+    - I'm completely open to anything there.
+  - templates:
+    - 3
+    variants:
+    - I'm open to anything.
+    - I'm totally fine with whatever.
+    - No strong feelings on that, really.
+    - Take your pick, I don't care.
+    - It can be anything, honestly.
+    - I'm easy, just pick one.
+  - templates:
+    - 4
+    variants:
+    - No preference.
+    - I'm good with whatever you pick.
+    - Honestly, I don't care either way.
+    - Take your pick, I'm flexible.
+    - It really doesn't matter to me.
+    - I'm open to anything, just pick one.
+  - templates:
+    - 5
+    variants:
+    - Whatever works.
+    - Up to you, really.
+    - No strong feelings on that end.
+    - I trust your judgment here.
+    - I'm down for whatever you suggest.
+  - templates:
+    - 6
+    variants:
+    - Not fussed.
+    - Either way works for me.
+    - I'm totally flexible on that.
+    - No strong feelings about it.
+    - Doesn't really matter to me.
+    - I'm easy either way.
+  - templates:
+    - 7
+    variants:
+    - No specific requirements.
+    - I'm totally open to anything.
+    - No strong preferences here.
+    - I don't really care, honestly.
+    - Anything works for me.
+  - templates:
+    - 8
+    variants:
+    - I'll leave that open.
+    - No strong feelings on that side of things.
+    - I'm flexible there, so no issues.
+    - Either way works fine for me.
+    - I don't really care about that part.
+    - Surprise me; I'm open to anything.
+  - templates:
+    - 9
+    variants:
+    - No particular preference.
+    - Up to you, I'm flexible.
+    - I have no strong feelings on that.
+    - Just pick something, I'm easy.
+  - templates:
+    - 10
+    variants:
+    - Happy with whatever.
+    - Up to you, no worries.
+    - I'm fine with any option.
+    - Go with whatever you think works.
+    - Totally cool with anything you pick.
+    - No strong feelings either way.
+  - templates:
+    - 11
+    variants:
+    - Nothing specific.
+    - It doesn't matter to me.
+    - I'm up for anything.
+  - templates:
+    - 12
+    variants:
+    - Up to you.
+    - You choose.
+    - Surprise me.
+    - I'm easy on that.
+    - Whatever works for you.
+  - templates:
+    - 13
+    variants:
+    - Open to anything on that.
+    - I'm totally up for whatever on that.
+    - No strong feelings either way there.
+    - Surprise me on that end.
+    - I'm good with whatever works.
+    - Honestly, anything goes for me.
+  - templates:
+    - 14
+    variants:
+    - Not a dealbreaker for me.
+    - I'm good either way on that.
+    - That doesn't really matter to me.
+    - I have no strong feelings about that part.
+    - It's not a big deal for me.
+    - I'm flexible on that aspect.
+plot_no_preference_replies:
+  general:
+  - templates:
+    - 0
+    variants:
+    - No particular requirements there.
+    - I'm good with whatever you find.
+    - No strong preferences on that side.
+    - Just go with your best guess there.
+    - Feel free to pick anything you like.
+  - templates:
+    - 1
+    variants:
+    - I'm open on that, really.
+    - I don't really care about that part.
+    - Either way works for me.
+    - I'm totally flexible on that.
+    - No strong preference there, actually.
+    - I'm fine with whatever on that front.
+  - templates:
+    - 2
+    variants:
+    - Anything goes on that front.
+    - I'm not picky about that at all.
+    - I'm totally fine with whatever works.
+    - No strong preferences there, really.
+    - I'm easy on that front, honestly.
+    - Doesn't matter to me either way.
+  - templates:
+    - 3
+    variants:
+    - I don't mind about that.
+    - I'm flexible on that part.
+    - I don't care which one it is.
+    - It doesn't really matter to me.
+    - I'm not particular about that.
+  watch:
+  - templates:
+    - 0
+    variants:
+    - No particular requirements for the story.
+    - I'm good with any story, no specific needs.
+    - No particular preferences regarding the plot.
+    - I don't have any specific story requirements.
+    - Story-wise, I'm totally open to anything.
+  - templates:
+    - 1
+    variants:
+    - I'm open on the story, really.
+    - I'm totally flexible on the story.
+    - Story-wise, I'm open to anything.
+    - I'm fine with whatever kind of story it is.
+    - Plot-wise, I'm pretty easygoing.
+  - templates:
+    - 2
+    variants:
+    - Story-wise, anything goes.
+    - As for the plot, I'm pretty flexible.
+    - Honestly, any story will do for me.
+    - I'm not picky about the narrative.
+    - I'm fine with whatever the story happens to be.
+  - templates:
+    - 3
+    variants:
+    - I don't mind what it's about.
+    - I'm totally open to whatever.
+    - It doesn't matter to me what it's about.
+    - I have no preferences on the topic.
+    - I'm fine with any subject matter.
+    - The plot doesn't really matter to me.
+user_acceptance_single:
+  buy:
+  - templates:
+    - 0
+    variants:
+    - Yes, that sounds perfect!
+    - Sounds great, I'll go with that.
+    - Perfect, that works for me.
+    - Yes, that seems like the right choice.
+  - templates:
+    - 1
+    variants:
+    - That sounds like just my kind of thing!
+    - That is totally up my alley!
+    - I would love to try that out.
+    - That feels like a perfect fit for me.
+    - I am definitely into that idea.
+  - templates:
+    - 2
+    variants:
+    - Yes! Great suggestion.
+    - Awesome, let's go with that.
+    - Sounds perfect, thanks for the help.
+    - Love it, that works for me.
+    - That's a solid pick, I'm in.
+  - templates:
+    - 3
+    variants:
+    - Perfect, I'll take it.
+    - Sounds good, I'll grab that.
+    - That works for me, I'm in.
+    - Great, I'll go with it.
+    - Okay, I'll pick that up.
+  - templates:
+    - 4
+    variants:
+    - That works for me, yes.
+    - Sounds good to me, thanks.
+    - That's perfect, let's go with that.
+    - Yeah, that sounds great.
+    - Sure, that works for me.
+  - templates:
+    - 5
+    variants:
+    - Yes, I'll go with that.
+    - Sounds good, I'm set.
+    - Deal, that works for me.
+    - Great, I'll grab that one.
+  - templates:
+    - 6
+    variants:
+    - Sounds great, I'll take a look.
+    - That works, I'll check it out.
+    - Perfect, I'll give it a try.
+    - Nice, I'll take a look at that.
+  - templates:
+    - 7
+    variants:
+    - Sounds good, I'll check it out, thanks!
+    - Nice, I'll give it a look, ty!
+    - Cool, I'll take a peek, thanks!
+    - Sweet, I'll check that out, thx!
+    - Alright, I'll give it a shot, cheers!
+  - templates:
+    - 8
+    variants:
+    - Yes, "{title}" sounds right up my alley!
+    - Absolutely, "{title}" is perfect for me!
+    - I'm definitely going for "{title}", thanks!
+    - Yeah, "{title}" is exactly my style.
+  - templates:
+    - 9
+    variants:
+    - Oh, "{title}"! That looks good, I'll give it a go.
+    - Nice, "{title}"! Sounds great, I'll try it.
+    - Cool, "{title}"! Looks solid, let's do it.
+    - Sweet, "{title}"! Looks nice, I'll go for it.
+    - Great, "{title}"! Looks good, I'll give it a shot.
+  - templates:
+    - 10
+    variants:
+    - '"{title}" looks perfect, I''ll go with that.'
+    - That {title} is exactly what I need, let's do it.
+    - Actually, {title} works great for me, I'll grab that.
+  - templates:
+    - 11
+    variants:
+    - Yes! "{title}" sounds like a great fit.
+    - Definitely, "{title}" is exactly what I was hoping for.
+    - That works perfectly! "{title}" seems like the right choice.
+    - I'm sold! "{title}" really catches my eye.
+    - Sounds good! "{title}" feels like a solid pick.
+  - templates:
+    - 12
+    variants:
+    - Perfect — I'll go for "{title}".
+    - Sounds great — I'll grab {title}.
+    - Awesome, I'll go with {title}.
+    - Nice, I'll take {title}.
+    - Great, I'll settle on {title}.
+  general:
+  - templates:
+    - 0
+    variants:
+    - Yes, that sounds perfect!
+    - Great, that works out really well for me!
+    - Perfect, I'm happy to go with that!
+    - Awesome, that's the ticket!
+  - templates:
+    - 1
+    variants:
+    - That sounds like just my kind of thing!
+    - Oh, that's right up my alley!
+    - I'm totally digging that idea.
+    - That's exactly what I was hoping for.
+    - Yeah, that really hits the spot.
+  - templates:
+    - 2
+    variants:
+    - Yes! Great suggestion.
+    - Yeah, that sounds perfect.
+    - Awesome, I'll take that.
+    - Perfect, that's what I need.
+    - Cool, let's do that.
+  - templates:
+    - 3
+    variants:
+    - Perfect, I'll go with that.
+    - That works great for me.
+    - Sounds good, I'll take it.
+    - Yeah, let's go with that one.
+    - Nice, I'll stick with that.
+  - templates:
+    - 4
+    variants:
+    - That works for me, yes.
+    - Sounds good to me.
+    - That's perfect for me.
+    - Yeah, that works.
+    - Sure, let's go with that.
+  - templates:
+    - 5
+    variants:
+    - Yes, I'll go with that.
+    - Sure, let's go with that one.
+    - Yeah, I'll take that.
+    - Okay, that sounds good to me.
+    - Fine, I'll stick with that.
+  - templates:
+    - 6
+    variants:
+    - Sounds great, I'll take a look.
+    - That works for me, I'll check it out.
+    - Cool, I'm going to give it a try.
+    - Nice, I'll head over and see.
+    - Alright, I'll have a look at that.
+  - templates:
+    - 7
+    variants:
+    - Sounds good, I'll check it out, thanks!
+    - Great, I'll take a look. Thanks!
+    - Awesome, let me give it a try. Appreciate it!
+    - Nice, I'll go check it out. Cheers!
+    - Cool, I'll have a look. Thanks a lot!
+  - templates:
+    - 8
+    variants:
+    - Yes, "{title}" sounds right up my alley!
+    - Yeah, "{title}" is totally my style!
+    - For sure, "{title}" really hits the spot.
+    - Absolutely, "{title}" is right up my street.
+    - Definitely, "{title}" is exactly what I'm looking for.
+  - templates:
+    - 9
+    variants:
+    - Oh, "{title}"! That sounds good, I'll give it a go.
+    - Oh, "{title}"! That sounds great, I'll try it out.
+    - Nice, "{title}" looks like a winner. I'm in.
+    - Cool, "{title}" it is. I'll check it out.
+    - Sounds like a plan, "{title}" seems solid. I'll go for it.
+  - templates:
+    - 10
+    variants:
+    - '"{title}" sounds perfect, I''ll go with that.'
+    - Definitely, I'll grab "{title}" then.
+    - Sounds good, "{title}" it is.
+    - Perfect, I'm going with "{title}".
+  - templates:
+    - 11
+    variants:
+    - Yes! "{title}" sounds like a great fit.
+    - Perfect, "{title}" seems like the right choice for me.
+    - Great, I'm definitely going for "{title}".
+    - Cool, "{title}" looks like a solid option.
+  - templates:
+    - 12
+    variants:
+    - Perfect — I'll go for "{title}".
+    - Sounds great — I'm going with "{title}".
+    - Awesome — "{title}" it is.
+    - That's ideal — I'll take "{title}".
+  watch:
+  - templates:
+    - 0
+    variants:
+    - Yes, that sounds perfect!
+    - Sounds great, let's go with that.
+    - Perfect choice, I'm in.
+    - I love that idea, let's do it.
+  - templates:
+    - 1
+    variants:
+    - That sounds like just my kind of thing!
+    - That's right up my alley!
+    - I'm totally into that!
+    - Sounds perfect to me!
+  - templates:
+    - 2
+    variants:
+    - Yes! Great suggestion.
+    - Awesome, I'll go with that.
+    - Deal. Thanks for the pick.
+  - templates:
+    - 3
+    variants:
+    - Perfect, I'll watch that.
+    - Sounds good, I'll go with that.
+    - Great, that's what I'll watch.
+    - Nice, I'll pick that one.
+    - Works for me, I'll watch it.
+  - templates:
+    - 4
+    variants:
+    - That works for me, yes.
+    - Sounds good to me, sure.
+    - Perfect, I'm in for that.
+    - Great, let's do it.
+    - Alright, that sounds fine.
+  - templates:
+    - 5
+    variants:
+    - Yes, I'll go with that.
+    - Sounds good, I'm taking it.
+    - Cool, let's do that one.
+    - Okay, I'll grab that.
+  - templates:
+    - 6
+    variants:
+    - Sounds great, I'm in.
+    - Perfect, count me in.
+    - Yeah, let's do it.
+    - Deal, I'm down.
+  - templates:
+    - 7
+    variants:
+    - Sounds good, I'll check it out, thanks!
+    - Cool, I'll give it a try, thanks!
+    - Nice, I'll take a look, appreciate it!
+    - Great, I'll tune in, cheers!
+    - Awesome, I'll check it out, thank you!
+  - templates:
+    - 8
+    variants:
+    - Yes, "{title}" sounds right up my alley!
+    - Yeah, "{title}" is right up my alley!
+    - For sure, "{title}" is totally my kind of thing.
+    - Definitely, "{title}" feels like a perfect fit for me.
+    - You got it, "{title}" is exactly what I'm looking for.
+  - templates:
+    - 9
+    variants:
+    - Oh, "{title}"! That sounds good, I'll give it a go.
+    - Oh, "{title}"! That sounds great, I'll try it out.
+    - Hey, "{title}"! That looks promising, I'll give it a shot.
+    - Oh, "{title}"! That works for me, I'll check it out.
+    - Cool, "{title}"! That sounds fine, I'll go with that.
+  - templates:
+    - 10
+    variants:
+    - '"{title}" sounds perfect, I''ll go with that.'
+    - Yeah, "{title}" works for me.
+    - '"{title}" it is, thanks for the tip.'
+    - Definitely "{title}", I'm on board.
+  - templates:
+    - 11
+    variants:
+    - Yes! "{title}" sounds like a great fit.
+    - Yes! {title} looks perfect.
+    - Definitely, {title} is my pick.
+    - Great call, {title} sounds awesome.
+    - Okay, let's go with {title} then.
+  - templates:
+    - 12
+    variants:
+    - Perfect — I'll watch "{title}" tonight.
+    - Sounds great, I'll tune into {title} tonight.
+    - That works for me; {title} it is for tonight.
+    - Awesome, I'm settling in for {title} this evening.
+    - Great pick, I'll give {title} a watch tonight.
+user_rejections:
+  general:
+  - templates:
+    - 0
+    variants:
+    - That's not what I want.
+    - Nah, that's not my thing.
+    - I'm not really into that.
+    - That doesn't fit what I'm looking for.
+    - Nope, that's not what I need.
+    - That's not what I have in mind.
+  - templates:
+    - 1
+    variants:
+    - That doesn't quite match what I'm looking for.
+    - I don't think that's what I'm after.
+    - That's not really hitting the mark for me.
+    - I'm not sure that's the right fit for me.
+    - That doesn't seem to be what I need.
+    - I don't think that's quite my thing.
+  - templates:
+    - 2
+    variants:
+    - Hmm, not really what I had in mind.
+    - Eh, that's not quite it.
+    - I'm not feeling that one.
+    - That doesn't really fit the bill.
+    - No, that's a bit off for me.
+    - I don't think that's the right one.
+  - templates:
+    - 3
+    variants:
+    - I don't think that's right for me.
+    - That doesn't really click for me.
+    - I'm not sure I'd get much out of that.
+    - That just isn't my vibe, I think.
+    - I don't think I'd be into that.
+  - templates:
+    - 4
+    variants:
+    - Nope, that's not it — let's try another.
+    - Not really, but please keep looking for me.
+    - Hmm, no — I'd like to see something else.
+  - templates:
+    - 5
+    variants:
+    - That isn't what I'm after.
+    - That's not what I'm looking for.
+    - I'm not really after that.
+    - That doesn't fit what I need.
+    - That isn't my thing.
+    - I'm not going for that.
+  - templates:
+    - 6
+    variants:
+    - I was hoping for something different.
+    - That's not really what I had in mind.
+    - I wasn't quite looking for that.
+    - I was aiming for something else entirely.
+    - That's not the vibe I was after.
+  - templates:
+    - 7
+    variants:
+    - That doesn't feel like a good fit.
+    - That doesn't seem right for me.
+    - I don't think that's my style.
+    - That just doesn't click for me.
+    - I don't see myself with that one.
+    - That's not really my thing.
+  - templates:
+    - 8
+    variants:
+    - I don't think that suits my taste.
+    - It's not quite for me.
+    - That doesn't appeal to me.
+  - templates:
+    - 9
+    variants:
+    - Not really feeling that one.
+    - I don't think that's for me.
+    - It's not really my thing.
+    - I'm passing on that one.
+  - templates:
+    - 10
+    variants:
+    - That isn't quite landing for me.
+    - It's not really catching my eye.
+    - That doesn't quite hit the mark.
+    - It's not really doing it for me.
+    - It's not quite the vibe I'm going for.
+    - It's not really sticking with me.
+  - templates:
+    - 11
+    variants:
+    - I had something else in mind, honestly.
+    - I was actually thinking of going another way.
+    - That's not really what I was looking for.
+    - I've got a different plan in mind, to be honest.
+    - I was envisioning something a bit different.
+    - Honestly, I had a specific idea in my head.
+  - templates:
+    - 12
+    variants:
+    - That's not grabbing me.
+    - I'm not really feeling it.
+    - It doesn't really do it for me.
+    - Not really my vibe, I think.
+  - templates:
+    - 13
+    variants:
+    - I'm not sold on that one.
+    - That one doesn't really do it for me.
+    - I'm having trouble getting excited about that.
+    - It's not quite the right fit for me.
+    - I can't really get behind that option.
+    - I don't think I'd go with that one.
+  - templates:
+    - 14
+    variants: []
+  - templates:
+    - 15
+    variants:
+    - That doesn't really appeal to me.
+    - Nah, I'm not really feeling that.
+    - I don't think that's my cup of tea.
+    - I'll have to pass on that one.
+    - That's not really up my alley.
+    - I'm not into that, to be honest.
+  - templates:
+    - 16
+    variants:
+    - I was looking for something a bit different.
+    - I was actually going for a different vibe.
+    - I think I'm looking for something else.
+    - I was hoping to find a different style.
+    - I was after a different kind of option.
+  - templates:
+    - 17
+    variants:
+    - Hmm, I don't think that's for me.
+    - Nah, I'm not really into that.
+    - I'll pass on this one.
+    - That doesn't really sound like my thing.
+    - That's not quite my style.
+  - templates:
+    - 18
+    variants:
+    - Not what I was hoping for.
+    - I'm afraid that doesn't quite fit the bill.
+    - Not quite the vibe I was going for.
+    - I don't think that's what I'm looking for.
+    - That's a bit off from what I had in mind.
+  - templates:
+    - 19
+    variants:
+    - Let's pivot to something else.
+    - Let's steer clear of that.
+    - I want to look elsewhere.
+    - Let's head in a new direction.
+  - templates:
+    - 20
+    variants:
+    - That doesn't feel right.
+    - That's not it.
+    - Feels off to me.
+    - Not really my vibe.
+  - templates:
+    - 21
+    variants:
+    - I'm not sure that works for me.
+    - I don't think that fits my needs.
+    - That doesn't really sound right for me.
+    - That's not quite what I'm looking for.
+    - I don't think that's a good match for me.
+  - templates:
+    - 22
+    variants:
+    - That misses a little.
+    - That's a bit off.
+    - Not quite the fit.
+    - That doesn't land right.
+  - templates:
+    - 23
+    variants:
+    - I'd like to see some other options.
+    - I'd rather look at different choices.
+    - Let's see what else is out there.
+    - I want to check out other stuff.
+    - Please suggest a different option.
+  - templates:
+    - 24
+    variants:
+    - I don't think that matches my vibe.
+    - That just isn't my style.
+    - I don't really feel a connection to it.
+    - It doesn't quite resonate with me.
+    - I'm not really feeling that one.
+    - It doesn't really click for me.
+  - templates:
+    - 25
+    variants: []
+  - templates:
+    - 26
+    variants:
+    - That feels a bit off from what I described.
+    - That doesn't quite match what I was looking for.
+    - That seems a little far off from my request.
+    - That's not really in line with what I mentioned.
+  - templates:
+    - 27
+    variants:
+    - I was picturing something different.
+    - I was looking for something else.
+    - It doesn't quite match my idea.
+    - That's not the vibe I'm going for.
+    - I was envisioning a different thing.
+  - templates:
+    - 28
+    variants:
+    - That's not clicking for me.
+    - I'm not vibing with this choice.
+    - Doesn't quite resonate with me.
+    - Not my cup of tea, honestly.
+    - Not really hitting the mark for me.
+  - templates:
+    - 29
+    variants:
+    - Let's keep looking — that's not it.
+    - Nah, keep searching — that's not it.
+    - Still not it — let's keep looking.
+    - Not this one — let's keep going.
+    - Nope, keep looking — not it.
+  - templates:
+    - 30
+    variants:
+    - I appreciate the effort, but that's not quite right.
+    - Thanks for looking, but that doesn't feel like it.
+    - Thanks for trying, but that's not quite what I need.
+    - I appreciate the suggestion, but that's not it.
+    - Thanks for the effort, but that's not a fit.
+  - templates:
+    - 31
+    variants:
+    - I think we should narrow it down some more.
+    - We should probably narrow this down further.
+    - Let's see if we can make this more specific.
+  - templates:
+    - 32
+    variants:
+    - I'm not really drawn to that one.
+    - That one doesn't really grab me.
+    - I don't feel much of a pull toward that.
+    - I'm not all that into that pick.
+    - That one isn't really calling to me.
+    - I don't really have a thing for that one.
+  - templates:
+    - 33
+    variants:
+    - That's close, but not quite what I need.
+    - Not quite, that's not it for me.
+    - That's a bit off from what I need.
+    - Not a match, I think.
+    - That doesn't quite hit the mark for me.
+  - templates:
+    - 34
+    variants:
+    - I think we're not quite on the same page yet.
+    - I don't think that's quite the vibe I'm going for.
+    - That doesn't really feel like the right fit for me.
+    - I'm not sure that's what I had in mind.
+    - That's a bit off from what I'm looking for.
+    - I don't think that's the direction I want to go.

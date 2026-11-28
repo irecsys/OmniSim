@@ -12,9 +12,14 @@ from utils.retrieval.local_index import check_fts5, load_local_index
 
 
 class LocalBackend:
-    """An opened local index (index_dir): the item records in row order, the L2-normalised float32 vectors
-    and the SQLite database used for BM25. Raises if SQLite has no FTS5. Passed as `backend` to the
-    simulation and retrieval functions."""
+    """Open the read-only catalogue index shared by simulation workers.
+
+    Args:
+        index_dir: Directory containing items.db, vectors/text.npy and meta.json.
+
+    Item records and normalized vectors are shared across workers. Each thread obtains
+    its own SQLite connection through conn. SQLite must provide FTS5; invalid index
+    assets or unavailable FTS5 raise an exception while the backend is opened."""
 
     def __init__(self, index_dir):
         check_fts5()                                   # BM25 queries need FTS5
@@ -43,11 +48,11 @@ class LocalBackend:
         return con
 
     def has_column(self, name):
+        """Return whether the stored catalogue contains the named field."""
         return name in self.columns
 
     def item_embedding(self, row):
-        """Replacement point R2: the item vector used for the hybrid score, returned by the reference-title
-        lookup and by sample_items (the verification tools inject v1's raw _source vectors here)."""
+        """Return the normalized embedding for a catalogue row as a Python list."""
         return self.vectors[row].tolist()
 
     def field_tokens(self, field, tokenize):
@@ -60,3 +65,25 @@ class LocalBackend:
                 self._tokens[key] = [tokenize(it[field]) if isinstance(it[field], str) else []
                                      for it in self.items]
             return self._tokens[key]
+
+
+_LAZY_GUARD = threading.Lock()
+
+
+def lazy(obj, name, build):
+    """Cache a value on an object, computing it at most once across threads.
+
+    Args:
+        obj: Object with a writable __dict__, usually a LocalBackend.
+        name: Cache key local to the object.
+        build: Zero-argument factory called while holding the object's cache lock.
+
+    Returns:
+        The cached value. Factory exceptions propagate without caching a value."""
+    with _LAZY_GUARD:
+        lock = obj.__dict__.setdefault('_omnisim_lazy_lock', threading.RLock())
+    with lock:
+        cache = obj.__dict__.setdefault('_omnisim_lazy', {})
+        if name not in cache:
+            cache[name] = build()
+        return cache[name]

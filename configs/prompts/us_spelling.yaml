@@ -1,0 +1,109 @@
+# British -> American spelling (freeze-prep S1, 11-03 trial review;
+# spelling checks item 4). The fixed text that a dialogue shows as it is (variant pools, phrase templates,
+# attribute questions, opening requests, offline attribute names and values, premise tags, sentences in the code) uses
+# American spelling; the development validation record checks that none of the British forms below, nor the misspellings found
+# in the S1 scan (misspellings), is left in it. Lower case; a word is matched as a whole word, case-insensitively.
+british_to_american:
+  colour: color
+  colours: colors
+  coloured: colored
+  colourful: colorful
+  favourite: favorite
+  favourites: favorites
+  favour: favor
+  favours: favors
+  favoured: favored
+  flavour: flavor
+  flavours: flavors
+  flavoured: flavored
+  humour: humor
+  humourous: humorous
+  honour: honor
+  behaviour: behavior
+  neighbour: neighbor
+  neighbourhood: neighborhood
+  harbour: harbor
+  rumour: rumor
+  vapour: vapor
+  armour: armor
+  theatre: theater
+  theatres: theaters
+  theatrical: theatrical      # same in both: listed so the table shows it was checked
+  centre: center
+  centres: centers
+  centred: centered
+  metre: meter
+  litre: liter
+  fibre: fiber
+  sombre: somber
+  spectre: specter
+  realise: realize
+  realised: realized
+  realising: realizing
+  organise: organize
+  organised: organized
+  organising: organizing
+  recognise: recognize
+  recognised: recognized
+  apologise: apologize
+  personalise: personalize
+  personalised: personalized
+  customise: customize
+  customised: customized
+  prioritise: prioritize
+  emphasise: emphasize
+  summarise: summarize
+  categorise: categorize
+  specialise: specialize
+  specialised: specialized
+  minimise: minimize
+  maximise: maximize
+  visualise: visualize
+  romanticise: romanticize
+  glamorise: glamorize
+  stylise: stylize
+  stylised: stylized
+  memorise: memorize
+  analyse: analyze
+  analysed: analyzed
+  paralyse: paralyze
+  organisation: organization
+  realisation: realization
+  personalisation: personalization
+  customisation: customization
+  grey: gray
+  greys: grays
+  programme: program
+  programmes: programs
+  travelled: traveled
+  travelling: traveling
+  traveller: traveler
+  cancelled: canceled
+  cancelling: canceling
+  modelled: modeled
+  labelled: labeled
+  fuelled: fueled
+  jewellery: jewelry
+  catalogue: catalog
+  catalogues: catalogs
+  dialogue: dialog             # NOT applied: "dialogue" is standard in American English too (see exceptions)
+  licence: license
+  defence: defense
+  offence: offense
+  pretence: pretense
+  ageing: aging
+  enrol: enroll
+  fulfil: fulfill
+  skilful: skillful
+  plough: plow
+  pyjamas: pajamas
+  tyre: tire
+  cosy: cozy
+  moustache: mustache
+  sceptical: skeptical
+  mould: mold
+  aluminium: aluminum
+# Entries kept in the table for the record but not applied (also accepted in American English, or the same word)
+exceptions: [dialogue, theatrical]
+# Misspellings found in the S1 scan (11-03) and corrected; they must not come back (whole word, case-insensitive)
+misspellings: [alr, alrite]

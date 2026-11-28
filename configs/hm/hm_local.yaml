@@ -1,0 +1,63 @@
+# H&M with a local embedding model and a separate index.
+# Load after hm.yaml, then add a machine-specific model-location overlay:
+# --config "configs/hm/hm.yaml configs/hm/hm_local.yaml /path/to/model.yaml"
+# model.yaml sets embeddings_local_path; scripts/fetch_embedding_model.py can
+# explicitly download the required revision. This preset recomputes item vectors
+# locally and uses the same model for query vectors. hm.yaml alone uses the
+# bundled precomputed text-embedding-3-small vectors in index/hm instead.
+
+index_dir: index/hm_local
+
+# No precomputed vectors: the index computes them with the local model below (cached in the index directory).
+precomputed_embedding_col: ~
+
+# ── Local embedding model (same as configs/imdb_ext/imdb_ext.yaml; utils/local_embeddings.py) ──
+embeddings_provider: sentence-transformers
+embeddings_model: google/embeddinggemma-2
+embeddings_revision: f9972ac22e696a105c482202646979e33e4b5a1e
+embeddings_weights_sha256: 197a32965d4b1105faf060417baa899e193fb73cd401f42ec9295234d5553d79
+embeddings_query_prompt: "task: search result | query: "
+embeddings_document_template: "title: {title} | text: {text}"   # {title}: productName; {text}: the other
+                                                                # embedding_fields (gender, item_type, colorName,
+                                                                # details)
+embeddings_dim: ~                  # native 768
+embeddings_dtype: float32          # the model card: float32 on CPU; never float16
+embeddings_modalities: text        # the text encoder only
+embeddings_batch_size: 32
+
+# Decided with (2026-10-31; (c)): λ as imdb_ext (0.2; not calibrated for H&M) and
+# history_similarity_threshold as imdb_ext (0.67; the H&M test users hu6-hu15 have no history, so it is not used).
+lambda_bm25: 0.2
+history_similarity_threshold: 0.67
+
+# ── The user's first turn and the gate (prefreeze the method of imdb_ext) ──
+# The pool of first turns by product_type (the supplied opening-request resources, screened by the phrase-pool validation process
+# --what openings). Only the product types of the targets of configs/hm/inputs/*.csv and the smoke pairs
+# (18 of 269) have sentences; any other type's first turn is written by the chat model (counted as missing).
+opening_request_pool_file: configs/hm/opening_requests.yaml
+
+# Quantile gate (using the configured opening pool): the gate table below was computed on the first turns of the 100
+# development calibration pairs (data/hm/inputs/test_pairs_no_history.csv: 10 users x 10 targets) drawn from the pool
+# above as a run draws them (the development validation record: 90 from the pool, 10 by the chat model: short skirts
+# has no pool sentence), with the opening product type as a hard filter, as in a run. 10 distinct targets only: the
+# table is coarse (47 distinct values). A new table is needed when the embedding model, candidate_pool_size, the index,
+# the pool or the gate text changes.
+gate_mode: quantile
+gate_quantile: 0.5
+# written by the recorded retrieval calibration --gate-table: the first-retrieval
+# distribution of the gate signal on the development users; q of gate_quantile is exact for that
+# first retrieval only (later retrievals have longer texts; see utils/retrieval/gate.py)
+gate_calibration:
+  signal: bm25_top_sqrtlen
+  query: opening
+  embeddings_model: google/embeddinggemma-2
+  embeddings_revision: f9972ac22e696a105c482202646979e33e4b5a1e
+  candidate_pool_size: 30
+  lambda_bm25: 0.2
+  n: 100
+  pairs: data/hm/inputs/test_pairs_no_history.csv
+  pairs_sha256: b6245b8d0509916a72a85830825577d64f2f167ee4109701a1b6d86153e40c60
+  utterances_sha256: 2ee4ff9a46a5f3da38fdde1ed56e74563962a959c96940f41931829c76a19acd
+  opening_pool: configs/hm/opening_requests.yaml
+  opening_pool_sha256: 486363f1b51016b4ae85acc19fbe5f768ae13f7cfc3c0a8c937b0f29b33b22ec
+  quantiles: [1.461328, 1.474127, 1.560466, 1.57574, 1.576157, 1.576158, 1.591405, 1.592378, 1.592378, 1.601336, 1.770964, 1.79116, 1.791339, 1.791339, 1.791339, 1.886816, 1.951121, 1.960161, 1.964645, 2.057424, 2.078956, 2.092026, 2.0955, 2.0955, 2.0955, 2.0955, 2.0955, 2.0955, 2.102636, 2.225182, 2.274103, 2.274103, 2.274103, 2.290915, 2.299196, 2.299196, 2.346761, 2.403121, 2.425776, 2.429005, 2.435459, 2.455003, 2.465596, 2.480164, 2.491155, 2.491155, 2.491155, 2.491155, 2.532455, 2.570579, 2.571625, 2.572671, 2.572761, 2.572858, 2.572858, 2.68987, 2.832886, 2.832886, 2.832886, 2.888385, 3.033378, 3.131071, 3.225551, 3.466928, 3.615449, 3.615449, 3.61545, 3.61545, 3.61545, 3.649152, 3.743093, 3.787251, 3.787251, 3.787251, 3.832302, 3.960526, 3.96974, 4.043933, 4.194644, 4.194644, 4.194644, 4.194644, 4.194644, 4.194644, 4.204392, 4.261226, 4.314277, 4.443423, 4.443423, 4.452229, 4.569497, 4.996722, 5.129147, 5.129147, 5.139437, 5.312627, 5.540112, 5.540112, 5.542328, 5.6509, 5.6509]

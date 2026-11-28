@@ -25,11 +25,11 @@ rephrase_attribute_prompt: |
   Use varied phrasing — avoid starting with "I want" or "I'm looking for" every time.
   Do NOT wrap the sentence in quotes. Return only the plain sentence, nothing else.
 
-  Examples of natural phrasing:
-  - rating=8.5 → Something really well-rated would be great.
-  - runtime=148 → I'm fine with a longer movie.
-  - genres=Action,Thriller → Something thrilling with plenty of action.
-  - release_year=1994 → A classic from the nineties sounds perfect.
+  Examples of natural phrasing (attribute=value → sentence):
+  - score=8.5 out of 10 → Something really well-regarded would be great.
+  - length=long → I'm fine with something on the longer side.
+  - category=A, B → Something that's a bit of A and a bit of B.
+  - year=1994 → Something from the nineties sounds perfect.
 
 # ── Attribute extraction from item details ───────────────────
 # Variables: {attribute}, {details}
@@ -47,15 +47,100 @@ extract_attribute_prompt: |
   {details}
 
 # ── Candidate attribute extraction ──────────────────────────
-# Variables: {role_bot}, {item_type}, {target_category}
+#  batch 3 (the matching offline resources described in data/imdb_ext/README.md attributes; profile_model, once per item type, offline):
+# the attributes of an item type that decide a choice and are not catalogue columns (adaptive's offline attributes).
+# Variables: {role_bot}, {item_type}, {columns} (every catalogue column, to be left out)
+offline_attributes_prompt: |
+  You help a {role_bot}. Think of a person choosing a {item_type}. List the attributes of a {item_type} that would
+  make the person pick one {item_type} over another and that the person could state as a preference in a
+  conversation (for example how it feels, where it is set, what it is like to use).
+  The catalogue already has these fields; leave them out, and anything with the same meaning: {columns}.
+  Give 5 to 8 attributes. Each name has 1 to 3 words, in lowercase, and names a quality of the {item_type} itself,
+  not a person, a title, a number or a judgement of quality. Add one short sentence saying what it means.
+  Return only a JSON list: [{{"attribute": "...", "description": "..."}}]
+
+#  batch 3 (second review B1; the matching offline resources described in data/imdb_ext/README.md values; profile_model, once per target,
+# offline): the target's values of every offline attribute, from the same details the user side gets. 11-01 second
+# supplement G3: a value is a preference anyone could state, abstracted from the text (discovery, like the plot
+# tags), not the text's own wording; checked after generation (build_offline_files.check_value), the failing
+# attributes asked again once (offline_attribute_values_retry), then null. Not grouped by activity: the examples are
+# offline_value_examples of the phrase templates, by activity.
+# Variables: {item_noun}, {details}, {attributes} (a JSON list of the attribute names), {value_examples}
+offline_attribute_values_prompt: |
+  Here is the description of a {item_noun} from a catalogue:
+  "{details}"
+  For each attribute in {attributes}, give a short phrase of 1 to 4 words that a person who does not know this
+  {item_noun} could say as a preference: abstract the text to the level of a taste that many {item_noun}s share (for
+  example {value_examples}). No names of people, places or organisations, no titles, no numbers and no particular
+  events of this {item_noun}; do not copy wording from the description. Use null when the text gives no basis for
+  the attribute. Do not guess and do not invent anything the text does not support.
+  Return only a JSON object with one key per attribute, e.g. {{"attribute": "short phrase", "other attribute": null}}.
+
+# 11-01 second supplement G3: appended to offline_attribute_values_prompt once, for the attributes whose value did
+# not pass the check. Variables: {problems} ("- attribute: "value" (why)" lines)
+offline_attribute_values_retry: |
+  These values cannot be used:
+  {problems}
+  Give these attributes again by the rules above (1 to 4 words; a preference anyone could state; no names, titles,
+  numbers, particular events or wording from the description), or null. Return only a JSON object with these keys.
+
+# (the matching offline resources described in data/imdb_ext/README.md judge; profile_model, once per item type, offline): which
+# proposed attributes repeat a schema attribute in meaning (rule 1) and their natural-language names (rule 2). Not
+# grouped by activity: the fixed text holds no domain word; the names and descriptions are data of the run.
+# Variables: {item_noun}, {item_type}, {schema_attributes} ("- name: what the question asks" lines), {proposed}
+# ("- key: description" lines)
+offline_attributes_judge_prompt: |
+  A recommender helps a user choose a {item_noun} of the type "{item_type}". It can already ask the user about these
+  attributes (name: what the question asks):
+  {schema_attributes}
+  Further attributes were proposed (key: description):
+  {proposed}
+  For each proposed attribute decide whether it repeats one of the attributes above: it does when the user's answer
+  to a question about it would convey basically the same information as the answer to a question about that
+  attribute, even when the names differ. Also give it a display name in natural language: 1 to 4 lowercase words
+  separated by single spaces, with no underscores, digits or other symbols.
+  Return only a JSON list with one object per proposed attribute, in the given order:
+  [{{"key": "the key as given", "display_name": "...", "duplicate_of": "the repeated attribute's name exactly as
+  listed above, or an empty string", "reason": "one sentence"}}]
+
+# b (the matching offline resources described in data/imdb_ext/README.md within; profile_model, once per item type, offline): the
+# proposed attributes of one type that mean the same, and the ranking of the kept ones. Not grouped by activity: no
+# domain word in the fixed text. Variables: {item_noun}, {item_type}, {attributes} ("- key (display name):
+# description" lines)
+offline_attributes_within_prompt: |
+  A recommender helps a user choose a {item_noun} of the type "{item_type}". It may ask the user about these
+  attributes:
+  {attributes}
+  Some of them may mean basically the same: two attributes are the same when the user's answers to a question about
+  each would convey basically the same information. Group such attributes and keep one per group. Then rank the
+  kept attributes by their influence on the user's choice, the most influential first.
+  Return only a JSON object: {{"groups": [{{"keep": "key", "drop": ["key", ...], "reason": "one sentence"}}],
+  "ranking": ["key", ...]}}, using the keys exactly as given. Every key appears exactly once: in the ranking, or in
+  the drop list of one group. Use "groups": [] when no two attributes mean the same.
+
+# Variables: {problem} (what was wrong with the first reply)
+offline_attributes_within_retry: |
+  Your previous reply could not be used ({problem}). Give every key exactly once, either in the ranking or in one
+  drop list, and rank exactly the kept keys.
+
+# Variables: {problem} (what was wrong with the first reply)
+offline_attributes_judge_retry: |
+  Your previous reply could not be used ({problem}). Give every key exactly once, a display name of 1 to 4
+  lowercase words, and a duplicate_of that is empty or one of the names exactly as listed.
+
+# Variables: {role_bot}, {item_type}, {target_category}, {attribute_list}
+# {attribute_list}: the dataset's askable item_attributes, one "- label" line each (11-01: labels
+# only, no column keys;  listed "- key: label"); proposals outside them
+# are left out (after attribute_synonyms), so the model is asked to choose from the list only
 extract_candidate_attrs_prompt: |
   You are a {role_bot}.
   The user is looking for a {item_type} (category: {target_category}).
-  List the 5-10 most important attributes or features a user may care about
-  for making decisions in consumption or purchases. Examples are brand, color, size
-  for products in e-commerce domains; or movie director, genre, actors in movie domains.
+  List the 5-10 most important attributes or features a user may care about when choosing it.
+  Choose ONLY from this list:
+  {attribute_list}
 
-  Return them as a valid JSON list of strings. Do not add explanations.
+  Return the chosen names exactly as written, as a valid JSON list of strings.
+  Do not add explanations.
 
 # Variables: {role_bot}, {item_type}, {target_category}, {final_attributes}
 filter_attrs_prompt: |
@@ -66,23 +151,6 @@ filter_attrs_prompt: |
 
   Return only the attributes that are relevant for this type of item.
   Output as a valid JSON list of strings. Do not explain.
-
-# ── Dynamic description extraction from chat ────────────────
-# Variables: {role_bot}, {chat_history}
-extract_description_prompt: |
-  You are a {role_bot}.
-  Based on the conversation history below, summarize in 1-2 sentences what the user is looking for.
-  Be specific. Focus on attributes, category, and style preferences.
-  Return only the summary, no quotes.
-
-  Conversation:
-  {chat_history}
-
-# ── Item type extraction from title ─────────────────────────
-# Variables: {title}
-extract_item_type_prompt: |
-  What specific type of item is "{title}"? Reply with 2-5 words only that describe the genre/style (e.g. "dark comedy film", "gritty action thriller", "romantic drama", "indie mystery movie", "animated family film").
-  Be specific about the style or tone, not just "movie". Do not add explanations or punctuation.
 
 # ── Chitchat — system message ────────────────────────────────
 # Variables: {role_bot}
@@ -95,19 +163,11 @@ chitchat_system: |
   (e.g. 'Sounds good!', 'Got it.', 'Let me check!', 'Interesting choice!', 'On it!',
   'Ooh nice.', 'Hmm, let me think.', 'Right, okay!', 'Sure thing.', 'Leave it to me.').
   The rest of the time, 1 sentence is enough — never write more than 1 sentence.
+  Do not name any person (real or fictional) unless the name appears in the item information you were given.
+  When you mention the user's taste, say only what the user information states (its counts and its description);
+  do not add qualities it does not state.
 
 # ── Chitchat — bot contexts ──────────────────────────────────
-# Variables: {role}, {user_context}
-chitchat_greeting: |
-  You are a friendly {role}. {user_context}
-  Write a warm, original 1-2 sentence opening greeting. Be inventive — no two greetings alike.
-  Do NOT describe yourself as a bot or say "I am your {role}".
-  Do NOT use tired openers like "Hello!", "Hi there!", "Welcome!", or "Greetings!".
-  Do NOT reference any specific genres, themes, or content types — keep the greeting completely generic.
-  Try starting with a question, an observation, a playful remark, or an invitation.
-  Examples of good variety: "Anything catching your eye lately?", "Ready to find something great?",
-  "What kind of mood are we in today?", "Let's see what we can dig up for you."
-  Return only the phrase, no quotes.
 
 # Variables: {role}, {user_context}, {category}
 chitchat_category_react: |
@@ -115,7 +175,9 @@ chitchat_category_react: |
   The user wants something in the category: "{category}".
   React naturally in 1 original sentence — show genuine interest specific to that category.
   Avoid all generic filler like "Great choice!", "Awesome!", "Fantastic!", "Perfect!".
-  Instead, comment on something specific about the category, or ask a follow-up thought.
+  Instead, comment on something specific about the category.
+  Write a statement only: do not ask a question and do not ask the user for more information
+  (no question mark; the recommender's question comes separately).
   Examples: "Oh, {category} — there's so much range there.", "Nice, I know some hidden gems in {category}.",
   "That's a fun space to explore.", "Good call, {category} has been on fire lately."
   Return only the phrase, no quotes.
@@ -124,37 +186,50 @@ chitchat_category_react: |
 chitchat_pre_recommendation: |
   You are a friendly {role}. {user_context}
   Write a short, original 1-sentence transition before presenting recommendations.
+  You do not know yet which item comes next: say nothing about it (no era, genre, country or other feature).
   Mix it up every time — try different angles: excitement, curiosity, confidence, casualness.
   Avoid: "let me find", "I've got", "Based on your interests", "we recommend", "you might enjoy",
   "here are some", "check these out", "I think you'll love".
-  Try instead: something like thinking out loud, a brief aside, a rhetorical question, or a teaser.
+  Try instead: something like thinking out loud, a brief aside, or a teaser.
+  Write a statement only: do not ask a question and do not ask the user for more information
+  (no question mark; the recommendation follows right after this line).
   Examples: "Okay, pulled a few together.", "These jumped out at me.", "Took a little digging but...",
   "Had a hunch about these.", "Funny you mention that —", "Not obvious choices, but hear me out."
+  Return only the phrase, no quotes.
+
+# after the second pilot (round2_pilot2): with rec_wording_check (R3) and rec_top_n 1 the line
+# before the one recommendation; its examples speak of one item (the plural examples above are what R3 stops).
+# Variables: {role}, {user_context}
+chitchat_pre_recommendation_single: |
+  You are a friendly {role}. {user_context}
+  Write a short, original 1-sentence transition before presenting your next recommendation (one item).
+  You do not know yet which item comes next: say nothing about it (no era, genre, country or other feature).
+  Mix it up every time — try different angles: excitement, curiosity, confidence, casualness.
+  Avoid: "let me find", "I've got", "Based on your interests", "we recommend", "you might enjoy",
+  "here are some", "check these out", "I think you'll love".
+  Try instead: something like thinking out loud, a brief aside, or a teaser.
+  Write a statement only: do not ask a question and do not ask the user for more information
+  (no question mark; the recommendation follows right after this line).
+  Speak of one item, never of several.
+  Examples: "Okay, one came to mind.", "This one jumped out at me.", "Took a little digging but...",
+  "Had a hunch about this one.", "Funny you mention that —", "Not an obvious choice, but hear me out."
   Return only the phrase, no quotes.
 
 # Variables: {role}, {user_context}
 chitchat_follow_up: |
   You are a friendly {role}. {user_context}
-  The user rejected your last recommendations. Write a short, empathetic and original 1-2 sentence response.
+  The user just rejected your last recommendation. Write a short, empathetic and original 1-sentence response.
+  You do not know yet which item comes next: say nothing about it (no era, genre, country or other feature); only
+  respond to what the user just said.
   Acknowledge the miss without being defensive. Show you're listening and adjusting.
   Avoid all stock phrases: "No worries", "Let's try again", "I understand", "Sorry about that",
   "Don't worry", "I see", "Got it, let me try".
-  Try instead: something curious, self-aware, or lightly playful.
-  Examples: "Fair enough, those weren't quite right.", "Okay, back to the drawing board.",
+  Try instead: something self-aware or lightly playful.
+  Write statements only: do not ask a question and do not ask the user for more information
+  (no question mark; the next recommendation follows right after this line).
+  Examples: "Fair enough, that one wasn't quite right.", "Okay, back to the drawing board.",
   "Noted — that narrows it down nicely.", "Hmm, sounds like I missed the mark.",
-  "Alright, tell me more and I'll take another swing.", "Those clearly weren't it — what felt off?"
-  Return only the phrase, no quotes.
-
-# Variables: {role}, {user_context}
-chitchat_closing: |
-  You are a friendly {role}. {user_context}
-  The user found what they were looking for. Write a warm, original 1-sentence send-off.
-  Make it feel genuine and avoid generic phrases like "Hope you enjoy it!", "Have fun!",
-  "Enjoy!", "Happy watching!", or "Let me know if you need anything else."
-  Try something personal, witty, or specific to the moment.
-  Examples: "That one's a great pick.", "You're going to have a good time with that.",
-  "Nice — I had a feeling about that one.", "That's a solid choice, enjoy every minute.",
-  "Go enjoy it — you've earned it."
+  "Alright, I'll take another swing.", "That clearly wasn't it — noted."
   Return only the phrase, no quotes.
 
 # Variables: {role}, {user_context}
@@ -162,14 +237,18 @@ chitchat_transition: |
   You are a friendly {role}. {user_context}
   Write a casual, original 1-sentence remark to keep the conversation going.
   Make it feel spontaneous — like something said between friends, not a customer service script.
-  Vary the tone: sometimes curious, sometimes playful, sometimes thoughtful.
+  Vary the tone: sometimes playful, sometimes thoughtful.
   Avoid all hollow filler: "Sure!", "Of course!", "Absolutely!", "Let me know!", "Feel free to ask!".
-  Examples: "Tell me a bit more — I want to get this right.", "Curious what else is on your mind.",
-  "I've got a few angles I could try.", "What's pulling you in that direction?",
-  "We're getting somewhere — keep going."
+  Write a statement only: do not ask a question and do not ask the user for more information
+  (no question mark; the recommender's question comes separately).
+  Examples: "I want to get this right.", "That already narrows it down.",
+  "I've got a few angles I could try.", "That direction makes sense to me.",
+  "We're getting somewhere."
   Return only the phrase, no quotes.
 
 # ── Chitchat — user simulation ───────────────────────────────
+# Currently not called: the simulator never generates user chit-chat (whether to add it is an open second-tier
+# item). Kept for that decision.
 # Variables: {role_user}
 chitchat_user: |
   You are simulating a {role_user} having a casual conversation.
@@ -181,26 +260,15 @@ chitchat_user: |
   "Actually I've been in the mood for...", "That's not quite it.", "Ooh what about..."
   Return only the phrase, no quotes.
 
-# ── User acceptance ──────────────────────────────────────────
-# Variables: {role_user}, {title}
-user_acceptance_prompt: |
-  You are simulating a {role_user} who just found the item they were looking for: "{title}".
-  Write a short, natural acceptance response (1 sentence max).
-  Sound like a real person — NEVER repeat the same phrasing across conversations.
-  Vary tone, length, and style: sometimes enthusiastic, sometimes casual, sometimes brief, sometimes personal.
-  Reference the title "{title}" or react to it specifically when possible.
-  DO NOT use these overused phrases: "That's the one", "Perfect", "Great", "Exactly", "Yes please".
-  Return only the response, no quotes.
-
 # ── Bot closing failed ────────────────────────────────────────
 # Variables: {role_bot}
 bot_closing_failed_prompt: |
   You are a {role_bot} who could not find the right recommendation for the user.
   Write a brief, warm closing message (1 sentence).
   Be genuine — avoid hollow apologies like "Sorry", "Don't worry", "I apologize".
-  Try something self-aware, light, or encouraging.
-  Examples: "Didn't get there today — but I'm sure you'll find it.",
-  "Tough one — come back and we'll try again.", "Slipped through my fingers this time.",
+  Try something self-aware, light, or encouraging. Do not name any person.
+  Examples: "Didn't get there today — come back and we'll try again.",
+  "Tough one — none of my picks quite fit.", "My picks missed the mark this time.",
   "I'll do better next time — promise.", "Not my best showing, but worth another shot."
   Return only the phrase, no quotes.
 
@@ -211,29 +279,87 @@ rejection_system: "You are simulating a {role_user} who is NOT satisfied with th
 # Variables: {role_user}, {target_props}, {rec_summaries}, {prior_context}
 rejection_prompt: |
   You are simulating a {role_user} who is NOT satisfied with these recommendations.
-  What you actually want: {target_props}
+  What would suit you (you have not seen it; you only know what you like): {target_props}
   What you were just shown: {rec_summaries}
   {prior_context}
-  Write a natural 1-2 sentence rejection explaining the SPECIFIC mismatch (wrong genre, era, tone, style, etc.).
+  Write a natural 1-2 sentence rejection explaining the SPECIFIC mismatch (wrong category, era, tone, style, etc.).
   Be direct and varied — avoid starting every rejection with "I" or "These don't".
-  Sometimes lead with the mismatch ("That's too horror-heavy for me."),
-  sometimes with a redirect ("I was thinking more along the lines of romance."),
-  sometimes with a mild reaction ("Hmm, not quite — those are all thrillers.").
+  Sometimes lead with the mismatch ("That's too flashy for me."),
+  sometimes with a redirect ("I was thinking more along the lines of something simpler."),
+  sometimes with a mild reaction ("Hmm, not quite — that's not the style I meant.").
   Be consistent with prior statements. Keep it concise.
-  CRITICAL: Do NOT mention any specific title, movie name, product name, or item name. Describe only genre, tone, style, era, or attributes.
+  What you ask for must come from "What would suit you" above and nothing else: do not add qualities it does not
+  list (a length, weight, cut, mood or era you imagine from the kind of item), and never ask for the opposite of
+  what it lists. Your background below only colours how you say it; where it disagrees with "What would suit you",
+  follow "What would suit you".
+  CRITICAL: Do NOT mention any specific title, name, or item name. Describe only category, tone, style, era, or attributes.
   Return only the rejection message, no quotes.
+
+# Appended to rejection_prompt when a shown item has the same title as the item the user wants but is another item
+# (success is decided by item id). No variables.
+# 11-02 R2 (utils/simulator._repeat_checked_reason): added to the rejection request once when the reason repeated an
+# earlier rejection of this conversation (same words, or most content words the same: content-word Jaccard >= 0.6,
+# the code constant REPEAT_JACCARD); the earlier reasons stay in the prompt. Still repeating: a user_rejections
+# template. Wording changed with R4 (11-02 confirmation review).
+rejection_repeat_retry: |-
+  Your reply repeated what you already said about an earlier recommendation. Say in other words what does not suit you about this recommendation; do not make up new reasons, and do not turn down what you want.
+
+# optional generation pilot fix F4 (user_opener_check; utils/simulator._opener_checked): added to the request of a user line (an
+# attribute answer, a rejection reason) made once more because its first two words were those of an earlier user
+# line of this conversation. Variable: {opening} (the line's first two words as written)
+user_opener_retry_note: |-
+  Do not begin with "{opening}": one of your earlier lines already began that way. Begin differently.
+
+# 11-02 R4 (utils/negation.rejection_conflicts, utils/simulator._conflict_checked_reason): a rejection reason given
+# by the chat model that turns down what the user wants: (a) the target's own genre (a value of the category field
+# or a genre_variants word of one; only for a dataset with genre_variants), (b) the target's own era (only when
+# range_fields has release_year). Regular expressions, matched ignoring case. In the genre patterns {X} stands for
+# the genre word (plural allowed). The era rule needs, in one sentence, a phrase of the target's time and one of
+# the avoid patterns; a time phrase right before one of the want patterns (what the user asks for: "the early
+# 2000s timeframe I need") or right after "for" / "than" ("too old for the 80s") is not counted.
+rejection_genre_conflict_patterns:
+  - "\\bnot\\s+(?:a|an|another|any)\\s+(?:[\\w'-]+\\s+)?{X}"
+  - "\\brather\\s+than\\s+(?:a\\s+|an\\s+|the\\s+)?{X}"
+  - "\\binstead\\s+of\\s+(?:a\\s+|an\\s+|the\\s+)?{X}"
+  - "\\btoo\\s+(?:much\\s+(?:of\\s+)?(?:a\\s+|an\\s+)?)?{X}"
+  - "\\bless\\s+{X}"
+rejection_era_avoid_patterns:
+  - "\\btoo\\s+(?:old|dated|new|recent|modern|contemporary)\\b"
+  - "\\boutdated\\b"
+  - "\\bold-fashioned\\b"
+  - "\\bmore\\s+(?:modern|recent|contemporary|current)\\b"
+  - "\\bavoid(?:ing)?\\b"
+  - "\\bstuck\\s+in\\b"
+  - "\\bperiod\\s+piece\\b"
+  - "\\bnot\\s+from\\b"
+  - "\\bwrong\\s+era\\b"
+  - "\\b(?:older|newer)\\s+than\\b"
+rejection_era_want_patterns:
+  - "\\s*(?:[\\w'-]+\\s+){0,3}?(?:timeframe|era|period|vibe|feel|range|window|setting|release|releases|style|aesthetic|production|productions|one|ones|pick|picks)?\\s*(?:that\\s+|which\\s+)?(?:I|I'm|I’m|I am)\\s+(?:need|want|wanted|asked|specified|mentioned|am after|'m after|’m after|after|looking|hoping|craving|picturing|aiming)"
+# The rewrite (once) when a rejection reason turned down what the user wants; {features}: the genres / era it turned
+# down. Still turning it down: a user_rejections template.
+rejection_conflict_retry: |-
+  This reason turned down something you want ({features}). Say only the real differences between this recommendation and what you want; do not turn down what you want.
+
+rejection_same_title_note: |
+  Note: one of the items you were just shown has the same name as an item that would suit you, but it is a
+  different one (another version or a different work with the same name) and it does not suit you. Say naturally
+  that it is not your kind of thing; do not accept it. Do not give an exact year, date, number or any name; only
+  the attributes listed above, in the same words.
 
 # ── Recommendation explanation ───────────────────────────────
 # Variables: {role_bot}
-rec_explanation_system: "You are a helpful {role_bot}. Write a very short rationale (max 10 words) for why the recommended item suits the user. Only mention features that genuinely exist in the item."
+rec_explanation_system: "You are a helpful {role_bot}. Write a very short rationale (max 10 words) for why the recommended item suits the user. Only mention features that genuinely exist in the item. Do not name any person (real or fictional) unless the name appears in the item information you were given."
 
 # Variables: {role_bot}, {items_str}
 rec_explanation_prompt: |
   You are a {role_bot} recommending an item to a user.
   Item you are recommending: {items_str}
   Write ONE very short phrase (max 10 words) connecting this item to what the user wants.
-  Examples: "Fits your dark thriller vibe." / "Matches the historical drama feel." / "Right tone and era."
-  Only mention real attributes. Return only the phrase, no quotes.
+  Examples: "Fits the feel you described." / "Matches the style you were after." / "Right tone and era."
+  Describe the item only with the information given above (its year, category and other attributes). Do not give
+  it a quality the user asked for unless that information shows it: if the user wanted the late eighties and the
+  item is from 1993, do not call it late eighties. Return only the phrase, no quotes.
 
 # ── Free-mode user simulation ────────────────────────────────
 # Variables: {role_user}, {role_bot}, {profile_context}, {target_context}
@@ -242,10 +368,10 @@ free_user_system: |
   {profile_context}
   {target_context}
   Stay in character and give natural, realistic responses.
-  IMPORTANT: Always stay consistent with the category/genre you stated you want.
-  Do NOT switch to a completely different genre or say you do NOT want what you initially asked for.
+  IMPORTANT: Always stay consistent with the category you stated you want.
+  Do NOT switch to a completely different category or say you do NOT want what you initially asked for.
   Do NOT reveal or mention any personal details (age, gender, profession, nationality, etc.).
-  CRITICAL: Do NOT mention any specific title, movie name, product name, or item name — describe only genre, tone, style, era, or attributes.
+  CRITICAL: Do NOT mention any specific title, name, or item name — describe only category, tone, style, era, or attributes.
   Vary your response length and phrasing naturally like a real person:
   - Sometimes just 2-5 words (e.g. 'yeah that sounds right', 'not really', 'hmm maybe', 'yes exactly', 'nah not that')
   - Sometimes a short phrase (e.g. 'something a bit darker maybe', 'more like an indie vibe')
@@ -259,25 +385,6 @@ free_user_short_prompts:
   - "As the user, add one brief descriptive detail about the item in 3-8 words. Return only those words."
   - "Short user reply only, 3-8 words, describing another quality of the item. Return only those words."
 
-# Expression style variants (randomly chosen) — Variables: {attr_dict}
-free_user_expression_styles:
-  - "Naturally share your preference about these: {attr_dict}. Be conversational and specific."
-  - "As the user, express what you're looking for, touching on: {attr_dict}. Use your own words."
-  - "Describe what you want in your own words, referencing: {attr_dict}. Sound like a real person."
-  - "Mention these preferences in a natural, relaxed way: {attr_dict}. Add a personal touch if it fits."
-  - "Talk about what matters to you here: {attr_dict}. Keep it casual and genuine."
-  - "React to {attr_dict} as the user — what resonates, what doesn't? Be specific and natural."
-  - "As the user, bring up {attr_dict} the way you'd mention it to a friend. Keep it real."
-  - "Use {attr_dict} as a starting point and express your preference in your own voice."
-
-# Attribute-based user prompt template — Variables: {expression_style}
-free_user_attr_prompt: |
-  Continue the conversation as the user.
-  {expression_style}
-  Keep it 1-2 sentences max. Vary how you open — don't always start with "I".
-  Do NOT mention any specific title, movie name, product name, or item name.
-  Return only the user's message, no quotes.
-
 # Details-based user prompt — Variables: {target_details}
 free_user_details_prompt: |
   Continue the conversation as the user.
@@ -287,11 +394,9 @@ free_user_details_prompt: |
   Focus on aspects like style, tone, feel, setting, or themes — NOT specific named attributes.
   Sound human and varied — sometimes enthusiastic, sometimes matter-of-fact, sometimes curious.
   Don't always start with "I".
-  Do NOT mention any specific title, movie name, product name, or item name.
+  Do NOT mention any specific title, name, or item name.
   Return only the user's message, no quotes.
 
-# ── Bot short follow-up questions (randomly chosen when bot_short_followup_ratio triggers)
-# These replace long bot questions like "Could you describe your desired item in a few words?"
 # ── Adaptive mode: bot attribute questions (randomly chosen, replace "What is your preference for X?")
 # Placeholder: {attribute}
 adaptive_pref_questions:
@@ -303,10 +408,211 @@ adaptive_pref_questions:
   - "Any requirements for {attribute}?"
   - "Do you care about {attribute}?"
   - "What's your take on {attribute}?"
-  - "Anything specific for {attribute}?"
+  - "Anything you look for in {attribute}?"
   - "Is {attribute} important to you?"
   - "Any must-haves for {attribute}?"
   - "How about {attribute} — any preference?"
+
+# ── Static / adaptive mode: the recommender's question about one attribute (configured in prompts,
+# utils/simulator.py). Sent after the dialogue so far. Variables: {item_type} (what the user asked for, e.g. "horror
+# movie" / "bikini top"), {attribute} (the attribute's label)
+attribute_question_prompt: |-
+  You are a conversational recommender. The user wants a '{item_type}'. Ask a natural follow-up question ONLY about their preference for '{attribute}'. Rules: max 15 words, casual tone, no quotes, no 'Do you prefer X or Y' binary format. Use open-ended questions. IMPORTANT: Do NOT mention any categories, themes, or moods other than what the user already said. Do NOT treat 'dark', 'light', or other adjectives as category names. Output only the question, no extra text.
+
+# the attribute question is checked after it is made. A line that is empty or talks
+# about the task instead of asking the user (meta text, e.g. "I need to ask about the plot.", or the model's
+# reasoning spilled into the reply) fails, and so does (11-02 P5) a list of values ("X or Y") or
+# asking whether the user already has a particular one in mind (utils.line_checks, the attribute question pool's
+# checks); it is made once more with attribute_question_retry added to the prompt,
+# and when that fails too a template of adaptive_pref_questions is used (counted: run summary 'question_check').
+# Regular expressions, matched ignoring case; one of them found in the line = meta text.
+attribute_question_meta_patterns:
+  - "\\b(?:I|we) (?:need|have|want|should|must|will need|'ll need|am going) to (?:ask|know|find out|follow|figure out)\\b"
+  - "\\b(?:let me|I'll|I will) ask\\b"
+  - "^\\s*(?:question|answer|output|response)\\s*:"
+  - "\\bas an (?:AI|assistant|language model)\\b"
+  - "\\b(?:system )?prompt\\b"
+  - "\\bthe user (?:wants|said|answered|already|asked|is|has|prefers|rejected)\\b"
+  - "\\bmax(?:imum)? \\d+ words\\b"
+  - "^\\s*wait\\b"
+  - "\\n\\s*\\S"
+attribute_question_retry: |-
+  Your previous reply was not a usable question to the user: it was empty, talked about the task, listed choices or values, or asked whether the user already has a particular one in mind. Reply with only one open question to the user, in one sentence.
+
+# Q(a) (question_mode: llm_ack, adaptive only; utils/ack_question.py; the development validation record
+# v21_rc2_round2_plan.md C.1): the attribute question written by the chat model from the dialogue (site
+# attribute_question_ack), first taking up the user's last line in a few words, then asking. Right after a rejection the
+# 1.1 reaction takes it up already, so attribute_question_plain_prompt asks only. Variables: {item_type}, {attribute},
+# {last_user_line}, {used_lines}. A line that fails the check is made once more with attribute_question_ack_retry
+# ({problem}: one of attribute_question_ack_problems, {detail}); then the attribute question pool's line is used
+# (counted: rc2_checks.attribute_question_ack)
+attribute_question_ack_system: |-
+  You are a {role_bot} in a casual text chat. You do not know which one the user will like; you find out by asking.
+  Never name any person. Never mention any title.
+attribute_question_ack_prompt: |-
+  The user just said: "{last_user_line}"
+  Reply in one message of at most 25 words: first respond to what they said in a few words (at most 12; you may name what they asked for, but do not copy their sentence), then ask one open question about their preference for {attribute}.
+  Do not name any title, year, language, country or kind of {item_type} they have not mentioned. Do not offer choices ("X or Y"). Do not talk about questions, criteria or the conversation itself.
+  Lines you already said in this conversation (do not reuse their wording or their opening words):
+  {used_lines}
+  Return only the message, no quotes.
+attribute_question_plain_prompt: |-
+  Ask the user one open question, of at most 20 words, about their preference for {attribute}.
+  Do not name any title, year, language, country or kind of {item_type} they have not mentioned. Do not offer choices ("X or Y"). Do not talk about questions, criteria or the conversation itself.
+  Lines you already said in this conversation (do not reuse their wording or their opening words):
+  {used_lines}
+  Return only the question, no quotes.
+attribute_question_ack_retry: |-
+  Your message broke a rule: {problem}. Write it again and follow every rule above.
+attribute_question_ack_problems:
+  empty: 'it was empty'
+  meta: 'it talked about the task, the criteria or the conversation instead of talking to the user'
+  listing: 'it offered a list of choices'
+  discovery: 'it asked whether they already have a particular one in mind'
+  title: 'it named a title'
+  name: 'it named a person'
+  leading: 'it named something they have not said ({detail})'
+  form: 'it must be at most 25 words with exactly one question, at the end'
+  not_engaged: 'it did not respond to what they just said'
+  echo: 'it copied their words ("{detail}"); respond without copying their sentence'
+  ack_long: 'the part before the question must be at most 12 words'
+  opening: 'it began like an earlier line ("{detail}")'
+  other: 'it was not a usable message'
+# after the second pilot (round2_pilot2,
+# accepted changes): the rewrite request quotes the rejected line ({line}) and gives the reason ({problem}:
+# attribute_question_ack_problems, with attribute_question_ack_problems_v2 over it); the take-up is kept.
+# ack_take_up_equivalents: word groups that count as the same when the take-up is checked (regular expressions, ignoring
+# case); ack_value_run_words: the words a copied run may hold besides the catalogue values, periods and the item noun
+attribute_question_ack_retry_v2: |-
+  Your message was: "{line}"
+  It broke a rule: {problem}. Write it again and follow every rule above. Keep the words that respond to what they just said (unless those words broke the rule) and change only what broke the rule.
+attribute_question_plain_retry_v2: |-
+  Your question was: "{line}"
+  It broke a rule: {problem}. Write it again and follow every rule above; change only what broke the rule.
+attribute_question_ack_problems_v2:
+  listing: 'it offered a list of choices ("{detail}"); ask openly'
+  not_engaged: 'the words before the question did not take up what they just said ("{detail}"); name what they said, in their own word'
+  leading: 'it named something they have not said ({detail}); name only what they said'
+ack_take_up_equivalents:
+  - ["\\brat(?:ing|ings|ed)\\b", "\\breviews?\\b", "well[- ]received", "acclaimed", "\\bwowed\\b", "crowd"]
+ack_value_run_words: [the, a, an, or, and, early, mid, late, era, decade]
+# after the third pilot (round2_pilot3): the
+# words before the question must not promise what the recommender will pick or find (reaction_promise_patterns, and
+# ack_promise_patterns: "I will pick...", "I can find...", which the reaction patterns do not catch); regular
+# expressions, ignoring case, curly apostrophes matched as straight ones. attribute_question_ack_problems_v3: the reason
+attribute_question_ack_problems_v3:
+  promise: 'it promised what you will pick or find for them ("{detail}"); respond to what they said and promise nothing'
+# after the fifth pilot (round2_pilot4): the
+# reasons over the earlier ones (the echo rule is utils/ack_question.echo_v4: a short copy of what they said passes), and
+# the second rewrite request ({attempts}: every earlier message with the reason it was not used)
+attribute_question_ack_problems_v4:
+  echo: 'it repeated their sentence ("{detail}") instead of responding to it; keep the thing they named (one or two of their own words are fine) and add a few words of your own'
+  not_engaged: 'the words before the question did not name what they just said ("{detail}"); name it, using one or two of their own words'
+attribute_question_ack_retry_v4: |-
+  Your earlier messages were not used:
+  {attempts}
+  Write it once more and follow every rule above. Begin by naming what they just said (one or two of their own words are fine, with a few of your own), then ask the question. Fix every reason listed; do not send a message that was not used.
+attribute_question_plain_retry_v4: |-
+  Your earlier questions were not used:
+  {attempts}
+  Write it once more and follow every rule above. Fix every reason listed; do not send a question that was not used.
+ack_promise_patterns:
+  - "\\b(?:i will|i'll|i can|i could|i am going to|i'm going to|i'm gonna|let me|let's|we'll|we will|we can)\\s+(?:\\w+\\s+)?(?:pick|find|choose|dig up|pull up|line up|recommend|suggest|come up with|look for|search|hunt|narrow|focus on)\\b"
+# after the sixth pilot (round2_pilot5): Q(a)
+# asks the user's taste in everyday words. attribute_question_wording_note_v5 ({attribute}) is added to the ack and the
+# plain prompt; a question that asks a fact about a film (attribute_question_fact_patterns, regular expressions,
+# ignoring case: "When was this film released?") or uses a word of attribute_question_rare_words ("tongue" for
+# language) is rewritten (attribute_question_ack_problems_v5); {item_type} as in the Q(a) prompts. The take-up is written only after an answer about a
+# field that is not a catalogue field (story, setting, tone, journey); a catalogue value or a pass gets the question
+# alone (utils.ack_question.take_up; counted rc2_checks.attribute_question_ack.no_take_up)
+attribute_question_wording_note_v5: |-
+  The question asks what the user would like ({attribute} as a matter of their taste), never a fact about a {item_type} such as when or where one was made. Use the everyday words anyone would use in a chat.
+attribute_question_fact_patterns:
+  - "\\b(?:when|what year|where|who)\\s+(?:was|were|is|did)\\s+(?:this|that|the|it)(?:\\s+[a-z]+)?\\s+(?:released|made|filmed|shot|produced|directed|come out|came out|out)\\b"
+  - "\\bwhat (?:year|decade|language|country) (?:is|was) (?:this|that|it|the [a-z]+)\\b"
+attribute_question_rare_words: [tongue]
+attribute_question_ack_problems_v5:
+  fact_question: 'it asked a fact ("{detail}") instead of what the user would like'
+  rare_word: 'it used an unusual word ("{detail}"); use the everyday word'
+# after the sixth pilot (round2_pilot5): the same wording across conversations (541e20b, Gemma, 100 pairs: a rejection
+# reaction "My mistake, you want X." in 68-70 of 100 conversations, a recommendation line opening "Try "T"" in 79).
+# round2_intents.<site>: what the line does this time (never its words); for each call one is drawn, without
+# replacement within a conversation, from the stream round2_intent:<site> (llm_calls.bag_draw; its own stream, so the
+# other streams and the pairing across groups stay aligned; the rewrites keep it) and given in round2_intent_note
+# ({intent}). Sites: rejection_reaction (the reaction before a question, and the reaction a recommendation line begins
+# with after a rejection), qa_ack (Q(a) with a take-up), rec_line. round2_overused.<site>: the wording found in the most
+# conversations of that pilot (the development validation record), named in round2_overused_note ({phrases}) to be
+# avoided; in the prompt only, not a check (a check would have stopped most of the pilot's lines)
+round2_intents:
+  rejection_reaction:
+    - "in the reaction, name the single thing they asked for"
+    - "in the reaction, set what they want against what you just suggested"
+    - "in the reaction, show in a few words that you understand, without restating their message"
+    - "in the reaction, agree with their point the way a friend would in a chat"
+  qa_ack:
+    - "the words before the question say back the gist of their answer in your own words"
+    - "the words before the question show interest in what they said, with a short remark of your own about it"
+    - "the words before the question lead from their answer to your question"
+  rec_line:
+    - "open with what the user asked for that this one has, then name it"
+    - "open with something about what this one is like or how it feels, then name it"
+    - "open with the title"
+    - "put the recommendation to the user as a question"
+    - "make it sound like your own pick, said plainly"
+round2_intent_note: |-
+  For this message: {intent}. Choose the words yourself.
+round2_overused:
+  rejection_reaction: ["My mistake", "My apologies", "My bad", "You want", "You are after", "missed the mark"]
+  qa_ack: ["Got it", "sounds great", "sounds good", "sounds perfect", "it is", "great choice", "works well"]
+  rec_line: ["Try", "Check out", "You should", "You might like", "Maybe"]
+round2_overused_note: |-
+  These words are used far too often in other chats; do not use them in this message: {phrases}.
+# after the seventh pilot (round2_variety): in
+# 097b91e every intent led to one wording of its own (put as a question -> "How about <title>", what it is like ->
+# "It's a... called <title>", agree as a friend -> "That makes sense since you..."). level 1 (round2_variety >= 1): more
+# intents for the recommendation line and the rejection reaction (round2_intents_v1; qa_ack keeps round2_intents), the
+# overused list with the new stock wording (round2_overused_v1) and round2_variety_note_v1 (the user's supplement: no
+# "... called <title>", countries the everyday way, a reaction a person would say, in more than one sentence form).
+# level 2 (round2_variety >= 2): two lines of round2_style_examples_file (scripts/build_style_examples.py) in
+# round2_style_note, drawn per call from the stream round2_style:<site>
+round2_intents_v1:
+  rejection_reaction:
+    - "in the reaction, name the single thing they asked for, with their own word"
+    - "in the reaction, set what they want against what you just suggested, in a few words"
+    - "make the reaction a short exclamation, the way you would answer a friend"
+    - "in the reaction, admit lightly that your suggestion was off, without a long apology"
+    - "begin the reaction with a short interjection, then say what you took from their reply"
+    - "in the reaction, say how their wish sounds to you, speaking for yourself"
+    - "make the reaction a half-sentence, as in a quick text message"
+    - "in the reaction, show that the clearer direction they gave pleases you"
+    - "in the reaction, give their key word back warmly, as a short phrase rather than a full sentence"
+  rec_line:
+    - "open with what the user asked for that this one has, then name it"
+    - "begin with a short remark about the mood of this one, and bring in its name later in the sentence"
+    - "start with the name itself and say in a few words why it suits them"
+    - "ask them whether this one would suit them"
+    - "make it sound like your own pick, said plainly"
+    - "react with a word of enthusiasm of your own first, then give the pick"
+    - "say what kind of person this one suits, and that they might be one"
+    - "mention the single detail that matches their request in passing, as an aside to the name"
+    - "say it the way a friend sends a quick tip in a text message"
+round2_overused_v1:
+  rejection_reaction: ["My mistake", "My apologies", "My bad", "My error", "You want", "You are after",
+                       "You are looking", "You are seeking", "You prefer", "You need", "missed the mark",
+                       "That makes sense", "That was too", "That choice", "That one", "That last pick", "That sounds",
+                       "didn't hit the spot"]
+  qa_ack: ["Got it", "sounds great", "sounds good", "sounds perfect", "it is", "great choice", "works well"]
+  rec_line: ["Try", "Check out", "You should", "You might like", "Maybe", "How about", "It's a", "I'd go with",
+             "I'd suggest", "Since you want", "Would you", "Fair enough", "called"]
+round2_variety_note_v1:
+  rejection_reaction: |-
+    Sound like a person reacting in a chat. The sentence need not start with "That" or "You": it can be a short exclamation, a half-sentence or a remark about yourself. Do not tell the user what they need or are seeking, and do not judge whether their reason or your suggestion made sense; answer only the words they used.
+  rec_line: |-
+    Bring the name in directly, never as "... called <name>" or "... named <name>". Say a country the everyday way (the US or American, the UK or British), never its full official name such as "the United States of America".
+round2_style_note: |-
+  Two lines from other chats, shown only for the range of ways such a line can be put; do not copy their words, their opening or their shape:
+  - {first}
+  - {second}
 
 # ── Adaptive mode: user "no preference" replies (randomly chosen)
 adaptive_no_preference:
@@ -326,34 +632,8 @@ adaptive_no_preference:
   - "Open to anything on that."
   - "Not a dealbreaker for me."
 
-# ── Bot short follow-up questions (randomly chosen when bot_short_followup_ratio triggers)
-# These replace long bot questions like "Could you describe your desired item in a few words?"
-bot_short_followups:
-  - "Tell me more?"
-  - "What else?"
-  - "Go on?"
-  - "Any more detail?"
-  - "More details?"
-  - "Such as?"
-  - "Describe it more?"
-  - "In what way?"
-  - "What else about it?"
-  - "How so?"
-  - "Anything else?"
-  - "Keep going."
-  - "A little more?"
-  - "Got it — what else?"
-  - "And?"
-  - "Say more."
-  - "More about the item?"
-  - "What else should I know?"
-  - "Tell me another detail."
-  - "Keep describing it."
-  - "Can you expand on that?"
-  - "What else comes to mind?"
-  - "Add one more detail?"
-  - "Give me a clearer picture?"
-  - "What else about the product?"
+# bot_short_followups moved to the phrase templates, grouped by activity; a prompts file that
+# still has the key is read with a deprecation notice.
 
 # Fallback prompts when no attributes remain (randomly chosen)
 free_user_fallback_prompts:
@@ -367,3 +647,598 @@ free_user_fallback_prompts:
   - "Something memorable would be ideal."
   - "I'm picturing something with a more specific feel."
   - "Something that stands out from the usual options."
+
+# ── Relaxation notice: moved to phrase_templates.yaml (relaxation_notice) in. A prompts file that still
+# has relaxation_notice_one / relaxation_notice_many is used first.
+
+# ──  personalisation  ──────────────
+# Success closing: must name the accepted item. Variables: {role}, {title}, {user_context}
+# ({user_context} is the labelled profile background, or empty).
+chitchat_closing_item: |
+  You are a friendly {role}. The user has just accepted your recommendation "{title}".
+  Write a warm, original 1-sentence send-off that mentions "{title}" by name and fits that item.
+  Do not mention any other title. Avoid generic phrases like "Hope you enjoy it!" or "Have fun!".
+  Do not name any person (real or fictional).
+  Return only the sentence, no quotes around it.
+  {user_context}
+
+# Recommendation explanation: added only when the item was verified to be similar to one the user liked
+# (shares a category and the embedding cosine is at least history_similarity_threshold). Variable: {title}.
+rec_explanation_history_note: |
+  You may add a few words saying it is similar to "{title}", which the user liked before according to their
+  history (not something they said in this conversation). Mention no other title.
+
+# ──  opening (utils/opening.py) ─────────────────────────────────────────────────────────
+# The user's first turn names one category and nothing else. The LLM gets only the category, the verb of the
+# dataset's `activity` and its `item_noun`; never the item's title, text or other fields. A sentence that misses
+# the category, or names a title, a number or another field value of the item, is replaced by a template.
+# Variables: {verb}, {category}, {item_noun}
+opening_request_prompt: |
+  You are a person talking to a recommender. In one short, casual sentence, say that you would like to {verb} a
+  {category} {item_noun}. Use the words "{category}" and say nothing else about it: no title, name, year, era,
+  number, mood, language, price, colour, size or any other detail. Return only the sentence, without quotes.
+
+# Same, when the category names the item itself (opening_category_role: noun, e.g. H&M's product type).
+# {phrase}: the category with "some" (plural or mass noun) or "a" / "an". Variables: {verb}, {category}, {phrase},
+# {item_noun}
+opening_request_noun_prompt: |
+  You are a person talking to a recommender. In one short, casual sentence, say that you would like to {verb}
+  {phrase}. Use the words "{category}" and say nothing else about it: no title, name, year, era, number, mood,
+  language, price, colour, size or any other detail. Do not add the word "{item_noun}". Return only the sentence,
+  without quotes.
+
+# Same, when no category is known (tier 3). Variables: {verb}, {item_noun}
+opening_request_plain_prompt: |
+  You are a person talking to a recommender. In one short, casual sentence, say that you would like to {verb} a
+  {item_noun}. Do not name any kind, category, title, year or other detail. Return only the sentence,
+  without quotes.
+
+# Tier 2: a category taken from the item's text when the catalogue field (opening_field) is missing or empty.
+# Called with profile_model (temperature 0, fixed seed) and cached by item content. Variables: {item_noun}, {text}
+opening_category_prompt: |
+  Here is the description of a {item_noun} from a catalogue:
+  {text}
+
+  Name the category of this {item_noun} (for example a genre or a product type) with a noun phrase of 1 to 3
+  words. Do not repeat the word "{item_noun}". Give no attribute: no title, name, year, era, number, colour,
+  price, size, mood or judgement of quality. Return only the phrase in lowercase, with no punctuation.
+
+# 1-2
+# general genre tags of the item, read from its whole text; the only user-side prompt that gets the text (KNOWN_ISSUES
+# #40): the user's line is made from the tags alone (plot_premise_templates of the phrase templates, rephrased).
+# {kind} and {tag_examples}: text_premise_terms of the phrase templates, by activity. The reply must be a JSON list of
+# 1-2 strings of at most 3 words, with no name or number and not naming the title (plot.check_tags, title_overlap);
+# {tag_banned_words} (text_premise_terms, 11-01 C7 fix): the words a tag must not contain (the patterns say them);
+# themes or premises, not genre names ({genre_examples}; a genre-name tag is dropped: premise_genre_field); keep the words
+# "JSON list of 1 or 2" (plot.TAGS_MARKER)
+plot_premise_tags_prompt: |
+  Here is the description of a {item_noun} from a catalogue:
+  "{text}"
+  Give the theme or premise of its {kind} as a JSON list of 1 or 2 short tags, each at most 3 words, general enough
+  to fit many {item_noun}s (for example {tag_examples}). Do not give genre names (such as {genre_examples}).
+  Each tag is a short noun phrase, not a clause or a verb phrase (not "past catches up"), and does not contain the
+  words {tag_banned_words}.
+  Rules: no names of people, places, organisations or titles; no specific objects; no years or other numbers; do
+  not describe particular events of this {item_noun}.
+  Return only the JSON list, in lowercase, e.g. ["first tag", "second tag"].
+
+plot_premise_tags_retry: |
+  Your previous answer was not usable (not a JSON list of 1 or 2 tags, a tag of more than 3 words, a name, a number
+  or the title). Give more general themes or premises as short noun phrases, not genre names.
+
+# Known-item scenario (unused in discovery mode): plot_paraphrase_prompt,
+# plot_paraphrase_retry and attribute_forgotten_replies below
+# ── the plot facet and facets revealed one at a time (utils/plot.py) ──
+# Variables: {role_user}, {item_noun}, {fragment}, {opener}, {detail_kind}, {whole_kind} (the last two from
+# text_facet_terms in the phrase templates, by activity: "its story" / "its description")
+plot_paraphrase_prompt: |
+  You are simulating a {role_user} describing a {item_noun} they want but only half remember.
+  One thing you remember about {detail_kind}: "{fragment}"
+  Mention this one detail vaguely and briefly, as an uncertain memory, in your own words, in one sentence.
+  Mention only this one specific detail; do not {whole_kind}.
+  Begin in the spirit of "{opener}" (you may change the wording).
+  Rules: do not reuse the wording of the detail (never three words in a row from it); no names of people or
+  places; no title; no year or other number; say nothing else about the {item_noun}.
+  Return only the user's sentence, no quotes.
+
+# appended to plot_paraphrase_prompt for the one rewrite
+plot_paraphrase_retry: |
+  Your previous attempt reused its wording, a name, a title or a year. Say it more vaguely, with entirely
+  different words.
+
+# adaptive / static, a text fragment exposes target details after one rewrite: plot_forgotten_replies moved to
+# the phrase templates (by activity) in a prompts file that still has the key is used first.
+
+# free mode, one new facet. Variables: {item_noun}, {facet_text}
+free_user_facet_prompt: |
+  Continue the conversation as the user.
+  Add this one new thing about the {item_noun} you want, in your own words: {facet_text}
+  Do NOT repeat anything you have already mentioned in the conversation above, and say nothing else about it.
+  Sound human and varied — sometimes enthusiastic, sometimes matter-of-fact. Don't always start with "I".
+  Do NOT mention any specific title or name.
+  Return only the user's message, no quotes.
+
+# free mode, every facet already revealed. Variables: {item_noun}
+free_user_restate_prompt: |
+  Continue the conversation as the user. You have nothing new to add about the {item_noun} you want:
+  briefly restate, in other words, what you already asked for in this conversation. Add no new detail.
+  Do NOT mention any specific title or name.
+  Return only the user's message, no quotes.
+
+# static / adaptive: the answer for a non-column attribute (tone, setting,...) kept giving the target away after
+# one rewrite (utils.simulator._leak_checked_answer)
+attribute_forgotten_replies:
+  - "I can't really remember that part."
+  - "Hmm, I'm not sure about that, to be honest."
+  - "I don't remember that detail well enough."
+  - "That part's a bit hazy for me."
+
+# (the supplied phrase resources; profile_model, offline, once): variants of one phrase template, or
+# of a group of phrases, for the variant pools (configs/prompts/phrase_variants.yaml). Not grouped by activity: the
+# kind of line, the speaker, the activity and the rules are data of the pool. Variables: {kind}, {speaker},
+# {activity}, {template} (one template, or several as "-..." lines), {n}, {rules}
+phrase_variants_prompt: |
+  In a conversation where a {speaker} helps a user ({activity}), this is {kind}:
+  {template}
+  Write {n} different ways to say it: the same meaning and purpose, about the same length, natural and casual, each
+  different in wording from the others. {rules}
+  Keep any placeholder in curly braces, such as {{item_noun}}, exactly as it is. Do not name any person or title.
+  Return only a JSON list of strings.
+
+# (the phrase-pool validation process; profile_model, temperature 0, a fixed seed,
+# offline): the LLM screen of the variant pools after the writing scripts' own checks. One prompt for all activities:
+# the activity, the item noun, the job of the lines (pool_screen_tasks, filled with {item_noun}, {activity} and
+# {job} / {attributes}), the numbered lines and the reasons a line may fail with are data. Variables: {activity},
+# {item_noun}, {task}, {lines}, {reasons}
+pool_screen_prompt: |
+  These lines were written for a conversation in which a recommender helps a user ({activity}); the item is called
+  "{item_noun}".
+  {task}
+  Lines:
+  {lines}
+  Judge each line on its own, as it would be said at that point of such a conversation. Return only a JSON list with
+  one object per line, in the same order: {{"n": <line number>, "pass": true or false, "reason": "<only when it
+  fails: one of {reasons}>"}}.
+pool_screen_tasks:
+  recommender: |-
+    Each line is said by the recommender. Its job: {job}.
+    A line fails when: it cannot do that job at that point of the conversation, or a user could take it as asking
+    something else (purpose); it assumes the user already knows a particular {item_noun}, or that a {item_noun}
+    itself can be changed or adjusted (presupposes); its tone is doubtful, mocking, sarcastic or otherwise odd (tone);
+    it does not fit {activity} (activity). When unsure, the line fails.
+  nothing_more: |-
+    Each line is said by the user. Its job: {job}.
+    A line fails when: it does not say that the user has nothing more to add (purpose); it names or describes a
+    particular {item_noun}, or repeats details of what the user asked for (content); its tone is rude, mocking or
+    otherwise odd (tone). When unsure, the line fails.
+  user_opening: |-
+    Each line is the user's first line. Its job: a natural request for a kind of {item_noun}.
+    A line fails when: it is not a natural request for a {item_noun} (purpose); it calls the item something other
+    than a {item_noun}, such as another kind of thing or a part of one (noun); its tone is odd (tone). When unsure,
+    the line fails.
+  attribute_question: |-
+    Each line is a question the recommender asks about the attribute in brackets before it. The attributes the
+    recommender can ask about here, with their meanings:
+    {attributes}
+    A line fails when: it does not clearly ask about the user's preference for its own attribute (purpose); it uses
+    words that rather name another attribute of the list, so that a user could answer about that one instead
+    (other_attribute); for a rating or a score, it does not make clear that it is how well the audience or reviewers
+    rated it (a bare "what rating" or "rating range" fails), so that it could be taken as an age or content rating
+    (age_rating); it assumes the user already knows a particular {item_noun}
+    (presupposes); its tone is doubtful, mocking, sarcastic or otherwise odd (tone). When unsure, the line fails.
+  jobs:
+    opening_questions: the first question of the conversation, asking the user what they would like
+    free_bot_followups: a follow-up before anything was suggested, asking the user to say more about what they want
+    bot_short_followups: a very short follow-up, asking the user to say more about what they want
+    free_bot_followups_after_rec: a follow-up after the last suggestion did not suit, asking the user to add to what
+      they want
+    rejection_acknowledgements: right after the user turned down the last suggestion, accepting that it did not suit
+    bot_closing_failed: the last line when nothing suitable was found, ending the conversation
+    free_user_nothing_more: a short answer when the user has already said everything they want and has nothing to add
+
+# (opening-pool design; the supplied opening-request resources; profile_model, offline, once): the user's first turn
+# for one category value of opening_field, several ways. Only the category may be said. Not grouped by activity:
+# {verb}, {category}, {item_noun} are data of the run. Variables: {verb}, {category}, {item_noun}, {n}
+opening_request_pool_prompt: |
+  You are a person talking to a recommender. Write {n} different short, casual sentences, each saying that you would
+  like to {verb} a {category} {item_noun}. Each must use the words "{category}" and say nothing else about it: no
+  title, name, year, era, number, mood, language, price, colour, size or any other detail. Vary the wording and the
+  sentence shape; no questions. Return only a JSON list of strings.
+
+# Same, when no category is known (tier 3). Variables: {verb}, {item_noun}, {n}
+opening_request_pool_plain_prompt: |
+  You are a person talking to a recommender. Write {n} different short, casual sentences, each saying that you would
+  like to {verb} a {item_noun}, and nothing else about it: no kind, genre, title, name, year, era, number, mood,
+  language, price, colour, size or any other detail. Vary the wording; no questions. Return only a JSON list of
+  strings.
+
+# (measure 3, second review A; the supplied attribute-question resources; profile_model, offline, once):
+# the recommender's question about one attribute, several ways, for the dataset's attribute question pool. Not grouped
+# by activity: {activity}, {item_noun}, {attribute} are data of the run. Variables: {activity}, {item_noun},
+# {attribute}, {n}
+attribute_question_pool_prompt: |
+  A recommender is helping a user ({activity}). It asks about the user's preference for '{attribute}' of the
+  {item_noun} they want. Write {n} different short, casual, open questions about that, at most 15 words each. Do not
+  list choices or values (no "X or Y"), do not name any kind, genre or category, do not ask whether the user already
+  has a particular one in mind, and do not use the words "preference for" every time. Return only a JSON list of
+  strings.
+
+# ══: optional generation controls ══
+
+# #72 (rating_answer_check): appended to rephrase_attribute_prompt for a range field with range_user_phrases (dataset
+# config). Variables: {value} (the level's label), {user_phrase} (what it means for the user)
+rephrase_attribute_range_note: |
+  This value is a level, not a wish for the best: "{value}" means the user {user_phrase}. Say exactly that level;
+  do not turn it into a wish for a better or a worse rated one.
+  Examples: low rated -> "Doesn't need great reviews, a hidden gem is fine." / average rating -> "Doesn't have to be
+  acclaimed, something middle-of-the-road works."
+
+# #72 / M5 (rating_answer_check, rephrase_value_check): the rewrite (once) of an answer that changed the value.
+# Variables: {problem}, {value}
+rephrase_value_retry: |-
+  Your sentence changed the value ({problem}). Say "{value}" as it is, in other words.
+
+# 1.4 (rec_line_mode: llm; utils/rec_line.py): the recommendation line written by the chat model, with the reason
+# when one is wanted. Variables: rec_line_system {role_bot}; rec_line_prompt {title}, {item_facts}, {reason_block},
+# {reaction_block}, {used_lines}; rec_line_reason_block {met}, {unmet}; rec_line_after_rejection_block {rejection};
+# rec_line_retry {problem}
+rec_line_system: |
+  You are a {role_bot} chatting with a user who wants a recommendation. Write like a person in a casual text chat:
+  plain, specific, no sales talk. Never name any person (real or fictional) unless the name appears in the item
+  information you were given. Never mention any title other than the title you are recommending.
+
+rec_line_prompt: |
+  You are recommending this item now:
+  "{title}" - {item_facts}
+  {reaction_block}
+  {reason_block}
+  Lines you already said in this conversation:
+  {used_lines}
+  Write ONE message of 1-2 short sentences that recommends "{title}". Write the title exactly as given, inside double
+  quotes, once. Vary how you open; do not reuse an opening you already used in this conversation. Return only the
+  message, no quotes around it.
+
+rec_line_reason_block: |
+  Say in a few words why it suits the user, using only these checked facts:
+  - What the user asked for that this item has: {met}
+  - What the user asked for that this item does NOT have: {unmet}
+  Mention at most two things from the first list. You may admit one thing from the second list honestly ("it's a
+  bit later than the eighties, though"), but never claim the item has it. Do not promise that it is exactly what
+  they want; do not say "perfect match", "exactly what you asked for" or "definitely".
+
+rec_line_no_reason_block: |
+  Do not explain why; just recommend it in a natural way (one short sentence).
+
+rec_line_after_rejection_block: |
+  The user just turned down your last suggestion and said: "{rejection}"
+  Begin with a brief reaction (a few words) that shows you heard that specific point - refer to what they said, not
+  a generic "got it". Do not apologise at length and do not promise that this one will fit.
+  The reaction only responds to what they said (e.g. "Ah, a documentary rather than a drama."); it does not say what
+  you will look for, switch to or focus on next (no "I'll pivot to ...", "shifting gears to ..."). Then recommend.
+
+rec_line_retry: |-
+  Your message broke a rule: {problem}. Write it again and follow every rule above.
+# after the second pilot (round2_pilot2), with a round-2 switch R1-R3 on: rec_line_retry_v2 quotes
+# the rejected line ({line}) and gives the reason ({problem}: rec_line_problems, rec_line_shape_problems,
+# rec_wording_problems, reaction_echo_problems_v2). With rec_line_shape_check (R1) the facts are given as a list
+# after the title (rec_line_prompt_r1, {item_fact_lines}: one "- label: value" line each), not as '"T" - facts', which
+# led to '"T" is a <year> <kind>'. With rec_wording_check (R3) rec_line_reason_block_r3 replaces rec_line_reason_block:
+# its example does not call a year "a bit later"
+rec_line_retry_v2: |-
+  Your message was: "{line}"
+  It was not used because {problem}. Write it again and follow every rule above.
+rec_line_prompt_r1: |
+  You are recommending "{title}" now.
+  What the catalogue says about it (facts to draw on, not a sentence to copy; you need not use them all, in any order):
+  {item_fact_lines}
+  {reaction_block}
+  {reason_block}
+  Lines you already said in this conversation:
+  {used_lines}
+  Write ONE message of 1-2 short sentences that recommends "{title}". Write the title exactly as given, inside double
+  quotes, once. Vary how you open; do not reuse an opening you already used in this conversation. Return only the
+  message, no quotes around it.
+rec_line_reason_block_r3: |
+  Say in a few words why it suits the user, using only these checked facts:
+  - What the user asked for that this item has: {met}
+  - What the user asked for that this item does NOT have: {unmet}
+  Mention at most two things from the first list. You may admit one thing from the second list honestly, saying it
+  plainly ("it's from 1994, though"), but never claim the item has it. Do not promise that it is exactly what
+  they want; do not say "perfect match", "exactly what you asked for" or "definitely".
+rec_line_problems:
+  empty: 'it was empty'
+  title: 'it must name "{title}" exactly once, inside double quotes'
+  other_title: 'it named another title; name only "{title}"'
+  name: 'it named a person ({detail}); name nobody'
+  form: 'it was too long or not plain text; write one or two short plain sentences'
+  overclaim: 'it promised a fit ("{detail}"); do not promise that it fits'
+  banned: 'it used the stock phrase "{detail}"; say it your own way'
+  opening: 'it opened like an earlier line ("{detail}"); open differently'
+  repeat: 'it repeats what you already said in this conversation; say something new'
+  fact_year: 'it gave the item a period it is not from ({detail}); give only its own year'
+  fact_category: 'it gave the item a kind it does not have ({detail})'
+  fact_name: 'it gave the item a language it does not have ({detail})'
+  unmet_claim: 'it claimed "{detail}", which the item does not have'
+  not_engaged: 'it did not begin by referring to what the user just said'
+  promise: 'the reaction said what you will look for or switch to ("{detail}"); only respond to what the user said, then recommend'
+  similar_to: 'say what the two share instead of the words "similar to"'
+  user_voice: 'the reaction spoke as the user ("{detail}"); speak to them as the recommender'
+
+# 1.4 checks (regular expressions, ignoring case): a line that promises a fit, or that uses one of the built-in template
+# sentences (M2: only the obvious ones; "How about", "Have you seen", "You might like" stay allowed, but no opening
+# is repeated within a conversation), is made once more.
+rec_line_overclaim_patterns:
+  - "\\bperfect (?:match|fit|pick)\\b"
+  - "\\bexactly what you\\b"
+  - "\\bdefinitely\\b"
+  - "\\bguarantee"
+  - "\\b(?:this|it) (?:one )?(?:will|is going to) (?:fit|work|hit)\\b"
+  - "\\bjust what you (?:asked|wanted|were looking)\\b"
+# T25 A1 (reaction_overclaim_own): the reaction's own promise patterns, used instead of
+# rec_line_overclaim_patterns when the switch is on. The same patterns without "definitely": in a reaction it mostly
+# stresses that the last item was wrong ("that was definitely not a documentary"), not a promise
+# (6.3)
+rejection_reaction_overclaim_patterns:
+  - "\\bperfect (?:match|fit|pick)\\b"
+  - "\\bexactly what you\\b"
+  - "\\bguarantee"
+  - "\\b(?:this|it) (?:one )?(?:will|is going to) (?:fit|work|hit)\\b"
+  - "\\bjust what you (?:asked|wanted|were looking)\\b"
+rec_line_banned_patterns:
+  - "\\bmy pick would be\\b"
+  - "^\\W*i was thinking\\b"
+  - "\\bthis one jumped out at me\\b"
+  - "\\bsomething like\\b.{0,80}\\bcomes to mind\\b"
+  - "\\bfits the bill\\b"
+# review of the pilot fixes (rec_line_banned_in_prompt): the phrases of rec_line_banned_patterns named in
+# rec_line_prompt (utils/rec_line.banned_phrases turns each pattern into its words). Variable: {phrases}
+rec_line_banned_note: |-
+  Do not use these stock phrases: {phrases}.
+
+# 1.3 (rec_reason_requirements) with rec_line_mode template: appended to rec_explanation_prompt. Variables: {met},
+# {unmet} (utils/rec_line.requirements: the user's stated requirements the item meets / does not meet)
+rec_explanation_requirements_note: |
+  Use only these checked facts:
+  - What the user asked for that this item has: {met}
+  - What the user asked for that this item does NOT have: {unmet}
+  Name at most one thing from the first list. Never claim the item has something from the second list, and do not
+  promise that it is exactly what they want.
+
+# 1.1 (rejection_reaction; utils/reaction.py): the reaction before a question right after a rejection. Variables:
+# rejection_reaction_system {role_bot}; rejection_reaction_prompt {rejection}, {shown_facts}, {used_lines};
+# rejection_reaction_retry {problem}
+rejection_reaction_system: |
+  You are a {role_bot} in a casual text chat. You just suggested something and the user turned it down. Never name
+  any person. Never mention any title.
+
+rejection_reaction_prompt: |
+  The user said: "{rejection}"
+  What you had suggested: {shown_facts}
+  Write a brief reaction (3-15 words, one sentence, no question) that shows you understood their specific point,
+  in your own words. If they gave a reason, refer to it or say it back in other words (e.g. "Ah, a documentary rather
+  than a drama."); if they did not, say plainly that this one was not for them.
+  Only respond to what they said. Do not say what you will look for, switch to, focus on or suggest next (no "I'll
+  pivot to ...", "shifting gears to ...", "let me find ..."): a question follows right after your reaction, so do not
+  ask anything either.
+  Do not promise the next one will fit. Do not start with "Got it", "Fair enough", "Noted", "Okay", "Alright",
+  "No worries", "I see" or "Understood".
+  Lines you already said in this conversation (do not reuse their wording or their opening words):
+  {used_lines}
+  Return only the reaction, no quotes.
+
+rejection_reaction_retry: |-
+  Your reaction broke a rule: {problem}. Write it again and follow every rule above.
+# R2 on (reaction_echo_check, with round2_pilot2): replaces
+# rejection_reaction_prompt, whose "in your own words... say it back in other words" goes against
+# reaction_echo_note_v2 (use their own word). Same variables and the same other rules; R2 off (G0, default generation) uses
+# rejection_reaction_prompt unchanged
+rejection_reaction_prompt_r2: |
+  The user said: "{rejection}"
+  What you had suggested: {shown_facts}
+  Write a brief reaction (3-15 words, one sentence, no question) that shows you understood their specific point.
+  If they gave a reason, name the main thing they want with their own key word (e.g. "Ah, a documentary rather than a
+  drama."); do not swap their word for another one, and do not restate their whole reason. If they did not give a
+  reason, say plainly that this one was not for them.
+  Only respond to what they said. Do not say what you will look for, switch to, focus on or suggest next (no "I'll
+  pivot to ...", "shifting gears to ...", "let me find ..."): a question follows right after your reaction, so do not
+  ask anything either.
+  Do not promise the next one will fit. Do not start with "Got it", "Fair enough", "Noted", "Okay", "Alright",
+  "No worries", "I see" or "Understood".
+  Lines you already said in this conversation (do not reuse their wording or their opening words):
+  {used_lines}
+  Return only the reaction, no quotes.
+# R2 on after the third pilot (round2_pilot3):
+# replaces rejection_reaction_prompt_r2. No example sentence and no sentence-like instruction the model could copy
+# (Qwen wrote the example "Ah, a documentary rather than a drama." itself; Gemma wrote "That one was not for them."
+# from "say plainly that this one was not for them"); the openings varied, with no new set opening; spoken to the user
+# as the recommender. Same variables
+rejection_reaction_prompt_r3: |
+  The user's last message: "{rejection}"
+  What you had suggested: {shown_facts}
+  React to that message in one short sentence of 3-15 words, with no question. You are the recommender speaking to
+  the user, so address them as "you"; never speak as if you were the user.
+  When the message gives a reason, pick out the single thing they most want and name it with the user's own key
+  word, without a synonym for it and without the rest of their reason. When it gives no reason, react to the refusal
+  itself in your own words.
+  Begin the sentence differently from each of your lines listed below. There is no set opening word or pattern:
+  choose the wording freely each time.
+  Only respond to what they said. Do not say what you will look for, switch to, focus on or suggest next, and do not
+  promise that anything will fit: a question follows right after your reaction, so do not ask anything either.
+  Do not start with "Got it", "Fair enough", "Noted", "Okay", "Alright", "No worries", "I see" or "Understood".
+  Lines you already said in this conversation (do not reuse their wording or their opening words):
+  {used_lines}
+  Return only the reaction, no quotes.
+# after the second pilot (round2_pilot2), with a round-2 switch R1-R3 on: the rejected reaction
+# ({line}) and the reason ({problem}: rejection_reaction_problems, reaction_echo_problems_v2, rec_wording_problems)
+rejection_reaction_retry_v2: |-
+  Your reaction was: "{line}"
+  It was not used because {problem}. Write it again and follow every rule above.
+# T25 B2 (rejection_reaction_max_rewrites 2): a further rewrite of the reaction quotes every earlier
+# reaction with the reason it was not used ({attempts}; utils/rec_line.retry_with_attempts)
+rejection_reaction_retry_v4: |-
+  Your earlier reactions were not used:
+  {attempts}
+  Write it once more and follow every rule above. Fix every reason listed; do not send a reaction that was not used.
+rejection_reaction_problems:
+  empty: 'it was empty'
+  form: 'it must be one short sentence of 3-15 words, with no question'
+  title: 'it named a title'
+  name: 'it named a person'
+  banned: 'it opened with a stock word ("{detail}"); open another way'
+  overclaim: 'it promised something ("{detail}"); do not promise anything'
+  promise: 'it said what you will look for or switch to next ("{detail}"); only respond to what the user said'
+  opening: 'it opened like an earlier line ("{detail}"); open differently'
+  repeat: 'it repeats what you said before'
+  not_engaged: 'it did not refer to what the user said; name the point they made, in their own word'
+  user_voice: 'it spoke as the user ("{detail}"); you are the recommender, so speak to them as "you"'
+
+# 1.1: a reaction that opens with one of these (regular expressions, ignoring case) is made once more
+rejection_reaction_banned_openers:
+  - "^\\W*(?:got it|fair enough|noted|okay|ok|alright|all right|no worries|i see|understood|sure|right)\\b"
+
+# pilot fix F2 (rejection_reaction; utils/reaction.promises): a reaction (before a question, or the part of a
+# recommendation line before the title) that says what the recommender will look for or switch to next is made once
+# more, then the template-based fallback line is used (reason promise). Regular expressions, ignoring case; curly apostrophes are matched
+# as straight ones. Review of the pilot fixes: the verb follows "I'll" / "let me" directly or after one adverb ("I'll
+# admit it goes on" is not a promise), "steer clear of" is not one, and a participle ("shifting gears to") counts only
+# at the start of the reaction or of a clause ("the story keeps turning to melodrama" is not a promise)
+reaction_promise_patterns:
+  - "\\b(?:i will|i'll|i am going to|i'm going to|i'm gonna|let me|let's|we'll|we will)\\s+(?:(?:just|now|instead|then|quickly|definitely|probably|also|gladly|happily|simply)\\s+)?(?:pivot|shift|steer(?!\\s+clear\\b)|switch|narrow|focus|find|look|search|move|change|head|turn|aim|dig|explore|try|go|track|hunt|swap)\\w*\\b"
+  - "(?:^|[,;:—–]\\s*|\\s-\\s*|\\bso\\s+|\\band\\s+)\\W*(?:shifting|pivoting|steering|switching|changing|turning|narrowing)(?:\\s+(?:gears|focus|course|direction|tack|things|it))?(?:\\s+down)?\\s+(?:to|toward|towards|away|over)\\b"
+  - "(?:^|[,;:—–]\\s*|\\s-\\s*|\\bso\\s+|\\band\\s+)\\W*(?:re)?focusing\\s+on\\b"
+  - "\\bmoving on\\b"
+
+# pilot fix F3 (chit_chat_meta_check): the chit-chat line in front of a recommendation must not talk about the
+# simulation itself (chit_chat_meta_patterns) nor, with rec_top_n 1, refer to the one recommendation as several
+# (chit_chat_plural_patterns); a failing line is made once more, then dropped (rc2_checks.chit_chat_meta).
+# Regular expressions, ignoring case
+chit_chat_meta_patterns:
+  - "\\b(?:prompts?|system|criteria|criterion|parameters?|database|catalog(?:ue)?|dataset|quer(?:y|ies)|filters?|search results)\\b"
+chit_chat_plural_patterns:
+  - "\\b(?:these|those|they|them)\\b"
+
+# (B.1 and F.1; utils/rec_line.mentioned_fields): the words that
+# name a field without a closed set of values, by field (regular expressions, ignoring case). The year, the category,
+# the value_names fields and the countries are found from the dataset config and the catalogue. Read by the analysis
+# tools, and by the R1 check when rec_line_shape_check is on
+rec_line_field_patterns:
+  vote_average:
+    - "\\b(?:highly|well|poorly|low|badly)[- ]rated\\b"
+    - "\\brated\\s+(?:at\\s+)?\\d"
+    - "\\b\\d(?:\\.\\d)?\\s*(?:/\\s*10\\b|(?:audience\\s+)?(?:rating|score)\\b)"
+    - "\\b(?:audience|viewer|user)s?\\s+(?:rating|score)s?\\b"
+    - "\\b(?:great|good|strong|solid|mixed|decent|glowing)\\s+reviews\\b"
+
+# R1 (rec_line_shape_check; utils/rec_line.shape_problem; B.1):
+# added to rec_line_prompt. rec_line_shape_note {max_fields}, {earlier_shapes} (the skeletons of the earlier
+# recommendation lines, utils/rec_line.skeleton); rec_line_shape_note_no_fields when the user has named no field yet;
+# rec_line_shape_problems: the rewrite notes by reason ({detail}, {max_fields}). T25 B1: the notes
+# say what shape_problem checks, the sentence that names the title (also after a first sentence), not only the opening
+rec_line_shape_note: |-
+  In the sentence that names the title, do not begin with the title followed by "is a" / "is an", also when another sentence comes before it. Mention at most {max_fields} of the things the user asked for, in passing; do not list the item's year, kind, language and country one after another. Do not build the message the same way as your earlier recommendations in this conversation ({earlier_shapes}).
+rec_line_shape_note_no_fields: |-
+  In the sentence that names the title, do not begin with the title followed by "is a" / "is an", also when another sentence comes before it. You may mention one basic fact about it (its year or its kind), no more. Do not build the message the same way as your earlier recommendations in this conversation ({earlier_shapes}).
+rec_line_shape_problems:
+  title_is_a: 'it began with the title followed by "is a"; begin another way'
+  too_many_fields: 'it described the item by {detail}; mention at most {max_fields} of the things the user asked for'
+  unasked_field: 'it described the item by {detail}, which the user did not ask about'
+  same_shape: 'it is built like an earlier recommendation ("{detail}"); build it differently'
+# after the fifth pilot (round2_pilot4): the field names given as the user would say them ({detail}: year, original
+# language, country,...; utils/rec_line.problem_text), plainer reasons for the two whose rewrite most often failed in
+# the pilot (title_is_a, small_gap; Qwen), and the second rewrite request ({attempts})
+rec_line_shape_problems_v4:
+  unasked_field: 'it mentioned the item''s {detail}, which the user did not ask about; leave that out'
+  too_many_fields: 'it mentioned the item''s {detail}; mention at most {max_fields} of these, in passing'
+  title_is_a: 'it began with the title followed by "is a"; begin the sentence with other words and put the title later in it, not as the subject of "is a"'
+  small_gap: 'it called the year "{detail}" though it is far from what they asked for; give the year as a plain number and do not say how close or far it is'
+rec_line_retry_v4: |-
+  Your earlier messages were not used:
+  {attempts}
+  Write it once more and follow every rule above. Fix every reason listed; do not send a message that was not used.
+
+# R2 (reaction_echo_check; utils/reaction.echo_problem; plan B.2): added to rejection_reaction_prompt and to
+# rec_line_prompt after a rejection. reaction_echo_problem {detail}: the rewrite note
+reaction_echo_note: |-
+  Do not repeat the user's words back to them. Show you understood with your own words, or with a fact about the item you had suggested; use at most two of their words.
+reaction_echo_problem: 'it repeated the user''s own words ("{detail}"); answer the point in your own words'
+# after the second pilot (round2_pilot2, utils/reaction.echo_problem_v2, "e2_16"): naming what
+# they asked for in their own word is wanted; reaction_echo_problems_v2 {detail}, {max_words}: the rewrite notes
+reaction_echo_note_v2: |-
+  Name what they asked for in their own word (for example "a documentary", "animated"); do not swap it for another word. Do not restate their whole complaint: one short clause, at most 16 words.
+reaction_echo_problems_v2:
+  echo: 'it restated their complaint ("{detail}"); keep only the main thing they want, in their own word'
+  echo_long: 'it was {detail} words long; say one short clause of at most {max_words} words'
+# after the third pilot (round2_pilot3, utils/reaction.echo_problem_v3): reaction_echo_note_v3
+# {max_words} replaces reaction_echo_note_v2 (no example words to copy). reaction_echo_function_words: the words left
+# out, with the common ones and the value words, when a run of three copied words is judged (two other words fail).
+# reaction_contrast_patterns: a value named after one of these (regular expressions, ignoring case) that the item just
+# shown has is the contrast and is not counted among the rejection's values the reaction names.
+# reaction_user_voice_patterns: a reaction (before a question, or the part of a recommendation line before the title)
+# that says the user's need in the user's voice fails (regular expressions, ignoring case; curly apostrophes matched as
+# straight ones)
+reaction_echo_note_v3: |-
+  Name the thing they want with their own word rather than a synonym, but do not restate their whole message: keep the reaction to one short clause of at most {max_words} words.
+reaction_contrast_patterns:
+  - "\\b(?:rather than|instead of|unlike|not|over|no)\\b"
+# T25 A2: the verbs of "you need / want..." and
+# "those" are function words too (read only with reaction_echo_check, R2)
+reaction_echo_function_words: ['from', 'than', 'rather', 'instead', 'about', 'like', 'on', 'at', 'by', 'or', 'as', 'into', 'you', 'your',
+                               'kind', 'sort', 'type', 'bit', 'little', 'need', 'needs', 'needed', 'needing', 'want',
+                               'wants', 'wanted', 'wanting', 'those', 'these']
+reaction_user_voice_patterns:
+  - "(?:^|[.!;:,—–]\\s*|\\s-\\s*)\\W*(?:i|we)(?:'m|'re|\\s+(?:am|was|were|really|just|actually|still|only|definitely))?\\s+(?:want(?:ed)?|need(?:ed)?|looking for|hoping for|after|prefer(?:red)?|asked for)\\b"
+  - "(?:^|[.!;:,—–]\\s*|\\s-\\s*)\\W*(?:i|we)(?:'d|\\s+would)\\s+(?:(?:really|much)\\s+)?(?:like|prefer|rather|love)\\b"
+
+# R3 (rec_wording_check; utils/rec_line.wording_problem; plan B.3). rec_wording_note: added to
+# rec_line_prompt and rejection_reaction_prompt; rec_line_gap_note {years}: added to rec_line_prompt when the item misses
+# a year range the user asked for; rec_wording_meta_patterns, rec_line_small_gap_patterns: regular expressions, ignoring
+# case (a small-gap phrase fails only when the item's year is more than small_gap_years, dataset config, outside the
+# range); chit_chat_plural_patterns_extra: used with chit_chat_plural_patterns by the chit-chat check (with
+# chit_chat_meta_check) when rec_wording_check is on ({item_noun} is the dataset's item_noun, so no domain word is
+# written here); rec_wording_problems: the rewrite notes ({detail})
+rec_wording_note: |-
+  Do not use the words "required", "requirement", "criteria" or "preferences".
+rec_line_gap_note: |-
+  If its year is more than {years} years outside what they asked for, give the year plainly; do not call it "a bit" earlier or later.
+rec_wording_meta_patterns:
+  - "\\b(?:required|requirements?|criteria|criterion|preferences|constraints?|filters?|parameters?)\\b"
+rec_line_small_gap_patterns:
+  - "\\b(?:a (?:bit|little|touch|tad)|slightly|somewhat|just)\\s+(?:later|earlier|older|newer|more recent|off)\\b"
+  - "\\ba (?:few|couple of) years (?:later|earlier|off)\\b"
+chit_chat_plural_patterns_extra:
+  - "\\b(?:a few|several|some|a couple of|a handful of|a number of|a bunch of)\\s+(?:\\w+\\s+)?(?:titles|options|picks|{item_noun}s|gems|contenders|choices|candidates|suggestions|ones)\\b"
+  - "\\btitles?\\s+(?:really\\s+)?(?:stood out|surfaced|popped(?: up)?|caught my eye)\\b"
+  - "\\b(?:pulling|digging|lining) up\\b.{0,30}\\b(?:options|picks|titles)\\b"
+rec_wording_problems:
+  meta: 'it used the word "{detail}"; say what the pick itself is like, not talk about requirements or criteria'
+  small_gap: 'it called the year "{detail}" though it is far from what they asked for; give the year plainly'
+# after the second pilot (round2_pilot2): added to rec_line_small_gap_patterns ("a bit late",
+# "a bit early", "a little too late") and to chit_chat_plural_patterns_extra ("I found a few that...")
+rec_line_small_gap_patterns_v2:
+  - "\\b(?:a (?:bit|little|touch|tad)|slightly|somewhat|just)\\s+(?:too\\s+)?(?:late|early|later|earlier|older|newer|more recent|off)\\b"
+chit_chat_plural_patterns_v2:
+  - "\\b(?:a few|several|a couple|a handful)\\s+(?:that|which|of (?:them|these|those))\\b"
+
+# 1.1 (acceptance_reaction): the closing after an acceptance. Variables: {role}, {title}, {user_context},
+# {used_lines}
+chitchat_closing_item_v2: |
+  You are a friendly {role}. The user has just accepted your recommendation "{title}".
+  Write one short, plain closing line (at most 20 words) that names "{title}" and, if it fits, ties it to one thing
+  the user said they wanted earlier in this conversation (a period, a style, a mood). Talk like a person
+  ending a chat ("Enjoy it!", "Have a good one"), not like an advert: no flowery wishes, no "May ...".
+  Do not mention any other title. Do not name any person (real or fictional).
+  Lines you already said in this conversation (do not reuse their wording): {used_lines}
+  Return only the sentence, no quotes around it.
+  {user_context}
+
+# 1.1: a closing that matches one of these (regular expressions, ignoring case) is made once more
+closing_flowery_patterns:
+  - "^\\W*may\\b"
+  - "\\bmay (?:it|the|this|its|your)\\b"
+
+# 1.5 (rec_history_note_varied): the history note in other words than "similar to". Variable: {title}
+rec_explanation_history_note_v2: |
+  You may mention, in your own words, that it has something in common with "{title}", which the user liked before
+  according to their history (not something they said in this conversation). Say what they share (only from the item
+  information) instead of the words "similar to"; for example "if you liked {title}, this has the same slow-burn
+  tension" or "same kind of feel as {title}". Mention no other title. Do this at most once.

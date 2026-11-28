@@ -1,0 +1,6 @@
+{
+  "model": "qwen-3.8-27b",
+  "prompt_sha256": "4e505efdf1447bd1a9bd994cc0dcce921f343e0f5822ad1908f494db4abe8d88",
+  "opening_field": "genres",
+  "sha256": "0c2b7157eb369b2b0e2958df7d209223527206cb1430d7abbf19dd9263bb2a9c"
+}

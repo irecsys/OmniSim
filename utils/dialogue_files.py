@@ -32,7 +32,7 @@ def is_tmp_dialogue(fname):
 
 # A conversation whose LLM calls were replaced by fallback text ends with one line
 #   System: <FALLBACK> fallbacks=N sites=site:n,... errors=Type:n,...
-# Conversations stopped by an LLM / embedding error are kept as "<tmp name>.aborted" (not .txt: no tool reads them).
+# Conversations stopped by an LLM / embedding error are kept as "<tmp name>.aborted" (not.txt: no tool reads them).
 FALLBACK_PREFIX = 'System: <FALLBACK>'
 _FALLBACK_COUNT_RE = re.compile(r'\bfallbacks=(\d+)')
 

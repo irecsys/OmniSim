@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../img/favicon.ico">
+        <title>utils.ranges - OmniSim API</title>
+        <link href="../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../css/brands.min.css" rel="stylesheet">
+        <link href="../css/solid.min.css" rel="stylesheet">
+        <link href="../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <link href="../assets/_mkdocstrings.css" rel="stylesheet">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../index.html">OmniSim API</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href="../index.html" class="nav-link">Overview</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../run.html" class="nav-link">run</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../utils.html" class="nav-link">utils</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="ack_question.html" class="nav-link">utils.ack_question</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="argument_list.html" class="nav-link">utils.argument_list</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="configurator.html" class="nav-link">utils.configurator</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="constraint_match.html" class="nav-link">utils.constraint_match</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="constraints.html" class="nav-link">utils.constraints</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="dataset.html" class="nav-link">utils.dataset</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="derived.html" class="nav-link">utils.derived</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="dialogue.html" class="nav-link">utils.dialogue</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="dialogue_files.html" class="nav-link">utils.dialogue_files</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="hm/preprocessor.html" class="nav-link">utils.hm.preprocessor</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="json_reply.html" class="nav-link">utils.json_reply</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="line_checks.html" class="nav-link">utils.line_checks</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="llm_calls.html" class="nav-link">utils.llm_calls</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="llm_replay.html" class="nav-link">utils.llm_replay</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="local_embeddings.html" class="nav-link">utils.local_embeddings</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="logger.html" class="nav-link">utils.logger</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="names.html" class="nav-link">utils.names</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="negation.html" class="nav-link">utils.negation</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="offline_attributes.html" class="nav-link">utils.offline_attributes</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="opening.html" class="nav-link">utils.opening</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="phrase_variants.html" class="nav-link">utils.phrase_variants</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="plot.html" class="nav-link">utils.plot</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="profiles.html" class="nav-link">utils.profiles</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="question_order.html" class="nav-link">utils.question_order</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="quick_start.html" class="nav-link">utils.quick_start</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="ranges.html" class="nav-link active" aria-current="page">utils.ranges</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="reaction.html" class="nav-link">utils.reaction</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="rec_line.html" class="nav-link">utils.rec_line</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="resume.html" class="nav-link">utils.resume</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="retrieval.html" class="nav-link">utils.retrieval</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="retrieval/backend.html" class="nav-link">utils.retrieval.backend</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="retrieval/bm25.html" class="nav-link">utils.retrieval.bm25</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="retrieval/filters.html" class="nav-link">utils.retrieval.filters</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="retrieval/gate.html" class="nav-link">utils.retrieval.gate</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="retrieval/local_index.html" class="nav-link">utils.retrieval.local_index</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="retrieval/local_search.html" class="nav-link">utils.retrieval.local_search</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="retrieval/query_parse.html" class="nav-link">utils.retrieval.query_parse</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="retrieval/ref_lookup.html" class="nav-link">utils.retrieval.ref_lookup</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="retrieval/sampling.html" class="nav-link">utils.retrieval.sampling</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="simulator.html" class="nav-link">utils.simulator</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="target_files.html" class="nav-link">utils.target_files</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="text_cleanup.html" class="nav-link">utils.text_cleanup</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="user_profile_builder.html" class="nav-link">utils.user_profile_builder</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="user_variants.html" class="nav-link">utils.user_variants</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="utils.html" class="nav-link">utils.utils</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../scripts/build_local_index.html" class="nav-link">scripts.build_local_index</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../scripts/fetch_embedding_model.html" class="nav-link">scripts.fetch_embedding_model</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../scripts/prepare_cache.html" class="nav-link">scripts.prepare_cache</a>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="quick_start.html" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="reaction.html" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#utilsranges" class="nav-link">utils.ranges</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#utils.ranges" class="nav-link">ranges</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="utilsranges">utils.ranges</h1>
+<p>Source: <code>utils/ranges.py</code></p>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<h2 id="utils.ranges" class="doc doc-heading">
+            <code>utils.ranges</code>
+
+
+</h2>
+
+    <div class="doc doc-contents first">
+
+        <p>Numeric and year fields as configured intervals and user-facing labels.</p>
+<p>A range constraint's value is [lo, hi], both ends inclusive; None is an open end ([1985, None] = 1985 or later).
+The parser never computes a range from a vague phrase: it gives a label ("late 80s", "recent", "highly rated"),
+and <code>to_range</code> turns it into an interval with the field's table from the dataset config. Explicit numbers
+("between 1990 and 1995", "after 2000", "at least 7") are parsed here too. A label that is neither in the table nor a number
+phrase gives None: the caller keeps the constraint soft and logs a WARNING.</p>
+<p>The same table gives the user side its labels (<code>label_for</code>): the simulated user says "late 1980s" or
+"well rated" instead of the target's exact year or rating, and every label it is given converts to an interval that
+holds the target's value.</p>
+<p>Fields: <code>range_fields</code> in the dataset config, {field: spec} (default release_year only, with no labels but decades
+and numbers). every number that depends on the data is in the spec; the code keeps only the conversion.
+  step, widenings  the relaxation steps (utils.constraints.relax): each side widens by <code>step</code>, <code>widenings</code> times
+                   (default 2), then the constraint becomes soft
+  hard             false makes the field's ranges soft whatever the user says (default true)
+  release_year     (the year field) old_before: "old" / "classic" means before this year; recent_years: "recent"
+                   means the last n years of the catalogue. Without them those labels are unknown (soft + WARNING)
+  labels           a rating-like field: {band: [lo, hi]} (null = open end), in order; the parser may use the band
+                   names (and the synonyms in RATING_SYNONYMS), and the user side gets the first band that holds the
+                   value (label_for)
+  scale            [lo, hi] of the field: explicit numbers outside it are not read as values; "7/10" uses hi
+  min_votes, count_field  a value whose count_field (e.g. vote_count) is below min_votes is missing: it does not
+                   satisfy a hard range, and the user side gets no label for it. Without both: no count check</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.ranges.range_fields" class="doc doc-heading">
+            <code class="highlight language-python">range_fields(config)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>{field: spec} of the dataset's range fields (release_year when unset; see the module docstring). spec:
+step, widenings, hard (default true: whether the field's ranges may be hard constraints at all, with a
+restriction word; false makes every range on it soft), old_before, recent_years, labels ({band: (lo,
+hi)}), scale ((lo, hi)), min_votes, count_field (None when not set), zero_is_missing (default false: true makes
+a value of 0 missing everywhere — no label, no exact pattern, outside every range, not in the span; tier 2
+batch 4), exact_affixes ({prefix: [...], suffix: [...]}: the words around an exact value,
+e.g. H&amp;M's price "$", "dollars"; tier 2 batch 4, #51).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.ranges.field_spec" class="doc doc-heading">
+            <code class="highlight language-python">field_spec(config, field)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>The range spec of one field (range_fields), or {} when it is not a range field.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.ranges.to_range" class="doc doc-heading">
+            <code class="highlight language-python">to_range(field, label, span=None, spec=None)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>(lo, hi, kind) for a label of a range field — kind 'label' (the field's table, spec) or 'number' (an
+explicit phrase) — or None for an unknown label. span: the field's [min, max] in the catalogue ("recent" counts
+back from its max; open ends are not filled in). spec: the field's range spec (range_fields); without it only
+decades and explicit numbers are known.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.ranges.labels" class="doc doc-heading">
+            <code class="highlight language-python">labels(field, spec=None)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>The labels the parser may use for a range field (for the field schema): decades and, when the spec sets
+them, recent / old for the year field; the band names of a field with labels (sorted).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.ranges.value_of" class="doc doc-heading">
+            <code class="highlight language-python">value_of(item, field, config)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>The item's value of a range field as a number, or None when missing — a value with fewer than the field's
+min_votes in its count_field counts as missing.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.ranges.label_for" class="doc doc-heading">
+            <code class="highlight language-python">label_for(field, value, config, votes=None)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>The user side's label for the target's value: the decade part for a year ("late 1980s"), the first
+band of the field's labels that holds the value ("highly rated"); None when the value is missing, when votes
+(the item's count_field) is below the field's min_votes, or when the field has no labels. Every label converts
+back (to_range) to an interval that holds the value.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.ranges.mask_exact" class="doc doc-heading">
+            <code class="highlight language-python">mask_exact(text, row, config)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>A user-side text with the target's exact values of the range fields that have exact_affixes (H&amp;M's price)
+replaced by their labels ("$49.99" -&gt; "higher-end"; tier 2 batch 4, #51, second review C2). Other fields (the
+year, the rating) are left as they are.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.ranges.user_value" class="doc doc-heading">
+            <code class="highlight language-python">user_value(field, row, config)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>What the simulated user may know of a target value: for a range field its label (label_for; None
+for a missing value or one with too few votes), for any other field the value itself — a text with the exact
+price in it gets the price's label instead (mask_exact; tier 2 batch 4, #51).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.ranges.exact_patterns" class="doc doc-heading">
+            <code class="highlight language-python">exact_patterns(row, config)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>[(field, regex)] of the target's exact range values a user line must not say: its year ("1989")
+and its rating ("5.8", or "7/10" for a whole number). Tier 2 batch 4 (#51): every other range field (e.g. H&amp;M's
+price) by _number_forms — the value as in the data (bare, or with a prefix / suffix of its exact_affixes), and
+the integer and rounded forms only next to an affix ("$50", "49 dollars"; a bare "50" is too common to be a
+price).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.ranges.has_digits" class="doc doc-heading">
+            <code class="highlight language-python">has_digits(text)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>True when the text holds an Arabic number other than a decade (the strict rule for offline attributes).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.ranges.exact_hits" class="doc doc-heading">
+            <code class="highlight language-python">exact_hits(text, patterns)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>The fields whose exact value the text says.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.ranges.mentioned_years" class="doc doc-heading">
+            <code class="highlight language-python">mentioned_years(text)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>The periods a sentence names, as (lo, hi): a decade with its part ("late 80s", "the early 2000s",
+"nineties", "noughties") or a single year ("1994"). [] when it names none.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.ranges.rating_direction" class="doc doc-heading">
+            <code class="highlight language-python">rating_direction(text, rules)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>high / mild / mid / low / unclear of a sentence about a rating level, by the dataset's word rules
+(range_direction.<field>: mid, strip, rules — the rules of the development validation record): <code>mid</code> first;
+then, with <code>strip</code> removed (the attribute's own name, "average rating"), the first of <code>rules</code> ([direction,
+pattern] in order) that matches.</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../js/base.js"></script>
+        <script src="../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

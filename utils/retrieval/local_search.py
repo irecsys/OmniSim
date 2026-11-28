@@ -1,32 +1,21 @@
-"""
-search_items_local — local replacement for utils.utils.search_items_by_embedding (v1).
+"""Retrieve catalogue candidates using cosine similarity, BM25 and user profiles.
 
-Same signature (`es` → `backend`) and return structure. The flow follows v1 step by step;
-the hybrid scoring, the τ gate and the final sort are copied
-verbatim from utils/utils.py (v1 :822-880):
+The pipeline blends reference vectors into the query, applies structural filters,
+and finds exact nearest neighbors over the remaining items. BM25 scores those
+candidates; hybrid scoring combines text relevance with profile similarity. The
+configured absolute or quantile gate can suppress a recommendation. Sorting is
+stable, with catalogue row order breaking ties.
 
-  0  reference blending            q' = (1−w)·q + w·mean(refs), not re-normalised (v1 :704-710)
-  1  structural filters            boolean mask over the whole index (filters.py)
-  2  embedding_vector is None      fallback: first top_k filtered items in index order (v1 :747-756)
-  3  kNN                           exact cosine over the masked index, top fetch_k = 3·top_k
-  4  BM25                          only over those fetch_k candidates (bm25.py, SQLite FTS5)
-  5  hybrid score                  base score and hybrid score, verbatim
-  6  gate                          max(_base_score) over all fetch_k candidates < τ → []
-  7  sort                          stable, by score descending; truncate to top_k
-
-Standard components only: documents and query are L2-normalised and scored with the plain
-cosine (1 + v̂·q̂) / 2 in float64; BM25 is SQLite FTS5's bm25(). Ranking ties are broken by index
-order (= CSV order, which was ES's doc order).
-
-Replacement points R1 `knn_candidates`, R2 `LocalBackend.item_embedding`, R3 `bm25_raw_scores`:
-the verification tools (in legacy_es_equivalence/) put Elasticsearch replicas here to prove that
-the pipeline around them reproduces v1 bit for bit. The library never imports them.
-"""
+An absent query embedding returns the first eligible items. The candidate pool
+uses candidate_pool_size or three times top_k. return_pool exposes the full ranked
+pool for requirement reranking without changing scores. Normal retrieval returns
+only top_k items. Injected retrieval functions support offline fixture validation."""
 import numpy as np
 
 from utils import llm_calls
 from utils.retrieval.bm25 import bm25_raw_scores   # replacement point R3
 from utils.retrieval.filters import build_mask
+from utils.retrieval.gate import BM25_SIGNALS, gate_mode, signals as gate_signals
 from utils.utils import cosine_sim, normalize_bm25, normalize_cosine
 
 
@@ -50,16 +39,45 @@ def knn_candidates(backend, embedding_vector, mask, fetch_k):
     return rows[order], s[order].tolist()
 
 
+def pool_size(config, top_k):
+    """Return candidate_pool_size, or three times top_k when unset.
+
+    Configuration validation requires the selected pool to be at least top_k."""
+    size = config.get('candidate_pool_size')
+    return int(size) if size not in (None, '', 0) else top_k * 3
+
+
+def check_pool_size(config):
+    """Startup check: candidate_pool_size is unset or an integer >= max_similar_items."""
+    size, top_k = config.get('candidate_pool_size'), int(config.get('max_similar_items') or 10)
+    if size in (None, ''):
+        return
+    try:
+        ok = int(size) == float(size) and int(size) >= top_k
+    except (TypeError, ValueError):
+        ok = False
+    if not ok:
+        raise llm_calls.ConfigError(f"Config error: 'candidate_pool_size' must be an integer >= max_similar_items "
+                                    f"({top_k}) or ~, got {size!r}. Please reconfigure.")
+
+
 def search_items_local(config, backend, embedding_vector, top_k,
                        user_long_embedding=None, user_short_embedding=None,
                        excluded_ids=None, query_text=None,
                        year_range=None, exclude_genres=None,
                        require_any_genre=None, reference_embeddings=None,
-                       trace=None):
+                       trace=None, attribute_filters=None, numeric_ranges=None, gate=None,
+                       require_genre_groups=None, return_pool=False):
     """Local equivalent of utils.utils.search_items_by_embedding.
 
     trace: optional dict, filled with the internals (candidates, scores, exit path) for the
     fixture replay. Callers in the dialogue flow do not pass it.
+    gate: optional dict. In gate_mode quantile its 'threshold' (None: never held) replaces τ:
+    the round is held (returns []) when the gate signal of utils.retrieval.gate is below it; the simulator passes a
+    threshold only while it can still ask. Filled with 'signal' (the value, None without candidates) and 'held'
+    (in either mode: the gate returned [] although there were candidates). 'off': True skips any gate.
+    return_pool (optional generation rec_requirements_rerank, 11-13): True returns every candidate of the pool (fetch_k), in the same
+    order, instead of the first top_k; the pool, the scores and the gate are unchanged.
     """
     col_itemid   = config['col_itemid']
     col_category = config['col_category']
@@ -72,7 +90,7 @@ def search_items_local(config, backend, embedding_vector, top_k,
             f"embeddings_model must be the ones the index was built with; otherwise delete the index "
             f"directory and rebuild it with `python run.py --config \"<your config files>\" --build-index`.")
 
-    # ── Reference embedding blending (v1 :704-710, verbatim) ───────────────────
+    # ── Reference embedding blending  ───────────────────
     if reference_embeddings and embedding_vector is not None:
         ref_avg   = np.mean(reference_embeddings, axis=0).tolist()
         alpha_ref = config.get('reference_blend_weight', 0.3)
@@ -86,11 +104,13 @@ def search_items_local(config, backend, embedding_vector, top_k,
     # ── Hard filters ──────────────────────────────────────────────────────────
     empty_reasons = []      # filters that leave nothing for a structural reason: logged, no effect
     mask = build_mask(backend, config, excluded_ids=excluded_ids, year_range=year_range,
-                      exclude_genres=exclude_genres, require_any_genre=require_any_genre, reasons=empty_reasons)
+                      exclude_genres=exclude_genres, require_any_genre=require_any_genre, reasons=empty_reasons,
+                      attribute_filters=attribute_filters, numeric_ranges=numeric_ranges,
+                      require_genre_groups=require_genre_groups)
     for reason, value, column in empty_reasons:
         llm_calls.note_empty_filter(reason, value, column, config.get('dataset'))
 
-    # ── Fallback when no embedding is available (v1 :747-756) ─────────────────
+    # ── Fallback when no embedding is available  ─────────────────
     if embedding_vector is None:
         if trace is not None:
             trace['exit_path'] = 'early_return_747'
@@ -103,7 +123,7 @@ def search_items_local(config, backend, embedding_vector, top_k,
         ]
 
     # ── Step 1: kNN → S̃_cos(q, i) ─────────────────────────────────────────────
-    fetch_k = top_k * 3
+    fetch_k = pool_size(config, top_k)
     rows, scores = knn_candidates(backend, embedding_vector, mask, fetch_k)
     knn_scores  = {}   # item_id → S̃_cos(q, i)
     knn_sources = {}   # item_id → stored fields
@@ -122,7 +142,7 @@ def search_items_local(config, backend, embedding_vector, top_k,
         raw_bm25_scores = bm25_raw_scores(backend, config, query_text, list(knn_rows.values()))
         bm25_scores_norm = normalize_bm25(raw_bm25_scores)
 
-    # ── Step 3 & 4: S̃_base and S̃_hybrid — v1 :822-864 verbatim ──
+    # ── Step 3 & 4: S̃_base and S̃_hybrid ──
     lam   = config.get('lambda_bm25', 0.3)
     alpha = config.get('weight_es_score', 0.7)
     beta  = config.get('weight_user_taste_short', 0.3) if user_short_embedding is not None else 0.0
@@ -178,12 +198,48 @@ def search_items_local(config, backend, embedding_vector, top_k,
                            for c in candidates],
         })
 
-    # ── τ gate on max(S̃_base) over all fetch_k candidates (v1 :876-878) ────────
-    tau = config['threshold_similarity']
-    if not candidates or max(c["_base_score"] for c in candidates) < tau:
-        if trace is not None:
-            trace['exit_path'] = 'gate_failed'
-        return []
+    # ── gate ──────────────────────────────────────────────────────────────────────
+    if gate is not None or gate_mode(config) == 'quantile':
+        signal = None
+        if candidates:
+            name = (config.get('gate_calibration') or {}).get('signal') or 'base_top'
+            # the BM25 signals on the gate text when the caller gives one (the dialogue part of the query, without
+            # the parser's keywords: ); the same candidate pool, the scoring above is unchanged
+            gate_text = (gate or {}).get('text')
+            gate_bm25, words = raw_bm25_scores, len(str(query_text or '').split())
+            if gate_text is not None and name in BM25_SIGNALS:
+                gate_bm25 = bm25_raw_scores(backend, config, gate_text, list(knn_rows.values())) if gate_text else {}
+                words = len(gate_text.split())
+            signal = gate_signals([{'cos_norm': knn_scores[c[col_itemid]],
+                                    'bm25_raw': gate_bm25.get(c[col_itemid]),
+                                    'base_score': c['_base_score']} for c in candidates], words=words)[name]
+        if gate is not None:
+            gate.update({'signal': signal, 'held': False})
+    if gate is not None and gate.get('off'):
+        pass
+    # gate['can_hold'] False (the recommender cannot ask now, so it must recommend):
+    # the gate's decision is only reported (gate['would_hold']) and the candidates are returned
+    elif gate_mode(config) == 'quantile':
+        limit = (gate or {}).get('threshold')
+        would_hold = bool(candidates) and limit is not None and signal < limit
+        if gate is not None:
+            gate['would_hold'] = would_hold
+        if not candidates or (would_hold and (gate or {}).get('can_hold', True)):
+            if gate is not None:
+                gate['held'] = bool(candidates)
+            if trace is not None:
+                trace['exit_path'] = 'gate_failed'
+            return []
+    # ── τ gate on max(S̃_base) over all fetch_k candidates  ────────
+    elif not candidates or max(c["_base_score"] for c in candidates) < config['threshold_similarity']:
+        if gate is not None:
+            gate['would_hold'] = bool(candidates)
+        if not (candidates and gate is not None and not gate.get('can_hold', True)):
+            if gate is not None:
+                gate['held'] = bool(candidates)
+            if trace is not None:
+                trace['exit_path'] = 'gate_failed'
+            return []
     if trace is not None:
         trace['exit_path'] = 'gate_passed'
 
@@ -193,4 +249,4 @@ def search_items_local(config, backend, embedding_vector, top_k,
 
     # Final ranking by hybrid score (descending)
     candidates.sort(key=lambda x: x['score'], reverse=True)
-    return candidates[:top_k]
+    return candidates if return_pool else candidates[:top_k]

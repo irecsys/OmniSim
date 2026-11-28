@@ -37,13 +37,14 @@ precomputed_embedding_col: embedding_vector
 # For the base score, BM25 scores the query against ONE aggregated "details" field
 # (M_i,d = concatenation of all item attributes), built automatically at
 # index time as `bm25_details` from `embedding_fields` above.
-# Override the field name here only if you indexed it under a different name.
-bm25_details_field: bm25_details
+# bm25_details_field is fixed to bm25_details; another name is rejected.
 
 
 # ── Item attributes ───────────────────────────────────────────
 # Attributes the agent can ask about. Keys that are columns of the items CSV (stored in the local
 # index) are answered from the item's value; other keys are answered by the LLM from the item's text.
+# Adaptive mode asks only these keys (the LLM's proposals outside them are left out).
+# Attributes without catalogue evidence are excluded: director, cast, runtime, awards and sequel.
 default_attributes: ["adult", "original_language", "release_year", "spoken_languages"]
 
 item_attributes:
@@ -53,19 +54,64 @@ item_attributes:
   production_companies: "production companies"
   production_countries: "country of origin"
   spoken_languages:     "spoken languages"
-  vote_average:         "rating"
+  vote_average:         "average audience rating"   # not an age rating (PG-13); no brackets or digits in a label
   release_year:         "year of movie release"
-  director:             "director"
-  cast:                 "cast"
-  runtime:              "runtime"
   plot:                 "plot"
   tone:                 "tone"
   setting:              "setting"
   era:                  "era"
-  awards:               "awards"
   based_on:             "source material"
-  sequel:               "sequel or franchise"
   audience:             "target audience"
+
+# other names the LLM may give an attribute (phrase: item_attributes key; matched ignoring case and
+# '_' / ' '). Adaptive mode keeps a proposal that is a key, a label or one of these phrases, and leaves out the
+# rest. "language" maps to original_language: its values are language codes the parser can match exactly ("en");
+# spoken_languages holds the languages' own names (Français), so it only gives soft constraints.
+attribute_synonyms:
+  plot summary:          plot
+  plot synopsis:         plot
+  synopsis:              plot
+  story:                 plot
+  storyline:             plot
+  summary:               plot
+  plot details:          plot
+  language:              original_language
+  spoken language:       spoken_languages
+  sub-genre:             genres
+  subgenre:              genres
+  sub genre:             genres
+  genres:                genres
+  release year:          release_year
+  release date:          release_year
+  year:                  release_year
+  country:               production_countries
+  production country:    production_countries
+  production studio:     production_companies
+  studio:                production_companies
+  mood:                  tone
+  time period:           era
+  location:              setting
+  adaptation:            based_on
+  rating:                vote_average   # the label is no longer just "rating"
+  audience rating:       vote_average
+  average rating:        vote_average
+
+
+# ── User ratings (interactions.csv) —  ─────────────────
+# The shipped interactions hold whole ratings 1-5 (column vote_average, checked 2026-10-29: 1 x3, 2 x19, 3 x8,
+# 4 x22, 5 x4). "Liked" = rating > rating_threshold, i.e. 4 and 5. The expanded IMDB data  is
+# expected to use the raw 1-10 scale with threshold 6 (7 and above); confirm on the raw data then.
+rating_scale: [1, 5]
+like_rule: threshold
+rating_threshold: 3
+
+# Plot attributes (static / adaptive) and history explanations (moved here from system.yaml)
+plot_attribute_pattern: "plot|synopsis|story|storyline|summary|overview"   # attributes answered with a plot fragment
+free_user_facets: [plot, category, era, language]   # free mode: one new facet per answer turn, in an order drawn
+                                   # with the seed and the task, never twice
+history_similarity_threshold: 0.40 # "similar to <a liked item>" in a recommendation explanation needs a shared
+                                   # category and an embedding cosine >= this: the 75th percentile of same-category
+                                   # pairs with text-embedding-3-small (2026-10-28); re-derive for another model
 
 
 # ── Simulation roles ──────────────────────────────────────────
@@ -77,8 +123,8 @@ role_bot:  movie recommender
 # ── Input files ───────────────────────────────────────────────
 # Uncomment/set the strategies you want to run simultaneously.
 #
-# Strategy 1 (user_item_pairs): one conversation per (user, item) pair.
-input_pairs_file: configs/imdb/inputs/test_pairs.csv
+# Strategy 1 (user_item_pairs): chats_per_entry conversations per (user, item) pair.
+input_pairs_file: data/imdb/inputs/test_pairs.csv
 # Strategy 2 (item_list): N conversations per item (random or sampled users).
 input_items_file: ~
 # Strategy 3 (user_guest): N conversations per user with random items.
@@ -87,3 +133,36 @@ input_users_file: ~
 chats_per_entry: 3    # conversations generated per input entry
 chats_per_user:  10   # used by user_guest strategy (20 users × 10 = 200 conversations)
 num_workers:     8    # parallel worker threads
+
+#  opening (utils/opening.py). activity: watch / buy / listen / general (general when unset)
+# picks the recommender's opening questions (configs/prompts/phrase_templates.yaml, opening_questions) and the
+# verb of the user's first turn; item_noun is what the user asks for (item when unset); opening_field is the
+# catalogue field the user's one opening category comes from (tier 1; a multi-valued field gives one value,
+# drawn with the run's seed and the task id). Without opening_field, or when the target's value is empty, the
+# category is taken from the item text (tier 2) or left out (tier 3).
+activity: watch
+item_noun: movie
+opening_field: genres
+#  (utils/ranges.py): numeric and date fields as intervals. The parser gives labels ("late 80s",
+# "highly rated") or explicit number phrases, turned into [lo, hi] with the field's table below; step = relaxation
+# step on each side (widened `widenings` times, default 2, then the constraint becomes soft).
+# Dataset-specific bounds are configured here; utils/ranges.py implements conversion.
+range_fields:
+  release_year:
+    step: 3
+    old_before: 1980        # "old" / "classic": before 1980
+    recent_years: 5         # "recent": the last 5 years of the catalogue (its latest year included)
+  vote_average:
+    step: 0.5
+    hard: false             # a rating label only ever gives a soft constraint (hard: optional, default
+                            # true; release_year keeps the restriction-word rule)
+    scale: [0, 10]          # TMDB's vote_average; explicit numbers outside it are not ratings; "7/10"
+    labels:                 # band: [lo, hi] (null = open end); the user side gets the first band holding the value
+      highly rated:   [7.0, null]
+      well rated:     [6.0, null]
+      average rating: [5.0, 7.0]
+      low rated:      [null, 5.0]
+    min_votes: 5            # a rating with fewer votes counts as missing: no hard rating range, no user-side label
+    count_field: vote_count
+numeric_fields: [vote_count]   # stored in the index as a number: min_votes (range_fields) treats ratings with fewer
+                               # votes as missing. Needs an index rebuild (vectors reused from embedding_vector)

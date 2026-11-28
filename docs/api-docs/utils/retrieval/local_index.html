@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../../img/favicon.ico">
+        <title>utils.retrieval.local_index - OmniSim API</title>
+        <link href="../../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../../css/brands.min.css" rel="stylesheet">
+        <link href="../../css/solid.min.css" rel="stylesheet">
+        <link href="../../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <link href="../../assets/_mkdocstrings.css" rel="stylesheet">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../../index.html">OmniSim API</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href="../../index.html" class="nav-link">Overview</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../run.html" class="nav-link">run</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../utils.html" class="nav-link">utils</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../ack_question.html" class="nav-link">utils.ack_question</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../argument_list.html" class="nav-link">utils.argument_list</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../configurator.html" class="nav-link">utils.configurator</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../constraint_match.html" class="nav-link">utils.constraint_match</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../constraints.html" class="nav-link">utils.constraints</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../dataset.html" class="nav-link">utils.dataset</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../derived.html" class="nav-link">utils.derived</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../dialogue.html" class="nav-link">utils.dialogue</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../dialogue_files.html" class="nav-link">utils.dialogue_files</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../hm/preprocessor.html" class="nav-link">utils.hm.preprocessor</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../json_reply.html" class="nav-link">utils.json_reply</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../line_checks.html" class="nav-link">utils.line_checks</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../llm_calls.html" class="nav-link">utils.llm_calls</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../llm_replay.html" class="nav-link">utils.llm_replay</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../local_embeddings.html" class="nav-link">utils.local_embeddings</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../logger.html" class="nav-link">utils.logger</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../names.html" class="nav-link">utils.names</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../negation.html" class="nav-link">utils.negation</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../offline_attributes.html" class="nav-link">utils.offline_attributes</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../opening.html" class="nav-link">utils.opening</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../phrase_variants.html" class="nav-link">utils.phrase_variants</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../plot.html" class="nav-link">utils.plot</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../profiles.html" class="nav-link">utils.profiles</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../question_order.html" class="nav-link">utils.question_order</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../quick_start.html" class="nav-link">utils.quick_start</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../ranges.html" class="nav-link">utils.ranges</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../reaction.html" class="nav-link">utils.reaction</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../rec_line.html" class="nav-link">utils.rec_line</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../resume.html" class="nav-link">utils.resume</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../retrieval.html" class="nav-link">utils.retrieval</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="backend.html" class="nav-link">utils.retrieval.backend</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="bm25.html" class="nav-link">utils.retrieval.bm25</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="filters.html" class="nav-link">utils.retrieval.filters</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="gate.html" class="nav-link">utils.retrieval.gate</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="local_index.html" class="nav-link active" aria-current="page">utils.retrieval.local_index</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="local_search.html" class="nav-link">utils.retrieval.local_search</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="query_parse.html" class="nav-link">utils.retrieval.query_parse</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="ref_lookup.html" class="nav-link">utils.retrieval.ref_lookup</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="sampling.html" class="nav-link">utils.retrieval.sampling</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../simulator.html" class="nav-link">utils.simulator</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../target_files.html" class="nav-link">utils.target_files</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../text_cleanup.html" class="nav-link">utils.text_cleanup</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../user_profile_builder.html" class="nav-link">utils.user_profile_builder</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../user_variants.html" class="nav-link">utils.user_variants</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../utils.html" class="nav-link">utils.utils</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../scripts/build_local_index.html" class="nav-link">scripts.build_local_index</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../scripts/fetch_embedding_model.html" class="nav-link">scripts.fetch_embedding_model</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../../scripts/prepare_cache.html" class="nav-link">scripts.prepare_cache</a>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="gate.html" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="local_search.html" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#utilsretrievallocal_index" class="nav-link">utils.retrieval.local_index</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#utils.retrieval.local_index" class="nav-link">local_index</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="utilsretrievallocal_index">utils.retrieval.local_index</h1>
+<p>Source: <code>utils/retrieval/local_index.py</code></p>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<h2 id="utils.retrieval.local_index" class="doc doc-heading">
+            <code>utils.retrieval.local_index</code>
+
+
+</h2>
+
+    <div class="doc doc-contents first">
+
+        <p>Build and load a persistent SQLite FTS5 and vector index.</p>
+<p>Read file_items_for_index (falling back to file_items), normalize missing object
+values, and obtain embeddings from the configured CSV column or embedding client.
+Rows with unusable precomputed vectors are excluded. Computed embeddings are cached
+in embedding_cache.db and never written back to the input CSV. max_embed_items=0
+permits cache reads only; explicit builds may compute missing embeddings.</p>
+<p>Index layout:
+    items.db: Stored item rows and an external-content FTS5 table.
+    vectors/text.npy: L2-normalized float32 vectors in catalogue row order.
+    meta.json: Dimensions, vector-space identity, column types and configuration.
+    embedding_cache.db: Cached raw embeddings retained across builds.</p>
+<p>The default tokenizer is unicode61 with remove_diacritics=0. The trigram tokenizer
+supports text without word boundaries, subject to its minimum query length.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="utils.retrieval.local_index.EmbeddingsNeeded" class="doc doc-heading">
+            <code>EmbeddingsNeeded</code>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="ValueError">ValueError</span></code></p>
+
+
+
+        <p>Rows lack precomputed/cached vectors and exceed this build's computation limit.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.retrieval.local_index.load_config" class="doc doc-heading">
+            <code class="highlight language-python">load_config(config_file_list)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Load ordered configuration overlays with null-as-unset fallback semantics.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.retrieval.local_index.index_dir_for" class="doc doc-heading">
+            <code class="highlight language-python">index_dir_for(config)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Index directory of a dataset: config <code>index_dir</code> if set, else index/{dataset}.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.retrieval.local_index.check_fts5" class="doc doc-heading">
+            <code class="highlight language-python">check_fts5()</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Raise a clear error if Python's sqlite3 has no FTS5 (BM25 needs it). Checked once per process.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.retrieval.local_index.fts_tokenizer" class="doc doc-heading">
+            <code class="highlight language-python">fts_tokenizer(config)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>The FTS5 tokenizer spec from config <code>bm25_tokenizer</code> (default unicode61 remove_diacritics 0).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.retrieval.local_index.embedding_texts" class="doc doc-heading">
+            <code class="highlight language-python">embedding_texts(config, df)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>The text each item is embedded from: embedding_fields, default title + category + details. A
+local model with embeddings_document_template  gets the template filled in: {title} is col_title
+("none" when missing), {text} the embedding_fields without the title, joined the same way.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.retrieval.local_index.space_key" class="doc doc-heading">
+            <code class="highlight language-python">space_key(config)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>The cache rows' <code>model</code> value: the model name for a remote API provider, the space id of a local model
+(utils.local_embeddings.space_id: model, revision, weights, prompt, template, dim, dtype).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.retrieval.local_index.plan_embeddings" class="doc doc-heading">
+            <code class="highlight language-python">plan_embeddings(config, df, cache_path)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>What computing the vectors would take: rows, cache hits, rows to embed, requests, ~tokens.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.retrieval.local_index.computed_vectors" class="doc doc-heading">
+            <code class="highlight language-python">computed_vectors(config, df, cache_path, embed_fn=None, max_embed_items=0, progress=None)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Raw vectors (list per row) from the cache, embedding the missing rows first.</p>
+<p>max_embed_items: None = no limit, N = at most N rows may be embedded (checked before the first
+request; EmbeddingsNeeded otherwise), 0 = cache only. Each batch is cached as soon as it returns.
+The embedding cache (SQLite, one connection per call, no lock) is written only here, while an index is built
+in the main thread before any conversation; never from a worker task.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.retrieval.local_index.read_items" class="doc doc-heading">
+            <code class="highlight language-python">read_items(config, precomputed_col=None, cache_path=None, embed_fn=None, max_embed_items=0, progress=None)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Read catalogue rows and obtain their embedding vectors.</p>
+<p>Returns (df, raw vectors float64, info). With the precomputed column, rows whose vector does not
+parse are dropped. Without it, the vectors come from the cache at cache_path, and
+rows missing there are embedded only as far as max_embed_items allows (computed_vectors).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.retrieval.local_index.l2_normalised" class="doc doc-heading">
+            <code class="highlight language-python">l2_normalised(raw)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Row-wise L2 normalisation (float64), stored as float32. Zero vectors are rejected.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.retrieval.local_index.build_local_index" class="doc doc-heading">
+            <code class="highlight language-python">build_local_index(config, out_dir, precomputed_col=None, config_files=None, embed_fn=None, max_embed_items=None, show_progress=False)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Build index/{dataset}/ from the items CSV. Returns the meta dict.</p>
+<p>precomputed_col (scripts/build_local_index.py --precomputed-col) is used only when the
+config has no precomputed_embedding_col; where it came from is recorded in meta.json.
+Without a precomputed column the vectors are computed (cached in out_dir/embedding_cache.db);
+max_embed_items limits missing-vector computations (None = no limit, 0 = cache only).
+The configured provider uses a local model or remote interface; embed_fn can replace that client.
+show_progress enables coarse stderr updates for explicit CLI builds; library calls are quiet by default.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.retrieval.local_index.load_local_index" class="doc doc-heading">
+            <code class="highlight language-python">load_local_index(index_dir)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Load an index fully into memory.</p>
+<p>Returns a dict with meta, items (list of dicts in row_idx order, values with
+the original _source types restored), vectors (float32, L2-normalised) and db_path.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.retrieval.local_index.check_embedding_space" class="doc doc-heading">
+            <code class="highlight language-python">check_embedding_space(meta, config, index_dir, logger=None)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Raise if the index was built with another embedding provider/model than the config uses.</p>
+<p>The query vectors come from the config's provider/model; vectors of another model are not
+comparable (and usually have another dimension). Indexes built before builder_version 3 recorded
+the raw config values, which may be missing (null): those fields cannot be checked, so they are
+skipped with one WARNING suggesting a rebuild; the recorded fields are still compared.</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "../..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../../js/base.js"></script>
+        <script src="../../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

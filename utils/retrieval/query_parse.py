@@ -1,10 +1,10 @@
 """
-query_text → FTS5 MATCH expression for the BM25 step (v1: ES `match` on bm25_details, operator OR).
+Convert query text into a quoted, OR-connected FTS5 MATCH expression.
 
 The text is split as FTS5's default `unicode61` tokenizer splits it: runs of token characters,
 Unicode categories L*, N* and Co. (With another index tokenizer, e.g. trigram, each quoted word is
 re-tokenized by FTS5 itself.) Every token is wrapped in double quotes,
-so FTS5 operators and syntax characters in the query (AND OR NOT NEAR * : ^ - + ( ) ") are taken
+so FTS5 operators and syntax characters in the query (AND OR NOT NEAR *: ^ - +  ") are taken
 literally, and the tokens are joined with OR. Tokens are NOT de-duplicated: Lucene's `match` scores a
 repeated token once per occurrence, and so does an FTS5 OR of repeated phrases.
 
@@ -33,7 +33,7 @@ def fts5_tokens(text):
 
 
 def to_fts5_query(text):
-    """FTS5 MATCH expression: '"tok1" OR "tok2" ...', or None if the text has no token."""
+    """FTS5 MATCH expression: '"tok1" OR "tok2"...', or None if the text has no token."""
     tokens = fts5_tokens(text)
     if not tokens:
         return None

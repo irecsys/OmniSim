@@ -1,17 +1,11 @@
-# Optional packages for local embedding models (embeddings_provider: sentence-transformers), e.g.
-# google/embeddinggemma-2 (configs/examples/imdb_embeddinggemma.yaml). Not needed for the default setup (Azure embeddings with the shipped
-# precomputed vectors), and not installed by CI.
-#
-# Versions are pinned to releases at least 14 days old when they were chosen (2026-10-29), and checked together
-# with `pip check` (no broken requirements). The CPU build of PyTorch is much smaller than the default CUDA build.
-#
-#   pip install -r requirements-local-embeddings.txt
-#
+# Optional local embeddings: install together with requirements.txt.
+# Verified on CPython 3.10, Ubuntu 22.04 x86_64, with CPU PyTorch.
+# These dependencies do not download model weights. See README for model setup.
 --extra-index-url https://download.pytorch.org/whl/cpu
-torch==2.14.1             # 2026-09-30
-torchvision==0.29.1       # 2026-09-30; multimodal processors (EmbeddingGemma 2) import it even for text only
-sentence-transformers==6.1.0   # 2026-09-18; EmbeddingGemma 2 needs >= 6.1.0
-transformers==5.19.0      # 2026-10-06; has the embedding_gemma2 model type
-huggingface-hub==1.33.0   # 2026-09-24; sentence-transformers 6.1.0 needs < 2.0.0
-httpx==0.28.1             # huggingface-hub dependency
+torch==2.14.1+cpu
+torchvision==0.29.1+cpu
+sentence-transformers==6.1.0
+transformers==5.19.0
+huggingface-hub==1.33.0
+httpx==0.28.1
 httpcore==1.0.9

@@ -20,12 +20,27 @@ import yaml
 from utils.argument_list import *
 
 
+class ConfigDict(dict):
+    """Merged configuration mapping whose get treats null as an unset value.
+
+    Used by index-building helpers to share Config.get fallback semantics."""
+
+    def get(self, key, default=None):
+        value = super().get(key)
+        return value if value is not None else default
+
+
 class Config(object):
-    """
-        Configurator module that load the defined parameters.
-        It loads internal configurations (i.e., default.yaml) first, then loads configurations from external files.
-        The external configurations can overwrite the configurations in internal configurations.
-    """
+    """Merge system defaults with ordered YAML overlays.
+
+    Args:
+        config_file_list: Optional paths to dataset and user overlays. Later files
+            override earlier ones; all override configs/system/system.yaml.
+
+    Values are accessible by key or attribute. get returns its default for missing
+    or null values. The constructor uses yaml.FullLoader and preserves parsed YAML values; it does not
+    invoke _convert_config_dict. get treats both missing and null values as unset.
+    Unknown keys are retained, not rejected by a schema. Load trusted configuration files."""
 
     def __init__(self, config_file_list=None):
         """ Class initialization.
@@ -67,27 +82,17 @@ class Config(object):
         return loader
 
     def _convert_config_dict(self, config_dict):
-        """Coerce string values read from YAML into their native Python types.
+        """Convert string configuration values in place.
 
-        YAML sometimes loads numeric-looking values (e.g. list literals or
-        booleans written as ``"True"`` / ``"False"``) as plain strings.  This
-        method walks every key and attempts conversion in this order:
-
-        1. **eval()** — safely evaluates the string as a Python literal.
-           Only the result types ``int``, ``float``, ``bool``, ``list``,
-           ``tuple``, and ``dict`` are accepted; anything else (e.g. an
-           arbitrary expression) falls back to the raw string so that
-           ``eval`` cannot be exploited for code injection.
-        2. **Boolean strings** — ``"true"`` / ``"false"`` (case-insensitive)
-           are converted to Python ``True`` / ``False`` when eval fails.
-        3. **Fallback** — the value is kept as a plain string.
+        Python eval is attempted before case-insensitive boolean conversion. Only the
+        supported scalar and container result types are kept, but evaluation itself is
+        not sandboxed. Load configuration files only from trusted sources.
 
         Args:
-            config_dict: Mutable dict of raw config values (modified in place).
+            config_dict: Mutable configuration mapping.
 
         Returns:
-            The same dict with values converted to their native types.
-        """
+            The same mapping with converted values."""
         for key in config_dict:
             param = config_dict[key]
             if not isinstance(param, str):
@@ -112,13 +117,13 @@ class Config(object):
     def _load_config_files(self, file_list):
         """ Load a list of configuration files
             Args:
-                * file_list: a list of YMAL files
+                * file_list: a list of YAML files
         """
         file_config_dict = dict()
         if file_list:
             for file in file_list:
                 with open(file, 'r', encoding='utf-8') as f:
-                    file_config_dict.update(yaml.load(f.read(), Loader=self.yaml_loader))
+                    file_config_dict.update(yaml.load(f.read(), Loader=self.yaml_loader) or {})
         return file_config_dict
 
     def _merge_external_config_dict(self):
@@ -128,7 +133,7 @@ class Config(object):
         self.external_config_dict = external_config_dict
 
     def _update_internal_config_dict(self, file):
-        """ Update configurations from internal/default YAML file
+        """ Update configurations from the bundled default YAML file
             Args:
                 * file: a single YAML file
         """
@@ -167,7 +172,7 @@ class Config(object):
             return None
 
     def get(self, item, default=None):
-        """ Get a config value with a fallback default (mirrors dict.get behaviour) """
+        """ Get a fallback for a missing or null value (unlike dict.get for null). """
         val = self.final_config_dict.get(item)
         return val if val is not None else default
 
@@ -179,7 +184,7 @@ class Config(object):
 
     def __str__(self):
         """ Return configurations to be printed out in console """
-        
+
         from utils import set_color
         args_info = '\n'
         for category in self.parameters:

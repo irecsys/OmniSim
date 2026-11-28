@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../img/favicon.ico">
+        <title>utils.simulator - OmniSim API</title>
+        <link href="../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../css/brands.min.css" rel="stylesheet">
+        <link href="../css/solid.min.css" rel="stylesheet">
+        <link href="../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <link href="../assets/_mkdocstrings.css" rel="stylesheet">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../index.html">OmniSim API</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href="../index.html" class="nav-link">Overview</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../run.html" class="nav-link">run</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../utils.html" class="nav-link">utils</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="ack_question.html" class="nav-link">utils.ack_question</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="argument_list.html" class="nav-link">utils.argument_list</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="configurator.html" class="nav-link">utils.configurator</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="constraint_match.html" class="nav-link">utils.constraint_match</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="constraints.html" class="nav-link">utils.constraints</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="dataset.html" class="nav-link">utils.dataset</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="derived.html" class="nav-link">utils.derived</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="dialogue.html" class="nav-link">utils.dialogue</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="dialogue_files.html" class="nav-link">utils.dialogue_files</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="hm/preprocessor.html" class="nav-link">utils.hm.preprocessor</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="json_reply.html" class="nav-link">utils.json_reply</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="line_checks.html" class="nav-link">utils.line_checks</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="llm_calls.html" class="nav-link">utils.llm_calls</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="llm_replay.html" class="nav-link">utils.llm_replay</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="local_embeddings.html" class="nav-link">utils.local_embeddings</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="logger.html" class="nav-link">utils.logger</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="names.html" class="nav-link">utils.names</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="negation.html" class="nav-link">utils.negation</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="offline_attributes.html" class="nav-link">utils.offline_attributes</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="opening.html" class="nav-link">utils.opening</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="phrase_variants.html" class="nav-link">utils.phrase_variants</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="plot.html" class="nav-link">utils.plot</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="profiles.html" class="nav-link">utils.profiles</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="question_order.html" class="nav-link">utils.question_order</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="quick_start.html" class="nav-link">utils.quick_start</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="ranges.html" class="nav-link">utils.ranges</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="reaction.html" class="nav-link">utils.reaction</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="rec_line.html" class="nav-link">utils.rec_line</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="resume.html" class="nav-link">utils.resume</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="retrieval.html" class="nav-link">utils.retrieval</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="retrieval/backend.html" class="nav-link">utils.retrieval.backend</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="retrieval/bm25.html" class="nav-link">utils.retrieval.bm25</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="retrieval/filters.html" class="nav-link">utils.retrieval.filters</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="retrieval/gate.html" class="nav-link">utils.retrieval.gate</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="retrieval/local_index.html" class="nav-link">utils.retrieval.local_index</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="retrieval/local_search.html" class="nav-link">utils.retrieval.local_search</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="retrieval/query_parse.html" class="nav-link">utils.retrieval.query_parse</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="retrieval/ref_lookup.html" class="nav-link">utils.retrieval.ref_lookup</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="retrieval/sampling.html" class="nav-link">utils.retrieval.sampling</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="simulator.html" class="nav-link active" aria-current="page">utils.simulator</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="target_files.html" class="nav-link">utils.target_files</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="text_cleanup.html" class="nav-link">utils.text_cleanup</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="user_profile_builder.html" class="nav-link">utils.user_profile_builder</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="user_variants.html" class="nav-link">utils.user_variants</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="utils.html" class="nav-link">utils.utils</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../scripts/build_local_index.html" class="nav-link">scripts.build_local_index</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../scripts/fetch_embedding_model.html" class="nav-link">scripts.fetch_embedding_model</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../scripts/prepare_cache.html" class="nav-link">scripts.prepare_cache</a>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="retrieval/sampling.html" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="target_files.html" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#utilssimulator" class="nav-link">utils.simulator</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#utils.simulator" class="nav-link">simulator</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="utilssimulator">utils.simulator</h1>
+<p>Source: <code>utils/simulator.py</code></p>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<h2 id="utils.simulator" class="doc doc-heading">
+            <code>utils.simulator</code>
+
+
+</h2>
+
+    <div class="doc doc-contents first">
+
+        <h3 id="utils.simulator--utilssimulator">utils.simulator</h3>
+<p>Conversation simulation engines for OmniSim.</p>
+<p>Three modes are provided, each corresponding to a different interaction strategy:</p>
+<ul>
+<li><code>simulate_free</code>     — open-ended; user describes preferences in natural language.</li>
+<li><code>simulate_static</code>  — schema-driven; bot asks about predefined metadata attributes.</li>
+<li><code>simulate_adaptive</code> — schema plus offline attributes, or configured LLM planning.</li>
+</ul>
+<p>All three modes share the same hybrid retrieval and user-profile scoring logic
+(see <code>utils.utils.search_items_by_embedding</code>).</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.simulator.write_chat_to_file" class="doc doc-heading">
+            <code class="highlight language-python">write_chat_to_file(file_path, name, message, config=None, role=None)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Append one utterance line to the conversation file.</p>
+<p>Creates parent directories on first write.  When <em>config</em> and <em>role</em> are
+supplied the message is first passed through <code>_clean_for_output</code> to strip
+the optional chit-chat marker according to the show_chit_chat_tag config flag.</p>
+<p>Args:
+    file_path: Absolute or relative path to the <code>.txt</code> conversation file.
+    name: Speaker label written before the colon (e.g. <code>"Bot"</code>, <code>"User"</code>).
+    message: Utterance text to append.
+    config: OmniSim config object (optional; enables output cleaning).
+    role: <code>"bot"</code> or <code>"user"</code> (optional; used by <code>_clean_for_output</code>).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.simulator.rec_requirements_rerank" class="doc doc-heading">
+            <code class="highlight language-python">rec_requirements_rerank(config)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>rec_requirements_rerank (requirement reranking): true or
+false (default); anything else is a config error at start-up.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.simulator.requirements_order" class="doc doc-heading">
+            <code class="highlight language-python">requirements_order(config, backend, cset, items)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>rec_requirements_rerank: (items, counts): the retrieved items ordered by the number of the user's stated
+requirements each does not meet (the active constraints of cset, hard and soft, against the item's catalogue row:
+utils.constraint_match.violations), then in their order (the hybrid score). Only the
+dialogue's constraints and the catalogue, never the target (paper Eq. 2). counts are in the items' given order
+(counts[0]: the first by the hybrid score; min(counts): the chosen one).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.simulator.asks" class="doc doc-heading">
+            <code class="highlight language-python">asks(text) -&gt; bool</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>True when a chit-chat line asks something (see above).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.simulator.chit_meta_problem" class="doc doc-heading">
+            <code class="highlight language-python">chit_meta_problem(config, text)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>pilot fix F3 (chit_chat_meta_check): 'meta' when the line in front of a recommendation talks about the
+simulation (chit_chat_meta_patterns: "the prompt", "the criteria"), 'plural' when with rec_top_n 1 it refers to
+the recommendation as several (chit_chat_plural_patterns: "these align nicely"), else None. Counted:
+rc2_checks.chit_chat_meta (checked, and the reasons of the failed lines).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.simulator.repeats_reason" class="doc doc-heading">
+            <code class="highlight language-python">repeats_reason(text, earlier)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>11-02 R2: a rejection reason repeats one of <code>earlier</code> (this conversation's rejections) when, lowercase and
+without punctuation, it is the same, or the two share at least REPEAT_JACCARD of their content words. The chit-chat
+repeat check compares the exact line only, so the Jaccard threshold is this module's constant (no config key).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.simulator.attribute_display" class="doc doc-heading">
+            <code class="highlight language-python">attribute_display(config, attribute, item_type=None)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>The name of an attribute in the prompts and the dialogue (11-01, rule 2): a schema
+attribute's item_attributes label; an offline attribute's display_name; otherwise the key made natural (no
+underscore, no camel case). Never the column key.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.simulator.max_consecutive_offline_pass" class="doc doc-heading">
+            <code class="highlight language-python">max_consecutive_offline_pass(config)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>max_consecutive_offline_pass (second review B6; adaptive): after this many offline-attribute questions in a
+row answered with no particular requirement (a pass turn), the next question is about a schema attribute while
+one is left; null: not in use.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.simulator.max_rec_after_exhaustion" class="doc doc-heading">
+            <code class="highlight language-python">max_rec_after_exhaustion(config)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>max_rec_after_exhaustion (second review B7; static / adaptive): counted from the moment the askable attributes
+are used up (asked, or stated by the user), the N-th recommendation that is rejected ends the dialogue as failed
+(attributes_exhausted); max_rec_attempts still applies, whichever comes first. null: the behaviour before
+(recommend until max_rec_attempts). Free mode is not affected.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.simulator.max_questions" class="doc doc-heading">
+            <code class="highlight language-python">max_questions(config)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>max_questions: an integer of at least 1, the most consecutive questions between
+recommendations (counted again after each rejection); 0, a negative number, a non-integer or no value is a config
+error (no "unset or 0 means 99" any more; the default 3 comes from system.yaml).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.simulator.max_total_rounds" class="doc doc-heading">
+            <code class="highlight language-python">max_total_rounds(config)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return the effective main-loop round limit and its source (auto or config).</p>
+<p>max_rec_attempts counts recommendation turns that actually display items,
+once per turn even when rec_top_n is greater than one. Questions, empty
+retrievals and model calls do not increment that counter. Its default is 6;
+use a positive YAML integer. max_recommendations is not an alias.</p>
+<p>max_questions validates an integer of at least one (not a boolean). A null
+max_total_rounds becomes max_rec_attempts * (max_questions + 1) + 1. An
+explicit value is converted with int() and rejected on conversion failure
+or when below that lower bound. This function does not separately validate
+the type or positivity of max_rec_attempts.</p>
+<p>With one recommendation and one consecutive question, the automatic bound
+is 3 and an explicit limit of 5 is valid. Leaving the recommendation default
+at 6 while setting one consecutive question gives a lower bound of 13, so 5
+is rejected before dispatch. This is a per-dialogue bound, not a task count.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.simulator.simulate_free" class="doc doc-heading">
+            <code class="highlight language-python">simulate_free(config: Config, dataset: Dataset, user_id, target_item_id, client_chat, client_embeddings, backend, user_profiles=None)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Run one <strong>Free-mode</strong> conversational recommendation session.</p>
+<p>In Free mode the bot issues open-ended follow-up prompts (e.g. "Tell me
+more about what you're looking for") and the simulated user responds with
+free-form natural-language descriptions derived from the target item's
+metadata. Retrieval embeds request/answer context plus configured constraint
+keywords; pass turns and whole rejection sentences are not query text.</p>
+<p>The session ends when:</p>
+<ul>
+<li>The target item appears in a recommendation round and the user accepts it
+  (<code>succeed=1</code>), <strong>or</strong></li>
+<li><code>max_rec_attempts</code> recommendation rounds or <code>max_total_rounds</code> are exhausted
+  (<code>succeed=0</code>). Service failures can instead abort or take a counted fallback.</li>
+</ul>
+<p>The completed conversation is saved under::</p>
+<pre><code>{outputs_folder}/{dataset}/{mode_refinement}/{generation_strategy}/{timestamp}/...txt
+</code></pre>
+<p>Args:
+    config: Merged OmniSim configuration.
+    dataset: Loaded CSV DataFrames (items, users, interactions).
+    user_id: Simulated user ID (<code>None</code> for anonymous guest sessions).
+    target_item_id: Ground-truth item the user secretly wants.
+    client_chat: Initialised LLM chat client.
+    client_embeddings: Initialised embeddings client.
+    backend: Local retrieval backend (<code>LocalBackend</code>).
+    user_profiles: Pre-built user profile dict keyed by user_id (optional).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.simulator.simulate_static" class="doc doc-heading">
+            <code class="highlight language-python">simulate_static(config, dataset, user_id, target_item_id, client_chat, client_embeddings, backend, user_profiles=None)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Run one <strong>Static-mode</strong> conversational recommendation session.</p>
+<p>Static mode is schema-driven: the bot asks questions <strong>only</strong> about the
+predefined <code>item_attributes</code> specified in the dataset YAML (e.g. genre,
+release year, spoken language for movies).  User answers are rephrased into
+natural language and accumulated into a structured query for retrieval.</p>
+<p>This is a thin wrapper around:func:<code>simulate_adaptive</code> with
+<code>attribute_by_openai=False</code>, which disables LLM-based attribute discovery
+and restricts the bot to the YAML-defined attribute list.</p>
+<p>Output format follows simulate_free. Static/Adaptive additionally honor
+max_rec_after_exhaustion when askable attributes have been exhausted.</p>
+<p>Args:
+    config: Merged OmniSim configuration.
+    dataset: Loaded CSV DataFrames.
+    user_id: Simulated user ID (<code>None</code> for guest).
+    target_item_id: Ground-truth target item.
+    client_chat: LLM chat client.
+    client_embeddings: Embeddings client.
+    backend: Local retrieval backend (<code>LocalBackend</code>).
+    user_profiles: Pre-built user profiles (optional).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.simulator.simulate_adaptive" class="doc doc-heading">
+            <code class="highlight language-python">simulate_adaptive(config: Config, dataset: Dataset, user_id, target_item_id, client_chat, client_embeddings, backend, attribute_by_openai=True, user_profiles=None)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Run one <strong>Adaptive-mode</strong> conversational recommendation session.</p>
+<p>With attribute_order other than llm, Adaptive mode combines askable schema
+attributes with configured offline definitions for the category the user stated;
+planning does not call the LLM. attribute_order=llm uses model-proposed attributes
+filtered to the configured askable schema. It does not accept arbitrary new keys.
+attribute_by_openai=False selects Static mode's askable schema only.</p>
+<p>Each round retrieves first. The configured absolute or quantile gate recommends
+when it passes, or asks when it holds and a question is still allowed. Question
+order follows attribute_order, not necessarily random order. Exhausted attributes
+or the consecutive-question limit force recommendation when candidates exist.
+Target acceptance ends successfully; recommendation/round/exhaustion bounds can
+end without a hit. See max_total_rounds and max_rec_after_exhaustion.</p>
+<p>Args:
+    config: Merged OmniSim configuration.
+    dataset: Loaded CSV DataFrames.
+    user_id: Simulated user ID (<code>None</code> for guest).
+    target_item_id: Ground-truth target item.
+    client_chat: LLM chat client.
+    client_embeddings: Embeddings client.
+    backend: Local retrieval backend (<code>LocalBackend</code>).
+    attribute_by_openai: True selects Adaptive planning (offline definitions unless
+        attribute_order=llm); False selects the Static askable schema.
+    user_profiles: Pre-built user profiles (optional).</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../js/base.js"></script>
+        <script src="../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

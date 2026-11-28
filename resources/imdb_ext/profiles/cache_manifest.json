@@ -1,0 +1,42 @@
+{
+  "pairs_sha256": "43d0304afa2b7acd1ab7ccddd4ba0fac9e9083b4f05a752484d0968b377544f8",
+  "profile_model": "qwen-3.8-27b",
+  "profile_provider": "openai_compatible",
+  "profile_endpoint": "https://llm.jetstream-cloud.org/qwen-3.8-27b/v1/",
+  "generation_keys": {
+    "profile_descriptions": {
+      "provider": "openai_compatible",
+      "endpoint": "https://llm.jetstream-cloud.org/qwen-3.8-27b/v1/",
+      "model": "qwen-3.8-27b",
+      "prompt_sha256": "ef5608b86e27a0c80a898b654554be438d842ea6a823395c7bbe6f9efccc3cd9",
+      "sampling": {
+        "max_tokens": 80,
+        "seed": 2025,
+        "temperature": 0
+      }
+    },
+    "opening_categories": {
+      "provider": "openai_compatible",
+      "endpoint": "https://llm.jetstream-cloud.org/qwen-3.8-27b/v1/",
+      "model": "qwen-3.8-27b",
+      "prompt_sha256": "fad2b0831fb57265fdeb61ee6a1f012612bd50c06b730fb084b3d7664637eeaf",
+      "sampling": {
+        "max_tokens": 12,
+        "seed": 2025,
+        "temperature": 0
+      }
+    }
+  },
+  "pairs_file": "data/imdb_ext/user_item_pairs.csv",
+  "allow_pair_subset": true,
+  "entries": {
+    "pairs": 300,
+    "registered_users": 300,
+    "profile_descriptions": 800,
+    "opening_categories": 3
+  },
+  "files_sha256": {
+    "opening_categories.csv": "22332c88e6227d0e1926cf97ebc1251a775153c30ee8b9c709d97b48628befff",
+    "user_profiles.csv": "c1e02940dc75360fe29c7d3dc448869f16a1e62c67f7ef867921537d9ca4a001"
+  }
+}

@@ -1,34 +1,19 @@
-"""
-Build and load the local retrieval index (v2 replacement for Elasticsearch).
+"""Build and load a persistent SQLite FTS5 and vector index.
 
-The build follows v1's scripts/build_es_index.py (the ES builder of the v1 Elasticsearch
-implementation, git tag v1.0) step by step so that the stored
-fields and the BM25 text are identical to what v1 put into ES:
+Read file_items_for_index (falling back to file_items), normalize missing object
+values, and obtain embeddings from the configured CSV column or embedding client.
+Rows with unusable precomputed vectors are excluded. Computed embeddings are cached
+in embedding_cache.db and never written back to the input CSV. max_embed_items=0
+permits cache reads only; explicit builds may compute missing embeddings.
 
-    read file_items_for_index (default file_items) → object columns fillna('')
-    → vectors: the precomputed_embedding_col column if the CSV has it (unparseable rows dropped),
-      otherwise computed from embedding_fields with embeddings_provider (v1 :91-129)
-    → build bm25_details → store fields with the same values/types as ES _source
+Index layout:
+    items.db: Stored item rows and an external-content FTS5 table.
+    vectors/text.npy: L2-normalized float32 vectors in catalogue row order.
+    meta.json: Dimensions, vector-space identity, column types and configuration.
+    embedding_cache.db: Cached raw embeddings retained across builds.
 
-Computed vectors are never written back to the CSV (v1 :131-135 did). They are kept
-in embedding_cache.db in the index directory, keyed by (item id, sha256 of the embedding text,
-embeddings_model), and reused by later builds. Only an explicit build may call the embedding API
-(max_embed_items=None or N); max_embed_items=0 reads the cache only.
-
-Layout of index/{dataset}/:
-
-    items.db              SQLite: `items` table (row_idx = CSV order = v1's ES insert order)
-                          + `items_fts` (FTS5 over bm25_details, external content; tokenizer from
-                          config `bm25_tokenizer`, default "unicode61 remove_diacritics 0"; use
-                          "trigram" for CJK data, which has no spaces between words)
-    vectors/text.npy      float32, every vector L2-normalised (standard cosine)
-    meta.json             dims, embedding provider/model, column types, row_idx↔item_id, config snapshot
-    embedding_cache.db    only when vectors were computed: the raw vectors (kept across rebuilds)
-
-The library uses standard components only. Elasticsearch's own vector handling (conditional
-normalisation W1, raw _source vectors) is reproduced by the verification tools from the CSV
-(in legacy_es_equivalence/), not stored here.
-"""
+The default tokenizer is unicode61 with remove_diacritics=0. The trigram tokenizer
+supports text without word boundaries, subject to its minimum query length."""
 import ast
 import datetime
 import hashlib
@@ -38,30 +23,63 @@ import math
 import os
 import sqlite3
 import sys
+import time
 
 import numpy as np
 import pandas as pd
 import yaml
 
+from utils.llm_calls import ConfigError, mask_secrets
 from utils.utils import build_embedding_texts, resolve_embeddings_provider
 
 BUILDER_VERSION = 3
 BM25_DETAILS_FIELD = "bm25_details"
 CACHE_FILE = 'embedding_cache.db'
-EMBED_BATCH = 100                     # v1 build_es_index.py: 100 texts per API request
+EMBED_BATCH = 100                     # Batch at most 100 texts per embedding call.
 DEFAULT_FTS_TOKENIZER = "unicode61 remove_diacritics 0"
 FTS_TOKENIZERS = ('unicode61', 'ascii', 'porter', 'trigram')    # SQLite's built-in FTS5 tokenizers
 SQL_TYPES = {'str': 'TEXT', 'int': 'INTEGER', 'float': 'REAL', 'bool': 'INTEGER'}
 
 
+def _progress_label(value):
+    """Format an identifier without exposing credentials or service URLs."""
+    text = str(value).replace('\n', ' ').replace('\r', ' ')
+    return '<configured URL omitted>' if '://' in text else mask_secrets(text)
+
+
+class _BuildProgress:
+    """Coarse stderr observation; never changes embedding or cache decisions."""
+
+    def __init__(self, config):
+        self.started = self.last_update = time.monotonic()
+        self.dataset = _progress_label(config.get('dataset'))
+        self.provider = _progress_label(resolve_embeddings_provider(config))
+        self.model = _progress_label(config.get('embeddings_model'))
+        self.total = 0
+        self.stage(f'Reading catalogue: dataset={self.dataset}, provider={self.provider}, model={self.model}')
+
+    def stage(self, message):
+        print(f'[index] {message}', file=sys.stderr, flush=True)
+
+    def plan(self, total, cached, missing, precomputed=0):
+        self.total = total
+        execution = 'local model' if self.provider == 'sentence-transformers' else 'remote interface'
+        self.stage(f'dataset={self.dataset}, items={total}, provider={self.provider}, model={self.model}; '
+                   f'cache_hits={cached}, to_compute={missing}, precomputed_rows={precomputed}; '
+                   f'missing-vector execution={execution}')
+
+    def update(self, completed, force=False):
+        now = time.monotonic()
+        if force or now - self.last_update >= 30:
+            self.stage(f'Embeddings available: {completed}/{self.total}; elapsed={now - self.started:.1f}s')
+            self.last_update = now
+
+
 # ── Config ─────────────────────────────────────────────────────────────────
 def load_config(config_file_list):
-    """Same merge as v1 build_es_index.py: system.yaml first, then each file in order."""
-    config = {}
-    for path in ['configs/system/system.yaml'] + list(config_file_list):
-        with open(path, 'r', encoding='utf-8') as f:
-            config.update(yaml.safe_load(f) or {})
-    return config
+    """Load ordered configuration overlays with null-as-unset fallback semantics."""
+    from utils.configurator import Config, ConfigDict
+    return ConfigDict(Config(list(config_file_list)).final_config_dict)
 
 
 def index_dir_for(config):
@@ -69,7 +87,7 @@ def index_dir_for(config):
     return config.get('index_dir') or os.path.join('index', config['dataset'])
 
 
-# ── Field values (same as v1 build_es_index.py:_clean) ─────────────────────
+# ── Field values  ─────────────────────
 def _clean(val, is_numeric=False):
     if val is None:
         return None
@@ -84,7 +102,7 @@ def _clean(val, is_numeric=False):
 
 
 def _to_native(val):
-    """numpy scalar → Python scalar, so values match what v1's ES returned after the JSON round trip."""
+    """numpy scalar → Python scalar, for serialization."""
     return val.item() if isinstance(val, np.generic) else val
 
 
@@ -167,19 +185,22 @@ def fts_tokenizer(config):
 
 
 class EmbeddingsNeeded(ValueError):
-    """Rows have no precomputed vector and no cached one, and this build may not call the API."""
+    """Rows lack precomputed/cached vectors and exceed this build's computation limit."""
     def __init__(self, plan, max_embed_items):
         self.plan = plan
+        execution = 'local model' if plan['provider'] == 'sentence-transformers' else 'remote interface'
         super().__init__(
-            f"{plan['n_embed']} of {plan['n_rows']} items need an embedding from the API "
-            f"({plan['n_requests']} requests, ~{plan['est_tokens']} tokens, provider {plan['provider']}, "
-            f"model {plan['model']}); this build allows {max_embed_items}")
+            f"{plan['n_embed']} of {plan['n_rows']} items need embeddings via the {execution} "
+            f"({plan['n_requests']} batches, ~{plan['est_tokens']} text tokens, provider {_progress_label(plan['provider'])}, "
+            f"model {_progress_label(plan['model'])}); this build allows {max_embed_items}")
 
 
 def _csv_df(config):
-    data_path = os.path.join(config.get('data_path', 'data'), config['dataset'])
+    data_path = os.path.join(config.get('data_path', 'data/'), config['dataset'])
     items_file = os.path.join(data_path, config.get('file_items_for_index', config['file_items']))
     df = pd.read_csv(items_file, low_memory=False)
+    from utils.derived import add_derived_columns
+    add_derived_columns(config, df)                # e.g. H&M product_type from item_type
     for col in df.columns:
         if df[col].dtype == object:
             df[col] = df[col].fillna('')
@@ -187,7 +208,7 @@ def _csv_df(config):
 
 
 def _emb_col(config, precomputed_col, df):
-    """(column, source) when the CSV has the precomputed column (v1 :68-69), else (None, None)."""
+    """(column, source) when the CSV has the precomputed column, else (None, None)."""
     emb_col, emb_col_source = config.get('precomputed_embedding_col', ''), 'config'
     if not emb_col:
         emb_col, emb_col_source = precomputed_col, 'cli --precomputed-col'
@@ -197,9 +218,9 @@ def _emb_col(config, precomputed_col, df):
 
 
 def embedding_texts(config, df):
-    """The text each item is embedded from: embedding_fields, default title + category + details (v1 :96-97). A
-    local model with embeddings_document_template gets the template filled in: {title} is col_title ("none" when
-    missing), {text} the embedding_fields without the title, joined the same way."""
+    """The text each item is embedded from: embedding_fields, default title + category + details. A
+    local model with embeddings_document_template  gets the template filled in: {title} is col_title
+    ("none" when missing), {text} the embedding_fields without the title, joined the same way."""
     fields = config.get('embedding_fields', [config['col_title'], config['col_category'], config['col_details']])
     from utils.local_embeddings import embedding_spec, is_local
     template = embedding_spec(config)['document_template'] if is_local(config) else None
@@ -213,7 +234,7 @@ def embedding_texts(config, df):
 
 
 def space_key(config):
-    """The cache rows' `model` value: the model name for an API provider (as before), the space id of a local model
+    """The cache rows' `model` value: the model name for a remote API provider, the space id of a local model
     (utils.local_embeddings.space_id: model, revision, weights, prompt, template, dim, dtype)."""
     from utils.local_embeddings import is_local, space_id
     return space_id(config) if is_local(config) else str(config.get('embeddings_model') or '')
@@ -274,18 +295,26 @@ def _api_embed_fn(config):
     model = config.get('embeddings_model')
 
     def embed(texts):
-        kwargs = {'role': 'document'} if getattr(client, 'accepts_role', False) else {}    # items are documents
+        kwargs = {'role': 'document'} if getattr(client, 'accepts_role', False) else {}    #
         return [d.embedding for d in client.embeddings.create(model=model, input=texts, **kwargs).data]
     return embed
 
 
-def computed_vectors(config, df, cache_path, embed_fn=None, max_embed_items=0):
+def computed_vectors(config, df, cache_path, embed_fn=None, max_embed_items=0, progress=None):
     """Raw vectors (list per row) from the cache, embedding the missing rows first.
 
     max_embed_items: None = no limit, N = at most N rows may be embedded (checked before the first
     request; EmbeddingsNeeded otherwise), 0 = cache only. Each batch is cached as soon as it returns.
+    The embedding cache (SQLite, one connection per call, no lock) is written only here, while an index is built
+    in the main thread before any conversation; never from a worker task.
     """
+    from utils import llm_calls
+    if getattr(llm_calls._local, 'task', None):
+        raise RuntimeError(f'the embedding cache is written only when an index is built, not inside a task '
+                           f'({llm_calls.task_id()})')
     plan = plan_embeddings(config, df, cache_path)
+    if progress is not None:
+        progress.plan(plan['n_rows'], plan['n_cache_hits'], plan['n_embed'])
     if max_embed_items is not None and plan['n_embed'] > max_embed_items:
         raise EmbeddingsNeeded(plan, max_embed_items)
     texts, keys = _cache_keys(config, df)
@@ -310,16 +339,20 @@ def computed_vectors(config, df, cache_path, embed_fn=None, max_embed_items=0):
                     con.execute('INSERT OR REPLACE INTO embeddings VALUES (?, ?, ?, ?, ?, ?)',
                                 keys[i] + (len(v), json.dumps(v), now))
                 con.commit()
+                if progress is not None:
+                    progress.update(plan['n_cache_hits'] + b + len(batch), force=b + len(batch) == len(todo))
         finally:
             con.close()
+    if not todo and progress is not None:
+        progress.update(plan['n_rows'], force=True)
     return [found[k] for k in keys], plan
 
 
-def read_items(config, precomputed_col=None, cache_path=None, embed_fn=None, max_embed_items=0):
-    """Read the items CSV as v1 build_es_index.py does.
+def read_items(config, precomputed_col=None, cache_path=None, embed_fn=None, max_embed_items=0, progress=None):
+    """Read catalogue rows and obtain their embedding vectors.
 
     Returns (df, raw vectors float64, info). With the precomputed column, rows whose vector does not
-    parse are dropped (v1 :68-90). Without it, the vectors come from the cache at cache_path, and
+    parse are dropped. Without it, the vectors come from the cache at cache_path, and
     rows missing there are embedded only as far as max_embed_items allows (computed_vectors).
     """
     df, items_file = _csv_df(config)
@@ -327,7 +360,8 @@ def read_items(config, precomputed_col=None, cache_path=None, embed_fn=None, max
 
     emb_col, emb_col_source = _emb_col(config, precomputed_col, df)
     if emb_col is None:
-        vectors, plan = computed_vectors(config, df, cache_path, embed_fn=embed_fn, max_embed_items=max_embed_items)
+        vectors, plan = computed_vectors(config, df, cache_path, embed_fn=embed_fn, max_embed_items=max_embed_items,
+                                         progress=progress)
         raw = np.array(vectors, dtype=np.float64)
         if raw.ndim != 2:
             raise ValueError("embeddings do not all have the same dimension")
@@ -335,6 +369,9 @@ def read_items(config, precomputed_col=None, cache_path=None, embed_fn=None, max
                 'emb_col': None, 'emb_col_source': None, 'embeddings': 'computed',
                 'n_cache_hits': plan['n_cache_hits'], 'n_embedded': plan['n_embed']}
         return df, raw, info
+
+    if progress is not None:
+        progress.plan(n_csv_records, 0, 0, precomputed=n_csv_records)
 
     def _parse_emb(val):
         if isinstance(val, list):
@@ -354,6 +391,8 @@ def read_items(config, precomputed_col=None, cache_path=None, embed_fn=None, max
     raw = np.array(embeddings, dtype=np.float64)
     if raw.ndim != 2:
         raise ValueError("embeddings do not all have the same dimension")
+    if progress is not None:
+        progress.stage(f'Precomputed vectors: {len(df)} usable, {len(dropped_rows)} dropped')
     info = {'items_file': items_file, 'n_csv_records': n_csv_records, 'dropped_rows': dropped_rows,
             'emb_col': emb_col, 'emb_col_source': emb_col_source, 'embeddings': 'precomputed_col',
             'n_cache_hits': 0, 'n_embedded': 0}
@@ -370,15 +409,17 @@ def l2_normalised(raw):
 
 # ── Build ──────────────────────────────────────────────────────────────────
 def build_local_index(config, out_dir, precomputed_col=None, config_files=None, embed_fn=None,
-                      max_embed_items=None):
+                      max_embed_items=None, show_progress=False):
     """Build index/{dataset}/ from the items CSV. Returns the meta dict.
 
     precomputed_col (scripts/build_local_index.py --precomputed-col) is used only when the
     config has no precomputed_embedding_col; where it came from is recorded in meta.json.
     Without a precomputed column the vectors are computed (cached in out_dir/embedding_cache.db);
-    max_embed_items limits how many rows may be sent to the API (None = no limit, 0 = cache only),
-    embed_fn replaces the API client (tests).
+    max_embed_items limits missing-vector computations (None = no limit, 0 = cache only).
+    The configured provider uses a local model or remote interface; embed_fn can replace that client.
+    show_progress enables coarse stderr updates for explicit CLI builds; library calls are quiet by default.
     """
+    progress = _BuildProgress(config) if show_progress else None
     check_fts5()                                   # before anything is read or written
     col_itemid   = config['col_itemid']
     col_title    = config['col_title']
@@ -388,11 +429,13 @@ def build_local_index(config, out_dir, precomputed_col=None, config_files=None, 
     tokenizer = fts_tokenizer(config)
     cache_path = os.path.join(out_dir, CACHE_FILE)
     df, raw, info = read_items(config, precomputed_col, cache_path=cache_path, embed_fn=embed_fn,
-                               max_embed_items=max_embed_items)
+                               max_embed_items=max_embed_items, progress=progress)
     items_file = info['items_file']
+    if progress is not None:
+        progress.stage('Normalizing vectors and preparing catalogue rows')
     stored = l2_normalised(raw)
 
-    # bm25_details — verbatim from v1 build_es_index.py:145-152
+    # Combine configured text fields into the BM25 search text.
     agg_fields = (
         config.get('embedding_fields')
         or ([col_title, col_category, col_details] + list(config.get('item_attributes', {}).keys()))
@@ -422,6 +465,8 @@ def build_local_index(config, out_dir, precomputed_col=None, config_files=None, 
         raise ValueError(f"'{col_itemid}' has missing values")
 
     # Write
+    if progress is not None:
+        progress.stage('Writing SQLite catalogue and FTS5 index')
     os.makedirs(os.path.join(out_dir, 'vectors'), exist_ok=True)
     db_path = os.path.join(out_dir, 'items.db')
     if os.path.exists(db_path):
@@ -441,6 +486,8 @@ def build_local_index(config, out_dir, precomputed_col=None, config_files=None, 
     finally:
         con.close()
 
+    if progress is not None:
+        progress.stage('Writing vector matrix and metadata')
     np.save(os.path.join(out_dir, 'vectors', 'text.npy'), stored)
     meta = {
         'builder_version': BUILDER_VERSION,
@@ -480,6 +527,7 @@ def build_local_index(config, out_dir, precomputed_col=None, config_files=None, 
                 'provider': resolve_embeddings_provider(config),
                 'similarity': 'cosine',
                 'normalization': 'l2 (float64), stored as float32',
+                **_local_space_meta(config),
             },
         },
         'config_files': list(config_files or []),
@@ -487,7 +535,23 @@ def build_local_index(config, out_dir, precomputed_col=None, config_files=None, 
     }
     with open(os.path.join(out_dir, 'meta.json'), 'w', encoding='utf-8') as f:
         json.dump(meta, f, ensure_ascii=False, indent=2, default=str)
+    if progress is not None:
+        progress.stage(f'Complete: {len(rows)} items saved to {os.path.abspath(out_dir)}')
     return meta
+
+
+def _local_space_meta(config):
+    """meta['spaces']['text'] additions for a local model: its identity (space_identity, space_id),
+    the encoding settings and the package versions. {} for an API provider (its meta is unchanged)."""
+    from utils.local_embeddings import embedding_spec, is_local, library_versions, space_id, space_identity
+    if not is_local(config):
+        return {}
+    spec = embedding_spec(config)
+    return {'space_id': space_id(config), 'identity': space_identity(config),
+            'encoding': {'model_dtype': spec['dtype'], 'device': spec['device'], 'modalities': spec['modalities'],
+                         'batch_size': spec['batch_size'], 'request_batch': EMBED_BATCH,
+                         'num_threads': spec['num_threads']},
+            'libraries': library_versions()}
 
 
 # ── Load ───────────────────────────────────────────────────────────────────
@@ -541,10 +605,33 @@ def check_embedding_space(meta, config, index_dir, logger=None):
             f"(provider '{current['provider']}', model '{current['model']}'). Rebuild it with "
             f"`python run.py --config \"<your config files>\" --build-index` to record them.")
     if any(built[k] is not None and built[k] != current[k] for k in built):
-        raise ValueError(
+        raise ConfigError(
             f"The local index '{index_dir}' was built with embeddings provider '{built['provider']}', model "
             f"'{built['model']}' (dim {space.get('dim')}), but the config now uses provider '{current['provider']}', "
             f"model '{current['model']}'. Query and item vectors must come from the same model. Either set "
             f"embeddings_provider / embeddings_model back to the values above, or rebuild the index for the new "
             f"model: delete '{index_dir}' and run `python run.py --config \"<your config files>\" --build-index` "
             f"(if the vectors come from a precomputed CSV column, that column must hold vectors of the new model).")
+
+    _check_local_space(space, config, index_dir)
+
+
+def _check_local_space(space, config, index_dir):
+    """A local model: the index must have been built in the same vector space as the queries — the
+    same revision, weights, query prompt, document template, truncation dim and dtype (a different prompt or dtype
+    makes scores silently worse instead of failing). ConfigError naming the fields that differ."""
+    from utils.local_embeddings import SPACE_FIELDS, is_local, space_identity
+    if not is_local(config):
+        return
+    built = space.get('identity')
+    if not built:
+        raise ConfigError(f"Config error: the local index '{index_dir}' does not record the identity of its local "
+                          f"embedding model (built before v2.1 item 5). Rebuild it with `python run.py --config "
+                          f"\"<your config files>\" --build-index`.")
+    current = space_identity(config)
+    diff = [k for k in SPACE_FIELDS if built.get(k) != current.get(k)]
+    if diff:
+        detail = '; '.join(f"{k}: index {built.get(k)!r}, config {current.get(k)!r}" for k in diff)
+        raise ConfigError(f"Config error: the local index '{index_dir}' was built in another embedding space than "
+                          f"the config's ({detail}). Query and item vectors must come from the same model, prompt, "
+                          f"template, dim and dtype: change the config back or rebuild the index.")

@@ -1,0 +1,238 @@
+# The user's first turn by opening_field value: written by the supplied opening-request resources with
+# profile_model and checked; key '' = no category (tier 3); screened by the phrase-pool validation process. Do not edit by hand; see the meta file.
+? ''
+: - I feel like watching a movie.
+  - I want to see a film.
+  - I'm in the mood for a movie.
+  - Let's watch a film.
+  - I'd like to catch a movie.
+  - I want to sit down and watch a film.
+  - I'm ready to watch a movie.
+  - I feel like enjoying a movie.
+  - I want to put on a film.
+  - I'd love to watch a movie.
+  - I'm up for watching a film.
+  - I want to spend time watching a movie.
+Action:
+- I'm in the mood for an action film.
+- Let's watch something with action.
+- I need my daily dose of action.
+- Action is all I want to see.
+- Put me on an action movie.
+- I'd love to catch an action flick.
+- I'm craving an action picture.
+- Let's roll with an action feature.
+- I'm feeling like action tonight.
+- An action movie sounds perfect.
+Adventure:
+- I want to watch an adventure movie.
+- Put an adventure movie on for me.
+- I am in the mood for an adventure movie.
+- Give me an adventure movie to watch.
+- I would love to see an adventure movie.
+- Show me an adventure movie.
+- I am craving an adventure movie.
+- I would like to watch an adventure movie.
+- Please recommend an adventure movie.
+- I am looking for an adventure movie.
+- Find me an adventure movie.
+- I want to catch an adventure movie.
+Animation:
+- I'm in the mood for an animation film.
+- Let's watch something from the animation world.
+- I really want to see an animation movie tonight.
+- Give me a recommendation for an animation film.
+- I'm craving an animation feature.
+- Suggest an animation movie for me.
+- Play an animation film for me.
+Comedy:
+- I want to watch a comedy.
+- A comedy is what I'd like to see.
+- Let's get a comedy going.
+- I'm in the mood for a comedy.
+- Please recommend a comedy.
+- I'd like to catch a comedy tonight.
+- Show me a comedy.
+- I am craving a comedy right now.
+- I want to laugh at a comedy.
+- Give me a comedy option.
+- I'd love to watch a comedy.
+Crime:
+- I'm in the mood for a crime film.
+- Let's watch something crime-related.
+- I want to see a crime story.
+- A crime picture sounds good to me.
+- Put me on a crime movie.
+- Tonight is for a crime flick.
+- I am craving a crime feature.
+- Show me a crime picture.
+- Pick a crime motion picture.
+Documentary:
+- I'd like to watch a documentary.
+- Put a documentary on for me.
+- I want to see a documentary.
+- Let's watch a documentary.
+- Give me a documentary.
+- I'm in the mood for a documentary.
+- Find me a documentary.
+- I prefer a documentary right now.
+- I'd rather watch a documentary.
+- Show me a documentary.
+- I need a documentary.
+Drama:
+- I want to watch a drama.
+- Please show me a drama.
+- I'm in the mood for a drama.
+- I'd like to see a drama.
+- Let's watch a drama.
+- I'm looking for a drama.
+- Give me a drama.
+- I feel like a drama.
+- Recommend a drama to me.
+- Start playing a drama.
+Family:
+- I'm in the mood for a family film.
+- Let's watch something family-oriented.
+- I want to see a family movie tonight.
+- Please suggest a family picture.
+- I'm looking for a family feature.
+- Give me a family flick to watch.
+- I'd like to view a family motion picture.
+Fantasy:
+- I want to watch fantasy.
+- Fantasy is what I'm in the mood for.
+- Please give me a fantasy movie.
+- I feel like some fantasy tonight.
+- Let's watch fantasy.
+- I'd love to see fantasy.
+- My preference is fantasy.
+- I am craving fantasy.
+- I would enjoy fantasy.
+- Fantasy sounds good to me.
+- I'm down for fantasy.
+- Give me fantasy, please.
+Foreign:
+- I'm in the mood for a foreign film.
+- Let's watch something foreign tonight.
+- I want to see a foreign movie.
+- A foreign picture sounds good to me.
+- Put on a foreign film for me.
+- I'd like to catch a foreign movie.
+- Show me a foreign picture, please.
+- I'm up for a foreign film.
+- Let's check out a foreign movie.
+- I'd love to watch a foreign film.
+History:
+- I'm in the mood for a history film.
+- Let's watch something about history.
+- A history movie sounds perfect right now.
+- Please pick a history movie for us.
+- I'm craving a good history film.
+- I'd love to watch a history film.
+- Let's go with a history movie.
+- A history film is what I want.
+- Let's put on a history movie.
+Horror:
+- I want to watch horror.
+- Horror is what I'm in the mood for.
+- Give me some horror.
+- I'd like to see a horror film.
+- Let's watch horror.
+- I'm craving horror tonight.
+- Horror sounds good to me.
+- I'm up for watching horror.
+- Put on some horror for me.
+- I'd prefer horror for this evening.
+- Just give me horror.
+- I'm ready for a bit of horror.
+Music:
+- I'm in the mood for a music film.
+- Let's watch something about music.
+- I want to see a movie with music.
+- I'm craving a music movie.
+- I feel like watching a movie about music.
+- I'd love to see a movie that features music.
+- Put a music movie on the screen.
+- Show me a movie where music is the focus.
+- Let's pick a music film for tonight.
+- I'm up for a movie about music.
+- Give me a movie involving music.
+- I'd like to catch a music film.
+Mystery:
+- I want a mystery.
+- Put a mystery on.
+- I'm craving a mystery.
+- Let's watch a mystery.
+- I feel like a mystery.
+- Give me a mystery.
+- I need a mystery tonight.
+- A mystery sounds good.
+- I'm in the mood for a mystery.
+- Show me a mystery.
+- I'd like to see a mystery.
+- Pick a mystery for me.
+Romance:
+- I'd love to see a romance.
+- Put a romance on for me.
+- I'm craving a good romance.
+- I want to watch a romance.
+- Let's go with a romance.
+- I'm in the mood for a romance.
+- Just give me a romance.
+- I'd prefer a romance.
+- Start a romance for us.
+- I'm down for a romance.
+Science Fiction:
+- I'd love to watch a science fiction movie.
+- Please recommend a science fiction film.
+- I am in the mood for science fiction.
+- Give me a science fiction option.
+- I am looking for science fiction.
+- Show me a science fiction choice.
+- I need a science fiction pick.
+- Find me a science fiction title.
+- I'd like a science fiction suggestion.
+TV Movie:
+- I would like to watch a tv movie.
+- Let me watch a tv movie, please.
+- I am in the mood for a tv movie.
+- I want to catch a tv movie.
+- I am craving a tv movie right now.
+- Please suggest a tv movie.
+- I feel like watching a tv movie.
+- I would love to see a tv movie.
+- Just give me a tv movie.
+- I am ready for a tv movie.
+Thriller:
+- I want to watch a thriller.
+- A thriller is what I'd like to see.
+- Please find me a thriller.
+- I'm in the mood for a thriller.
+- Let's watch a thriller.
+- I'd prefer a thriller, please.
+- Give me a thriller to watch.
+- I'm looking for a thriller.
+- I want a thriller on screen.
+- I'd love to see a thriller.
+War:
+- I'm in the mood for a war film.
+- Show me something with a war theme.
+- I want to see a war movie tonight.
+- Pick a war picture for me.
+- Let's watch a war movie.
+- I'd like to view a war film.
+- I am craving a war flick.
+- I want a war feature playing.
+Western:
+- I'm in the mood for a western.
+- Put on a western for me.
+- I'd love to see a western tonight.
+- Let's watch a western.
+- I want to catch a western.
+- A western sounds good right now.
+- I am craving a western.
+- Play me a western.
+- I feel like watching a western.
+- Give me a western.
+- I'd like to stream a western.
+- Show me a western.

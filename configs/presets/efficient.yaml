@@ -1,0 +1,41 @@
+# OmniSim efficient preset.
+# Apply after the dataset configuration and before machine-specific overlays:
+#   python run.py --config "configs/imdb_ext/imdb_ext.yaml configs/presets/efficient.yaml my_overlay.yaml"
+# Later files override earlier files. This preset selects generation, constraint
+# matching and dialogue-budget options; configs/system/system.yaml explains them.
+# Every enabled check can cause a rewrite and therefore additional model calls.
+#
+# Recommender wording and seeker phrase selection.
+rec_line_mode: llm                            # the recommendation line written by the chat model (rec_top_n 1)
+rec_reason_after_rejection: true              # a recommendation right after a rejection gives a reason
+rec_reason_requirements: true                 # the reason from the user's stated requirements the item meets / not
+rec_history_note_ratio: 0.3                   # "similar to a title you liked": in 30% of the reasons that may say it
+rec_history_note_max_per_conversation: 1      #... at most once per conversation
+rec_history_note_varied: true                 #... in other words than "similar to"
+rejection_reaction: true                      # a reaction written by the chat model after a rejection
+acceptance_reaction: true                     # the closing after an acceptance, tied to what the user asked for
+rec_line_banned_in_prompt: true               # the recommendation-line prompt names the stock phrases it must not use
+chit_chat_meta_check: true                    # chit-chat must not talk about the simulation
+user_phrase_variants_file: configs/prompts/user_phrase_variants.yaml   # the user's fixed lines from variant pools
+user_opener_check: true                       # a user line opening like an earlier one is written again
+rating_answer_check: true                     # #72: a rating answer says the level the way the user means it
+rephrase_value_check: true                    # a rephrased answer keeps the year / the named value
+# imdb_ext's language field (free mode only: the user names the film's original language); set it to your dataset's
+# field (~ = disabled) when the preset is used with another dataset
+free_target_language_field: original_language
+
+# --- Retrieval constraints
+hard_genre_semantics: each                    # every hard genre group must be met )
+reject_hard_constraints: [category_not_in, release_year]   # what a rejection may make hard
+
+# --- the dialogue structure (3-7)
+max_questions: 2                              # S1: at most 2 questions in a row between recommendations
+gate_quantile: 0.2                            # S2: the gate holds fewer first retrievals (imdb_ext: 0.5)
+max_rec_attempts: 4                           # R4: at most 4 recommendations per conversation
+
+# Choose recommendations using the user's stated requirements.
+rec_requirements_rerank: true
+
+# --- kept at their system.yaml defaults, written here so that the preset stays the validated one if a default moves
+rejection_reaction_ratio: 1.0                 # a reaction after every rejection
+relax_min_candidates: 1                       # Relax only when no candidate remains.

@@ -1,5 +1,29 @@
 # Changelog
 
+## v3.0.0 — 2026-11-28
+
+### Dialogue and configuration changes since public v2.1.0
+
+- **Recommender inputs:** remove the old paths that passed a target-derived item type directly into free-mode chit-chat and adaptive question selection. The recommender uses the expressed request, dialogue and retrieval results to infer needs. This does not assert that every possible input or profile is free of target information.
+- **Need tracking and retrieval decisions:** track stated preferences as structured constraints, distinguish explicit exclusions from ordinary rejection feedback, relax unsatisfiable hard constraints with a notice, and optionally rerank candidates against stated requirements. Retrieval confidence controls whether to recommend or continue asking, with configurable gates and question budgets.
+- **Gradual preference disclosure:** the simulated user opens with a broad request and can reveal separate preference facets over successive turns. Text facets use limited fragments and preference-level wording; numeric answers use configured labels rather than simply repeating exact target values. Generation checks can request a rewrite or use a fallback for invalid questions, answers and recommendation lines.
+- **Numeric intervals and year labels (`range_fields`):** dataset YAML can define inclusive numeric bands, open ends, readable labels, relaxation steps and hard/soft handling; the date-derived field currently supported is `release_year`. For example, movie configurations define year periods and audience-rating bands. These mappings supply the user's attribute answers, convert parsed labels or explicit number phrases into constraints, and feed hard retrieval filters or soft constraint matching/reranking as configured. Labelled values also inform candidate-based attribute ordering. Question wording comes from the attribute-question resources or prompts, not automatically from the interval boundaries. The shipped rating bands are soft (`hard: false`); low-vote or missing ratings can be treated as unavailable. This is not a general arbitrary-date parser.
+- **More dataset-level controls:** configurable opening and attribute-question pools, phrase resources, attribute display names and value wording; static/adaptive question order can follow the planned order, a seeded random order or candidate discrimination. These controls let datasets supply their own language and attribute semantics without editing the dialogue loop.
+- **Profiles and target holdouts:** separate demographics, history statistics, preference vectors and generated descriptions; preference vectors use liked-item index vectors, and profile descriptions are cached with their generation settings. `bot_profile_access` controls recommender prompt access. Use `profile_exclude_pairs` and matching histories to exclude held-out interactions; target/history checks do not automatically remove every target for every initialization strategy. Prepared read-only profile caches are available for controlled runs.
+- **Repeatable execution:** conversation- and purpose-specific random streams, configurable request seeds, call recording/replay (`llm_record_file`, `llm_replay_file`) and `--resume` with input checks. Replay is distinct from v2.1.0's passive `llm_log_file`. Fixed client-side seeds do not guarantee deterministic hosted-model replies.
+
+Local SQLite/NumPy retrieval, OpenAI-compatible chat endpoints, offline local embedding models and dependency lock files already existed in public v2.1.0; they are retained, not introduced by v3.
+
+### Data, distribution and migration
+
+- Ship processed `imdb_ext` movie data with one default pair input, matching histories and target exclusions. Reusable preprocessing outputs live under `resources/`, including compatible read-only profiles. Existing movie/H&M resources remain; data redistribution remains subject to the upstream terms described in the data guide.
+- Keep configuration files under `configs/` YAML-only. Pair inputs and holdouts now live under `data/`, and non-YAML precomputed resources under `resources/`; update custom overlays that reference their former `configs/` paths. The shipped YAML points to the corresponding data paths.
+- Update usage documentation and generated Python API documentation, with `docs/build_api_docs.py` for regeneration. Update ordinary and locked dependency files; local embedding dependencies remain optional. Use SETUP's current single-pair example in place of the old `configs/examples/` overlays.
+- This runtime distribution removes the former judging/metric entry points, evaluation scripts, tests, CI and Elasticsearch comparison tooling. It does not include private research archives or generated experiment conversations. Existing workflows importing `utils.judge`/`utils.metrics` or calling `utils/compare_metrics.py` must retain an earlier version for those tasks; they are not part of the v3 simulation API.
+- `max_rec_attempts` counts recommendation turns, not titles. For an explicit `max_total_rounds`, budget at least `max_rec_attempts * (max_questions + 1) + 1`; a value accepted by older configurations may now be rejected. See SETUP and the configuration guide before reusing an old overlay.
+
+The entries below describe earlier releases and retain their historical paths.
+
 ## v2.1.0
 
 v2.0.0 plus a local embedding model that runs offline, a chat provider for any OpenAI-compatible endpoint, waiting out

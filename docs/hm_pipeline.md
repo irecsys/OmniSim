@@ -10,7 +10,7 @@ python run.py --config configs/hm/hm.yaml --build-index
 ```
 
 `configs/hm/hm.yaml` sets `precomputed_embedding_col: embedding_vector`, so building the index only reads
-the vectors from the CSV. **Use these shipped vectors to reproduce published results.**
+the vectors from the CSV. Using the shipped vectors preserves the original item-vector input; reproducing any study also requires its matching code, configuration and services.
 
 The rest of this page describes how `hm.csv` is produced from the raw scrape, for when you need to
 regenerate it or adapt the preprocessing.
@@ -18,7 +18,7 @@ regenerate it or adapt the preprocessing.
 ## 1. Get the raw data
 
 The raw product file is not shipped with this repository. `hm.csv` was built from the H&M product data
-listed under Data sources in the README. The steps below record how it was processed, for readers who have
+used to prepare the shipped catalogue; the raw export is not an installation prerequisite. The steps below record how it was processed, for readers who have
 a file with the same columns (`productId`, `productName`, `brandName`, `price`, `colorName`, `mainCatCode`,
 `details`, `materials`; the file used for the shipped `hm.csv` had 9,677 rows, one per product colour).
 Below it is called `/path/to/work/raw_handm.csv`.
@@ -34,20 +34,22 @@ python utils/hm/preprocessor.py --input /path/to/work/raw_handm.csv --output /pa
 > by default and would overwrite the shipped file (and its vectors).
 
 The preprocessor maps `mainCatCode` to `gender` / `item_type` / `gender_type`, merges colour variants of the
-same product name into one row, and builds `description`. Its output has every column of the shipped
-`hm.csv` except `embedding_vector`, and was checked to be byte-identical to it otherwise.
+same product name into one row, and builds `description`. It selects the catalogue columns used by this pipeline, without `embedding_vector`.
+Rebuilding from a different raw export is a new data preparation step, not a guarantee
+of equality with the bundled catalogue.
 
 ## 3. Build the index (computes the embeddings)
 
 The preprocessed CSV has no vector column, so the index builder computes the vectors from
 `embedding_fields` (`gender item_type productName colorName details`) with `embeddings_provider` /
-`embeddings_model` from `configs/system/system.yaml`. This calls the paid embedding API
-(H&M: 3,246 texts, 33 requests, about 385k tokens).
+`embeddings_model` from `configs/system/system.yaml`. With the base H&M/system configuration this uses the configured Azure embedding interface;
+charges depend on that service. The local-model overlay instead computes vectors locally.
+Use --dry-run to inspect the current item/cache counts and estimated computation batches.
 
 Point the dataset at the work directory with a small override config, `/path/to/work/work.yaml`:
 
 ```yaml
-data_path: /path/to/work/data
+data_path: /path/to/work/data/
 index_dir: /path/to/work/index/hm
 ```
 
@@ -64,7 +66,7 @@ python run.py --config "configs/hm/hm.yaml /path/to/work/work.yaml" --build-inde
 - The CSV is never modified. The computed vectors are cached in `embedding_cache.db` in the index
   directory, keyed by item id, embedding text and model; rebuilding the index (for example after changing
   `bm25_tokenizer`) only embeds new or changed items.
-- The automatic build in `run.py` (when the index is missing) never calls the embedding API; it stops and
-  asks you to run `--build-index`.
+- The automatic build in `run.py` (when the index is missing) permits precomputed or cached vectors only;
+  missing vectors stop it before local or remote computation and require an explicit build.
 
-**Recomputed vectors are close to, but not bit-identical with, the shipped ones**: the embedding service does not return bit-identical vectors, so an index built from recomputed vectors can rank items slightly differently. **Use the shipped vectors to reproduce published results.** With the shipped vectors, this pipeline produces an index byte-identical to the one built from `hm.csv`.
+Recomputed vectors can differ from the shipped vectors when service/model behavior changes; rankings may then differ. Reusing the shipped vectors preserves the vector input, but does not by itself guarantee a byte-identical index or reproduce a published experiment.

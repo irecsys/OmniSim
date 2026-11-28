@@ -3,9 +3,9 @@ utils.dataset
 =============
 Dataset loader for OmniSim.
 
-Reads three optional CSV files and exposes them as pandas DataFrames:
+Reads configured item, user and interaction CSVs as pandas DataFrames:
 
-* ``items.csv``        — item metadata (required).
+* ``items.csv``        — item metadata (needed for index construction; may be omitted for indexed guest runs).
 * ``users.csv``        — user demographic attributes (optional).
 * ``interactions.csv`` — user–item ratings with optional timestamps (optional).
 
@@ -23,15 +23,15 @@ class Dataset(object):
     """CSV loader for OmniSim simulation data.
 
     Reads up to three CSV files from the dataset directory configured via
-    ``data_path`` + ``dataset`` in the config:
+    ``data_path`` + ``dataset`` in the config (data_path must end with a path separator):
 
-    * ``file_items``        — item metadata (required; one row per item).
+    * ``file_items``        — item metadata (normally one row per item; may be omitted for indexed guest runs).
     * ``file_users``        — user demographic attributes (optional).
     * ``file_interactions`` — user–item ratings with optional timestamps (optional).
 
     Column names are resolved from the config so the same class works across
     different domains (movies, fashion, e-commerce, …).  After calling
-    :meth:`load_data`, access data via ``self.df_items``, ``self.df_users``,
+   :meth:`load_data`, access data via ``self.df_items``, ``self.df_users``,
     and ``self.df_interactions``.
     """
 
@@ -45,13 +45,13 @@ class Dataset(object):
         self.config["path_inputs"] = config['data_path'] + config['dataset'] + '/'
         self.logger = getLogger()
         self.logger.info(f"Data path: {self.config['path_inputs']}")
-        
+
         self.file_items = config['file_items']
         self.file_users = config['file_users']
         self.file_interactions = config['file_interactions']
         self.users_as_guest = config['users_as_guest']
 
-        self.userid = config['col_userid'] 
+        self.userid = config['col_userid']
         self.itemid = config['col_itemid']
         self.rating = config['col_rating']
         self.title = config['col_title']
@@ -86,6 +86,8 @@ class Dataset(object):
         else:
             csv_path = os.path.join(self.config["path_inputs"], self.file_items)
             self.df_items = pd.read_csv(csv_path, header=0, low_memory=False)
+            from utils.derived import add_derived_columns
+            add_derived_columns(self.config, self.df_items)   # the same derived columns as the index
             self.df_items[self.itemid] = self.df_items[self.itemid].astype(str)
 
         # load user information (always, when provided)
@@ -97,18 +99,22 @@ class Dataset(object):
         else:
             self.logger.info('User demographic information (optional) is not provided.')
 
-        # load interactions (only when users_as_guest is False)
+        # Load interaction history unless guest-only behavior was selected.
         self.df_interactions = None
-        if self.users_as_guest is False:
+        if not self.users_as_guest:
             if self._is_empty(self.file_interactions):
                 self.logger.info('No interactions file provided — user preference history unavailable.')
             else:
                 csv_path = os.path.join(self.config["path_inputs"], self.file_interactions)
-                self.df_interactions = pd.read_csv(csv_path, header=0, low_memory=False) 
+                try:
+                    self.df_interactions = pd.read_csv(csv_path, header=0, low_memory=False)
+                except Exception as e:            # the profile stage reads the file again and stops the run there
+                    self.logger.warning(f'Interactions file {self.file_interactions} could not be read '
+                                        f'({type(e).__name__}); the exclusion set stays empty.')
 
-        
-        
 
-        
 
-   
+
+
+
+

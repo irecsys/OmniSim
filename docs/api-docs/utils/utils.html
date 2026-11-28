@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../img/favicon.ico">
+        <title>utils.utils - OmniSim API</title>
+        <link href="../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../css/brands.min.css" rel="stylesheet">
+        <link href="../css/solid.min.css" rel="stylesheet">
+        <link href="../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <link href="../assets/_mkdocstrings.css" rel="stylesheet">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../index.html">OmniSim API</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href="../index.html" class="nav-link">Overview</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../run.html" class="nav-link">run</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../utils.html" class="nav-link">utils</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="ack_question.html" class="nav-link">utils.ack_question</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="argument_list.html" class="nav-link">utils.argument_list</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="configurator.html" class="nav-link">utils.configurator</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="constraint_match.html" class="nav-link">utils.constraint_match</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="constraints.html" class="nav-link">utils.constraints</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="dataset.html" class="nav-link">utils.dataset</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="derived.html" class="nav-link">utils.derived</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="dialogue.html" class="nav-link">utils.dialogue</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="dialogue_files.html" class="nav-link">utils.dialogue_files</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="hm/preprocessor.html" class="nav-link">utils.hm.preprocessor</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="json_reply.html" class="nav-link">utils.json_reply</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="line_checks.html" class="nav-link">utils.line_checks</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="llm_calls.html" class="nav-link">utils.llm_calls</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="llm_replay.html" class="nav-link">utils.llm_replay</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="local_embeddings.html" class="nav-link">utils.local_embeddings</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="logger.html" class="nav-link">utils.logger</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="names.html" class="nav-link">utils.names</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="negation.html" class="nav-link">utils.negation</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="offline_attributes.html" class="nav-link">utils.offline_attributes</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="opening.html" class="nav-link">utils.opening</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="phrase_variants.html" class="nav-link">utils.phrase_variants</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="plot.html" class="nav-link">utils.plot</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="profiles.html" class="nav-link">utils.profiles</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="question_order.html" class="nav-link">utils.question_order</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="quick_start.html" class="nav-link">utils.quick_start</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="ranges.html" class="nav-link">utils.ranges</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="reaction.html" class="nav-link">utils.reaction</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="rec_line.html" class="nav-link">utils.rec_line</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="resume.html" class="nav-link">utils.resume</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="retrieval.html" class="nav-link">utils.retrieval</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="retrieval/backend.html" class="nav-link">utils.retrieval.backend</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="retrieval/bm25.html" class="nav-link">utils.retrieval.bm25</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="retrieval/filters.html" class="nav-link">utils.retrieval.filters</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="retrieval/gate.html" class="nav-link">utils.retrieval.gate</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="retrieval/local_index.html" class="nav-link">utils.retrieval.local_index</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="retrieval/local_search.html" class="nav-link">utils.retrieval.local_search</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="retrieval/query_parse.html" class="nav-link">utils.retrieval.query_parse</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="retrieval/ref_lookup.html" class="nav-link">utils.retrieval.ref_lookup</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="retrieval/sampling.html" class="nav-link">utils.retrieval.sampling</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="simulator.html" class="nav-link">utils.simulator</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="target_files.html" class="nav-link">utils.target_files</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="text_cleanup.html" class="nav-link">utils.text_cleanup</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="user_profile_builder.html" class="nav-link">utils.user_profile_builder</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="user_variants.html" class="nav-link">utils.user_variants</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="utils.html" class="nav-link active" aria-current="page">utils.utils</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../scripts/build_local_index.html" class="nav-link">scripts.build_local_index</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../scripts/fetch_embedding_model.html" class="nav-link">scripts.fetch_embedding_model</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../scripts/prepare_cache.html" class="nav-link">scripts.prepare_cache</a>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="user_variants.html" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../scripts/build_local_index.html" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#utilsutils" class="nav-link">utils.utils</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#utils.utils" class="nav-link">utils</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="utilsutils">utils.utils</h1>
+<p>Source: <code>utils/utils.py</code></p>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<h2 id="utils.utils" class="doc doc-heading">
+            <code>utils.utils</code>
+
+
+</h2>
+
+    <div class="doc doc-contents first">
+
+        <p>utils.utils</p>
+<h6 id="utils.utils--_1"></h6>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="utils.utils.ThetaEdgeCloudClient" class="doc doc-heading">
+            <code>ThetaEdgeCloudClient</code>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Wrapper that exposes the same interface as the OpenAI client for chat.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="utils.utils.SentenceTransformerEmbeddingsClient" class="doc doc-heading">
+            <code>SentenceTransformerEmbeddingsClient</code>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Local embeddings (embeddings_provider sentence-transformers): utils.local_embeddings.LocalEmbeddingsClient
+(revision, dtype, local files only, weights sha256; the client set HF_HUB_OFFLINE after the
+import, which had no effect). Kept under this name for existing callers.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="utils.utils.ThinkingTruncated" class="doc doc-heading">
+            <code>ThinkingTruncated</code>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="Exception">Exception</span></code></p>
+
+
+
+        <p>openai_compatible: the reply opens a <think> block that is never closed (cut off by max_tokens). Raised from
+the client call, so it takes the path of any failed LLM call (fallback content, or the conversation stops).</p>
+
+
+
+
+
+
+
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="utils.utils.NoReplyAfterThinking" class="doc doc-heading">
+            <code>NoReplyAfterThinking</code>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="Exception">Exception</span></code></p>
+
+
+
+        <p>openai_compatible: the reply has a closing </think> but no text after it. Handled like ThinkingTruncated.</p>
+
+
+
+
+
+
+
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="utils.utils.ThinkingNotOff" class="doc doc-heading">
+            <code>ThinkingNotOff</code>
+
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="ValueError">ValueError</span></code></p>
+
+
+
+        <p>openai_compatible: the startup check found signs of thinking. A configuration error: the run stops.</p>
+
+
+
+
+
+
+
+
+
+    </div>
+
+</div>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.utils.load_prompts" class="doc doc-heading">
+            <code class="highlight language-python">load_prompts(config: Config) -&gt; dict</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Load prompt templates from YAML. Cached per file path.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.utils.load_phrases" class="doc doc-heading">
+            <code class="highlight language-python">load_phrases(config, key)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>One group of the phrase template file (phrase_templates_file, default configs/prompts/phrase_templates.yaml;
+selected by configuration), or None. Cached per file path. config may be None (the default file).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.utils.phrase_group" class="doc doc-heading">
+            <code class="highlight language-python">phrase_group(config, key) -&gt; list</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>The phrases of <code>key</code> for the dataset's activity: the group named by <code>activity</code> (watch / buy /
+listen / general; general when activity is unset or there is no config). An unknown activity is a
+configuration error (utils.opening.activity). A valid activity without its own group (listen) uses
+the general group; a plain list is used for every activity. [] when the key is missing.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.utils.fill_phrase" class="doc doc-heading">
+            <code class="highlight language-python">fill_phrase(config, phrase, **values) -&gt; str</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>A phrase template filled in: {item_noun} (the dataset's item_noun) and the given values ({title},...).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.utils.P" class="doc doc-heading">
+            <code class="highlight language-python">P(config: Config, key: str, **kwargs) -&gt; str</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Get a prompt template by key and format with kwargs.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.utils.cosine_sim" class="doc doc-heading">
+            <code class="highlight language-python">cosine_sim(a, b) -&gt; float</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return raw cosine similarity in [-1, 1].</p>
+<p>S_cos(x, y) = cos(e_x, e_y)
+Use <code>normalize_cosine</code> to map the result to [0, 1] before combining
+with other scores.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.utils.normalize_cosine" class="doc doc-heading">
+            <code class="highlight language-python">normalize_cosine(s: float) -&gt; float</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Map a raw cosine similarity in [-1, 1] to [0, 1].</p>
+<p>S̃ = (s + 1) / 2
+The retrieval backend's kNN scores are already in this range, so this function
+is only needed when calling <code>cosine_sim</code> directly (e.g. for user-profile
+comparisons in the hybrid score).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.utils.normalize_bm25" class="doc doc-heading">
+            <code class="highlight language-python">normalize_bm25(scores: dict) -&gt; dict</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Min-max normalise a dict of BM25 scores to [0, 1].</p>
+<p>S̃_BM25 = (s − s_min) / (s_max − s_min)
+If all scores are equal the function returns 0 for every item.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.utils.init_seed" class="doc doc-heading">
+            <code class="highlight language-python">init_seed(seed)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>init random seed for random functions in numpy, etc
+Args:
+    seed (int): random seed</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.utils.get_local_time" class="doc doc-heading">
+            <code class="highlight language-python">get_local_time()</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Get current time
+Returns:
+    str: current time</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.utils.ensure_dir" class="doc doc-heading">
+            <code class="highlight language-python">ensure_dir(dir_path)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Make sure the directory exists, if it does not exist, create it
+Args:
+    dir_path (str): directory path</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.utils.resolve_embeddings_provider" class="doc doc-heading">
+            <code class="highlight language-python">resolve_embeddings_provider(config) -&gt; str</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>embeddings_provider, defaulting to the chat provider (openai_provider, default "azure", as in system.yaml).
+Shared by the query client below and the local index builder (utils/retrieval/local_index.py).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.utils.check_chat_config" class="doc doc-heading">
+            <code class="highlight language-python">check_chat_config(config)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Config errors of the chat provider settings, raised before any client is built.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.utils.get_openai_clients" class="doc doc-heading">
+            <code class="highlight language-python">get_openai_clients(config: Config)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Build the chat client and the embeddings client from config; returns (client_chat, client_embeddings).
+Chat (openai_provider): openai (OPENAI_KEY), azure (AZURE_KEY; chat_endpoint, chat_api_version),
+azure_foundry (AZURE_KEY; chat_endpoint is the base URL), openai_compatible (chat_endpoint is the base URL;
+key from the environment variable named by chat_api_key_env, none when it is not set) or thetaedgecloud
+(THETA_KEY; chat_model is turned into the Theta model slug). chat_extra_body is merged into every chat
+request (not with thetaedgecloud). Embeddings (embeddings_provider, defaults to openai_provider):
+openai (OPENAI_KEY), azure (AZURE_KEY; embeddings_endpoint, embeddings_api_version),
+sentence-transformers (local model embeddings_model, no key) or thetaedgecloud (returns no vectors).
+Keys are read from the environment or.env. An unknown provider raises ValueError.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.utils.rephrase_attribute_to_natural_language" class="doc doc-heading">
+            <code class="highlight language-python">rephrase_attribute_to_natural_language(config: Config, client_chat, attribute, value, note=None, item_type=None)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Rephrase the attribute value into human-like natural language.
+Uses the attribute's semantic meaning from item_attributes config to guide generation.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.utils.target_language_name" class="doc doc-heading">
+            <code class="highlight language-python">target_language_name(config, row)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>(free_target_language_field, dataset config): the display name (value_names) of the item's value of
+that field — '' when the item has none, None when the key is unset (default generation: the language loop of the free mode, which
+gives spoken_languages, the languages heard in the film, as if it were the film's language).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.utils.language_problem" class="doc doc-heading">
+            <code class="highlight language-python">language_problem(config, row, text)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>a free-mode reply that names a language (a value_names name of free_target_language_field) other
+than the item's own: that name, else None.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.utils.history_note_allowed" class="doc doc-heading">
+            <code class="highlight language-python">history_note_allowed(config)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>generation option 1.5: whether a found similar liked title may be mentioned now — rec_history_note_ratio (default 1.0: always,
+no draw; below 1 the stream history_note decides) and rec_history_note_max_per_conversation (default ~: no limit).
+A True is counted as one note of this conversation. With the defaults always True (default generation).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.utils.history_note_key" class="doc doc-heading">
+            <code class="highlight language-python">history_note_key(config)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>generation option 1.5: the prompt key of the history note (rec_history_note_varied: the varied wording).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.utils.range_user_phrase" class="doc doc-heading">
+            <code class="highlight language-python">range_user_phrase(config, attribute, value)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>(rating_answer_check): what a range field's level means for the user (range_user_phrases of the
+dataset config), or None (switch off, no phrase for the field or the level).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.utils.value_check_kind" class="doc doc-heading">
+            <code class="highlight language-python">value_check_kind(config, attribute, value)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>The optional generation check of a rephrased attribute answer (plan 1.8 #72, M5): 'rating' (rating_answer_check; a level with
+a range_direction rule), 'year' (rephrase_value_check; a year field), 'name' (rephrase_value_check; a field of
+value_names, e.g. the original language), else None.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.utils.value_problem" class="doc doc-heading">
+            <code class="highlight language-python">value_problem(config, attribute, value, text)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>(reason, detail) when a rephrased answer changed the value, else None (plan 1.8 #72, M5):
+rating — the sentence's direction (utils.ranges.rating_direction) is one that turns the level around;
+year — a period it names (utils.ranges.mentioned_years) does not meet the label's range;
+name — it names another value of the field (value_names: "German" for the original language "en").</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.utils.value_fallback" class="doc doc-heading">
+            <code class="highlight language-python">value_fallback(config, attribute, value, item_type=None)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>The rephrase_attribute_fallback template with the value as the user may say it (a code's display name).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.utils.extract_attribute_value" class="doc doc-heading">
+            <code class="highlight language-python">extract_attribute_value(config: Config, client_chat, attribute, item_info, details, model=None, item_type=None)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Try to get attribute value from structured fields,
+otherwise extract from details using GPT.
+model: the extracting model (default chat_model; adaptive's offline attributes use profile_model,
+batch 3, utils.offline_attributes.answer_value).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.utils.extract_attributes_for_asking" class="doc doc-heading">
+            <code class="highlight language-python">extract_attributes_for_asking(config: Config, client_chat, item_type: str, target_category: str, attribute_by_openai=True)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Attributes the bot may ask about, as a list of attribute keys ("details" is never included).
+Only the askable attributes (askable_attributes, unset: the item_attributes keys)
+are offered and kept; item_attributes still decides the index columns and the parser's fields.
+Static mode (attribute_by_openai=False): the askable keys, in their configured order; no LLM call.
+Adaptive mode: the LLM chooses from the item_attributes listed in its prompt (key: label); its
+proposals that are item_attributes (matched by key or label, ignoring case and '_' / ' ', or through the
+dataset's attribute_synonyms, e.g. "synopsis" -&gt; plot; others, such as a director the
+catalogue does not have, are left out) are kept in the proposed order without duplicates; default_attributes
+(those of them that are askable; all askable attributes when none is) when none is left. A second LLM call
+keeps those that make sense for target_category (if it keeps none, the list is returned unfiltered).
+Attributes are returned as their column keys, so their values can be looked up in the item record.
+Counted in the run summary ('adaptive_attributes').</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.utils.askable_attributes" class="doc doc-heading">
+            <code class="highlight language-python">askable_attributes(config) -&gt; list</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>The attributes the recommender may ask about (static and adaptive): askable_attributes, or the keys of
+item_attributes when it is unset. Only asking: item_attributes still decides the
+stored index columns and the fields the parser may constrain.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.utils.check_askable_attributes" class="doc doc-heading">
+            <code class="highlight language-python">check_askable_attributes(config)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>At the start of a run: askable_attributes must be a list of item_attributes keys.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.utils.attribute_synonyms" class="doc doc-heading">
+            <code class="highlight language-python">attribute_synonyms(config) -&gt; dict</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>The dataset's attribute_synonyms ({phrase: item_attributes key}), {} when unset.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.utils.check_attribute_synonyms" class="doc doc-heading">
+            <code class="highlight language-python">check_attribute_synonyms(config)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>At the start of a run: attribute_synonyms must map phrases to keys of item_attributes.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.utils.parse_attribute_list_from_json" class="doc doc-heading">
+            <code class="highlight language-python">parse_attribute_list_from_json(raw_content)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Try to parse GPT output into a Python list of strings.
+Handles JSON, Python literal lists, and fenced code blocks.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.utils.search_items_by_embedding" class="doc doc-heading">
+            <code class="highlight language-python">search_items_by_embedding(config, backend, embedding_vector, top_k, user_long_embedding=None, user_short_embedding=None, excluded_ids=None, query_text=None, year_range=None, exclude_genres=None, require_any_genre=None, reference_embeddings=None, attribute_filters=None, numeric_ranges=None, gate=None, require_genre_groups=None, return_pool=False)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Retrieve and rank candidate items with the local index: hybrid BM25 + cosine base score,
+optionally blended with the user's short/long-term preference vectors
+(utils.retrieval.local_search.search_items_local; <code>backend</code> is a LocalBackend).
+attribute_filters: hard constraints on fields other than release_year and the category field; passed
+only when there are some, so the call is unchanged for the verification replays. numeric_ranges:
+hard ranges on other numeric fields (a filter only; the score is unchanged), passed the same way.
+require_genre_groups : one group of genres per hard genre constraint, each group met; passed the
+same way. return_pool (optional generation rec_requirements_rerank): the whole candidate pool instead of the first top_k; passed
+the same way.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.utils.generate_chit_chat" class="doc doc-heading">
+            <code class="highlight language-python">generate_chit_chat(config: Config, client_chat, speaker: str, user_profile: dict = None, context: str = 'pre_recommendation', context_data: dict = None, chat_history: list = None) -&gt; str</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Generate a context-aware chit-chat phrase for the bot.
+context options (the greeting and closing contexts are gone — the opening is utils.opening, the closings
+generate_bot_closing_success / _failed):
+  - "category_react": natural reaction to the category the user named
+  - "pre_recommendation": light transition before showing recommendations (first attempt)
+  - "follow_up": after user rejected previous recommendations, encourage and keep going
+  - "transition": between conversation rounds
+context_data: optional dict with extra info (e.g. {"category": "Animation"})
+If user_profile is provided, the bot personalizes based on user demographic/preferences.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.utils.generate_rejection_explanation" class="doc doc-heading">
+            <code class="highlight language-python">generate_rejection_explanation(config: Config, client_chat, target_item_row, recommended_items: list, previous_rejections: list = None, chat_history: list = None, user_profile: dict = None, same_title: bool = False, note: str = None) -&gt; str</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Generate a natural rejection explanation when the user rejects recommendations.
+Compares target item attributes with recommended items to explain the mismatch.
+previous_rejections: list of prior rejection strings to avoid contradictions.
+Called with probability rejection_explanation_ratio.
+the target's description (col_details) is no longer given — only attribute-level facts — so the user
+cannot reveal unique details of the target; the user's profile is given as a labelled background paragraph
+(utils.profiles.profile_view, stage user_rejection) so the reason sounds like this user: since 11-03 R6 only the
+parts that overlap with the target (and the liked titles), no preference summary.
+same_title: a shown item has the target's title but is another item (success is by item id): the prompt says so
+(rejection_same_title_note), so the user says it does not suit them instead of taking or describing it.
+note: a line added to the request (11-02 R2: rejection_repeat_retry, when the reason repeated an earlier one).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.utils.item_facts" class="doc doc-heading">
+            <code class="highlight language-python">item_facts(config, r)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>The "label: value" parts of item_summary after the title (after the second pilot: the list of facts
+of rec_line_prompt_r1).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.utils.item_summary" class="doc doc-heading">
+            <code class="highlight language-python">item_summary(config, r)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>One recommended item as the recommender's prompts give it: "title | category:... | label: value |...".</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.utils.generate_recommendation_explanation" class="doc doc-heading">
+            <code class="highlight language-python">generate_recommendation_explanation(config: Config, client_chat, recommended_items: list, chat_history: list = None, user_profile: dict = None, backend=None, note=None) -&gt; str</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Generate a brief explanation of WHY the bot is recommending these items,
+connecting them to the user's stated preferences from the conversation.
+Called with probability rec_explanation_ratio.
+only when the (first) item is verified to be similar to one the user liked (utils.profiles.
+similar_liked_item: a shared category and cosine &gt;= history_similarity_threshold) and bot_profile_access is not
+none, the prompt allows a few words "similar to <that title>, from the user's viewing history".</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.utils.generate_user_acceptance" class="doc doc-heading">
+            <code class="highlight language-python">generate_user_acceptance(config: Config, client_chat, target_title: str, chat_history: list = None) -&gt; str</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return a short, natural user acceptance phrase (phrase templates user_acceptance_single when one item is
+shown, some naming the title; user_acceptance_multi, naming it, when several are; by activity).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.utils.generate_bot_closing_failed" class="doc doc-heading">
+            <code class="highlight language-python">generate_bot_closing_failed(config: Config, client_chat, chat_history: list = None) -&gt; str</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Generate a natural bot closing message when max attempts are exhausted.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.utils.closing_success_template" class="doc doc-heading">
+            <code class="highlight language-python">closing_success_template(title: str) -&gt; str</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>The success closing when the generated one is unusable (failed call, no title, another title): names the
+accepted item, no film words.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.utils.generate_bot_closing_success" class="doc doc-heading">
+            <code class="highlight language-python">generate_bot_closing_success(config: Config, client_chat, title: str, user_profile: dict = None, chat_history: list = None) -&gt; str</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>The bot's send-off after the user accepted <code>title</code>: it must name the accepted item. The
+profile background follows bot_profile_access (utils.profiles.profile_view, stage bot_closing_success). Returns
+the generated sentence, or closing_success_template(title) when the call fails; the caller checks that the
+sentence names the item and no other title.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.utils.rephrase_phrase" class="doc doc-heading">
+            <code class="highlight language-python">rephrase_phrase(config: Config, client_chat, phrase: str, fallback_text: str = None, seed: int = None, site: str = 'rephrase_phrase') -&gt; str</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Use LLM to rephrase a template phrase so it sounds unique every time.</p>
+<p>If the call fails, <code>fallback_text</code> is used when given (greetings: the templates use film words),
+otherwise the template phrase itself. <code>seed</code> (the opening question, utils.opening) is passed to the API.
+<code>site</code>: the call site counted (default rephrase_phrase).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.utils.generate_user_responses_free_mode" class="doc doc-heading">
+            <code class="highlight language-python">generate_user_responses_free_mode(config: Config, client_chat, item_row, user_profile: dict = None, chat_history: list = None)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Generate a realistic user response for free-mode simulation.
+The user always provides more descriptive details about the item they want —
+never answers questions about specific attributes.</p>
+<p>Returns:
+    user_msg: str, simulated user message.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.utils.generate_user_responses_free_facets" class="doc doc-heading">
+            <code class="highlight language-python">generate_user_responses_free_facets(config: Config, client_chat, item_row, facets, user_profile: dict = None, chat_history: list = None)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Free mode with plot_mode: fragment (utils.plot): the user's answer reveals at most one new facet, the one
+facets.current drawn for this turn. plot: the user's taste at the level of the theme or premise (plot.premise;
+discovery; fragment paraphrasing is reserved for the known-item scenario); when it gives the target away
+twice the next unused facet replaces it. category / era / language: the system prompt
+holds what the user already said and this one new thing. No facet left: the user restates what was said, once
+per conversation; afterwards a line of the pool free_user_nothing_more (11-02 P3).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.utils.build_embedding_texts" class="doc doc-heading">
+            <code class="highlight language-python">build_embedding_texts(df, embedding_fields: list) -&gt; list</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Concatenate embedding_fields into one string per row, skipping missing columns.</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../js/base.js"></script>
+        <script src="../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

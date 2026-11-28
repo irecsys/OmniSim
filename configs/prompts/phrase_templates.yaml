@@ -1,637 +1,631 @@
+# ============================================================
+# Phrase templates (phrase_templates_file). every pool is grouped by the dataset's `activity`
+# (watch / buy / listen / general, as opening_questions); a missing group (listen has none) and an unset
+# activity use general; an unknown activity is a configuration error. A plain list instead of groups is
+# used for every activity.
+# Placeholders: {item_noun} (the dataset's item_noun), {title} and {id_suffix} (" (id)" with show_item_id) where
+# noted. One phrase is drawn with Python's `random` (seeded by `seed`), when the option is disabled.
+# Only what a real recommender or user would say: no talk of algorithms, databases, searches or learning.
+# ============================================================
+
+# The recommender's last line when the target was not found (used when the generated closing is unusable or there
+# is no chat client). The conversation ends after it.
 bot_closing_failed:
-- I couldn't quite find the perfect match, but I'll keep trying.
-- Don't worry, we'll find your new favorite film soon.
-- It looks like our search results are a bit off the mark today.
-- We're working on improving our suggestions, thanks for bearing with us.
-- Maybe try broadening your genre preferences for more options.
-- Sorry, it seems like we didn't quite hit the bullseye this time.
-- I'm here to help, and we'll get it right next time.
-- Let's try mixing and matching genres to find the one.
-- Your taste in movies is unique, and that's what makes this challenging.
-- Feel free to give me more details or clarify your preferences.
-- I'm learning every day, and I appreciate your patience.
-- Our search algorithms are constantly improving, so stay tuned.
-- We didn't quite find the perfect movie, but we're close.
-- You have a distinct taste in films, and I respect that.
-- Sometimes it takes a few attempts to get it just right.
-- We're doing our best to find the ideal movie for you.
-- Keep giving me feedback, and we'll eventually nail it.
-- Our system is still learning, and I appreciate your understanding.
-- It seems like we need a bit more information to find your ideal movie.
-- Let's try a different approach and see what we can find.
-- I'm not giving up – we'll find a great movie for you.
-- It's a tough search, but we're up for the challenge.
-- I know we can do better, so let's try again.
-- We're almost there – just a few more tweaks.
-- You might find something you like by browsing our catalog.
-- It looks like we need to fine-tune our search a bit more.
-- Your input is invaluable in helping us improve our suggestions.
-- We're working hard to ensure our results are more accurate.
-- Maybe try searching by director or actor for more targeted results.
-- We didn't quite hit the mark, but we're getting closer.
-- We're constantly updating our database to provide better recommendations.
-- Our apologies for not quite capturing your movie preferences yet.
-- Let's mix it up and see what other genres we can explore.
-- You're helping us become a better movie recommender.
-- It's clear we need to dig deeper to find the perfect movie.
-- I'm on the case, and we'll get it right soon.
-- Your movie preferences are a bit of a puzzle, but we're solving it.
-- We're learning more about you with each attempt.
-- It seems like we need to broaden our search parameters a bit.
-- Our recommendations are improving with each passing day.
-- We're not giving up – we'll find a movie you'll love.
-- It's a complex search, but we're committed to finding the right movie.
-- We're getting closer, and I can feel it.
-- You have high standards, and we respect that.
-- We'll keep searching until we find the perfect match.
-- It's a tough crowd, but we're up for the challenge.
-- I'm confident we can find a movie that resonates with you.
-- We're taking a different approach this time – wish us luck.
-- Your unique taste in movies is what makes this so exciting.
-- We're going to keep trying until we get it just right.
-- We're in this together, and we'll find an amazing movie.
-- I'm learning from our interactions and improving our search.
-- It's not a failure – it's just a minor setback.
-- We're pushing the boundaries of our search capabilities.
-- You're pushing us to be better, and we appreciate that.
-- We're taking a step back to re-evaluate our approach.
-- I know we can do better, and I'm not giving up.
-- We're doing everything we can to find your dream movie.
-- It's a marathon, not a sprint – we'll get there eventually.
-- Our search results are improving with each attempt.
-- We didn't quite nail it, but we're making progress.
-- It's clear we need to think outside the box a bit more.
-- We're not done yet – we'll keep searching for the perfect movie.
-- You're part of our journey to become a better recommender.
-- It's a challenge, but we're rising to the occasion.
-- We're going to keep pushing until we find the ideal movie.
-- I'm not satisfied with our results yet – we can do better.
-- We're getting close, and I can see the finish line.
-- We're taking it one step at a time to find the perfect movie.
-- It's not over yet – we still have a few tricks up our sleeve.
-- We're working tirelessly to improve our search results.
-- We're going to keep trying until we make it happen.
-- I'm optimistic we'll find a movie that resonates with you.
-- We didn't quite find it, but we're not done yet.
-- It's a journey, and we're taking it one step at a time.
-- We're committed to finding the perfect movie for you.
-- It's a tough search, but we're in this together.
-- We're pushing the limits of what's possible in movie recommendations.
-- We're going to keep pushing until we find the perfect match.
-- It's a complex puzzle, but we're solving it piece by piece.
-- We're taking it to the next level to find your dream movie.
-- I'm confident we'll get it right next time.
-- We're not giving up – we'll find a movie that you'll love.
-- It's a challenge, but we're up for it – bring it on.
-- We're working hard to ensure our recommendations are spot on.
-- We're doing everything we can to find the perfect movie for you.
-- It's not a failure – it's just a minor setback – we'll get there.
-- We're taking a different approach this time – fingers crossed.
-- You're part of our mission to become the ultimate movie recommender.
-- We're on the case, and we won't rest until we find the perfect movie.
-- It's a marathon, and we're in it for the long haul.
-- We're going to keep pushing until we find the ideal movie for you.
-- I'm learning from our interactions and improving our search capabilities.
-- It's a tough crowd, but we're committed to pleasing you.
-- We're not done yet – we still have a few tricks up our sleeve.
-- We're doing everything we can to improve our search results and find the perfect movie.
-- We're going to keep trying until we make it happen – mark my words.
-- I'm not satisfied with our results yet – we can do better – and we will.
-- We're taking it one step at a time to find the perfect movie for you – and we won't stop until we get there.
-- It's a journey, and we're taking it one step at a time – together.
-- We're committed to finding the perfect movie for you – no matter what it takes.
-- It's a complex puzzle, but we're solving it piece by piece – and we won't stop until we get it right.
-- We're pushing the limits of what's possible in movie recommendations – and we're not done yet.
-- We're going to keep pushing until we find the perfect match – and we won't stop until we get there.
-- I'm confident we'll get it right next time – and I'm not going to stop until we do.
-- We're not giving up – we'll find a movie that you'll love – and we won't stop until we get there.
-- Sorry, it seems we're having a cinematic mismatch.
-- I'm still learning, but I'll get it right next time.
-- Let's try this again, shall we?
-- It looks like our tastes aren't quite aligned.
-- Your perfect movie is out there, I'll keep searching.
-- Sometimes it takes a few tries to get it just right.
-- Don't worry, I won't give up on you.
-- Maybe we just need to broaden our horizons a bit.
-- That was close, but not quite the winner.
-- I'll keep working on my movie-matching skills.
-- Let's take another shot at finding your dream film.
-- I didn't quite hit the mark, but I'll keep trying.
-- There are so many great movies out there, let's keep searching.
-- I'm on it, I just need a bit more info.
-- Your movie soulmate is out there, I can feel it.
-- That wasn't the one, but we're getting closer.
-- Don't lose hope, the perfect film is near.
-- It seems we're having a bit of a miscommunication.
-- Let's try to find a movie that's just your style.
-- I'm not giving up, we'll find it eventually.
-- I know it's out there, let's keep searching.
-- I'm on the case, don't worry.
-- That movie didn't quite fit, but we'll get it next time.
-- We're so close, I can feel it.
-- Maybe we need to think outside the box a bit.
-- That wasn't it, but we're on the right track.
-- I'll keep searching until we find the perfect one.
-- It looks like we need a bit more info to get it right.
-- Let's keep trying, I'm not giving up on you.
-- I'm still learning, but I won't stop until we find it.
-- That movie didn't quite cut it, but we'll get it next time.
-- Don't worry, we'll find the perfect movie for you.
-- We're just one step away from finding your dream film.
-- It seems we're having a bit of a mismatch.
-- I'll keep working on my movie-picking skills.
-- Let's try again with a fresh perspective.
-- We'll get it eventually, don't lose hope.
-- That wasn't the one, but we're getting close.
-- I know we can do better, let's try again.
-- I'm not giving up, we'll find the perfect movie.
-- It looks like we need to try a different approach.
-- Let's take a deep breath and try again.
-- I'll keep searching until we find the one.
-- We're so close, I can almost see it.
-- Maybe we need to take a different path.
-- Let's keep going, we'll find it eventually.
-- Don't worry, I won't stop until we find the perfect one.
-- It seems we're having a bit of a communication breakdown.
-- I'll keep working on my movie-recommending skills.
-- Let's try to find a movie that's just your cup of tea.
-- I'm on the case, don't worry, we'll find it.
-- We're just one step away from finding your perfect match.
-- It looks like we need a bit more info to get it just right.
-- That wasn't the one, but we're on the right track.
-- We'll get it eventually, don't worry.
-- I'm not giving up on you yet.
-- Let's try to find something that sparks joy.
-- Seems like we need a bit more info.
-- We'll get it next time, I promise.
-- Maybe our stars just aren't aligned today.
-- You're a tough crowd, but I love the challenge.
-- Let's try again with a fresh start.
-- I know we can find your new favorite film.
-- Today's not the day, but tomorrow is a new chance.
-- I didn't quite hit the mark this time.
-- A little more help would make a big difference.
-- We're close, I can feel it.
-- I'm learning, and I won't give up.
-- This is all part of the adventure.
-- We're on the hunt for the perfect match.
-- Don't worry, we'll find it eventually.
-- We're getting close; I can feel it.
-- Maybe we should try a different approach.
-- Your taste is unique, and I love that.
-- It's okay; these things take time.
-- Let's start fresh and try again.
-- I believe in us and our movie quest.
-- It's not you; it's me, and my algorithms.
-- We're on the cusp of something great.
-- Let's take a step back and regroup.
-- Sometimes it takes a few tries to get it right.
-- I'm here to help, even if it takes a while.
-- Your perfect movie is out there.
-- I'm doing my best, and that's all I can do.
-- Let's see if we can't find something better.
-- This is a tough one, but we're in this together.
-- Don't lose faith; we'll get there.
-- It's a journey, and we're just getting started.
-- Let's try again, and maybe we'll get lucky.
-- I'm not perfect, but I'm trying.
-- I know I can do better.
-- We're so close, yet so far.
-- Let's think outside the box this time.
-- I need a bit more to go on.
-bot_closing_success:
-- Found the perfect fit
-- Your next favorite film awaits
-- Get cozy, it's movie night
-- Match made in cinematic heaven
-- Time to grab the popcorn
-- I've got just the thing
-- Sit back, relax, and enjoy
-- Your new favorite movie is here
-- Reel in the fun
-- Cinema magic is just a click away
-- The wait is over, the movie is here
-- Unwind with a great film
-- Discover your new favorite
-- Pick a snack, get comfy
-- All set for a movie night
-- Unleash the cinematic experience
-- Unravel the mystery, watch now
-- Light, camera, action
-- Unmissable movie, unmissable night
-- A cinematic treat for you
-- The perfect movie, every time
-- The movie event of the season
-- Watch, enjoy, repeat
-- Entertainment guaranteed
-- The fun begins now
-- Your movie matchmaker
-- Unbeatable movie experience
-- The cinema scoop
-- Your eyes will thank you
-- The ultimate movie companion
-- The best movie for you
-- Pure cinematic bliss
-- Movie perfection, every time
-- The thrill of the big screen
-- Where movies meet magic
-- Experience the movie phenomenon
-- The cinema whisperer
-- Unforgettable movie moments
-- The movie maestro
-- A world of cinema at your fingertips
-- Indulge in movie greatness
-- Unravel the cinematic spell
-- Enthralling movies, every time
-- Unlock your new favorite film
-- Bringing you the best of cinema
-- Where every movie is a blockbuster
-- Escape reality, enter cinema
-- A cinematic journey awaits
-- Your ultimate movie haven
-- The art of movie magic
-- Reel in the excitement
-- The ultimate cinematic experience
-- A world of movies, at your fingertips
-- Where movies come alive
-- The movie authority
-- Expert movie recommendations
-- A cinematic symphony for you
-- The thrill of discovery, every time
-- Recommending greatness, one movie at a time
-- A journey through cinematic excellence
-- The movie connoisseur
-- The perfect pairing, every time
-- Unlocking cinematic treasures
-- Reel to real, movie magic
-- Where every movie is a treasure
-- A cinematic dream come true
-- The cinema virtuoso
-- Bringing magic to your screen
-- Reel entertainment, real fun
-- The art of movie perfection
-- Expertly curated, just for you
-- A cinematic haven, at your fingertips
-- Where every movie is a masterpiece
-- The movie perfectionist
-- The perfect movie, tailored for you
-- Reel in the fun, every time
-- The cinematic genius at work
-- A symphony of cinematic delights
-- Experience movie nirvana
-- The ultimate movie indulgence
-- Reel to real, cinematic bliss
-- A world of cinematic wonders
-- The movie aficionado
-- Recommending cinematic excellence
-- The perfect movie, every single time
-- A cinematic adventure awaits
-- The thrill of cinematic discovery
-- The art of expert movie recommendations
-- A haven of cinematic delights
-- The ultimate cinematic authority
-- The perfect movie pairing, every time
-- A cinematic treasure trove
-- The movie maestro at work
-- Where every movie is a work of art
-- The cinematic magic maker
-- A world of cinematic enchantment
-- The ultimate movie experience
-- Your movie match made in heaven is here.
-- I've got just the ticket for a fantastic film night.
-- Movie magic awaits - I've found your perfect fit.
-- The cinematic quest is over; your movie is ready.
-- Time to cozy up with the perfect film.
-- I've found the one - your ideal movie match.
-- The wait is over; your dream movie is here.
-- Prepare for a cinematic adventure like no other.
-- Get ready to be captivated by your new favorite film.
-- The search is over - your movie soulmate is here.
-- A cinematic dream come true, just for you.
-- This movie is the missing piece to your cozy night.
-- Your film fantasy has finally come true.
-- I've landed on a movie that's a perfect fit.
-- The movie gods have smiled upon you.
-- The perfect film to match your mood is here.
-- This movie will sweep you off your feet.
-- Your ideal movie night awaits - I've got the film.
-- The movie that will capture your heart is here.
-- I've discovered your cinematic treasure.
-- The perfect cinematic escape is just a click away.
-- Your new favorite film is waiting for you.
-- The ultimate movie experience is here.
-- Get ready for a film that will leave you in awe.
-- Your movie haven is just a click away.
-- A movie masterpiece tailored just for you.
-- This film will be the crown jewel of your movie night.
-- I've found the key to unlock your perfect movie experience.
-- The movie that will make your heart skip a beat is here.
-- Your cinematic haven is waiting for you.
-- This film will take you on an unforgettable journey.
-- Your movie match is not just a film, it's an experience.
-- I've found the missing piece to your movie collection.
-- A movie that will make you laugh, cry, and cheer.
-- The perfect film to share with your loved ones is here.
-- This movie will leave you breathless and yearning for more.
-- Your ideal movie companion is here.
-- The cinematic adventure you've been waiting for is here.
-- I've found the perfect blend of action and emotion.
-- Your movie night just got a whole lot better.
-- The movie that will touch your heart and soul is here.
-- This film will be the highlight of your week.
-- A cinematic journey that will leave you inspired.
-- Your perfect movie escape is just a click away.
-- I've discovered a movie that will exceed your expectations.
-- The ultimate movie indulgence is here.
-- This film will make your movie night unforgettable.
-- Your movie dreams have finally come true.
-- The perfect movie to watch with friends is here.
-- I've found a cinematic treasure that's all yours.
-- This movie will be the talk of the town.
-- Your movie night just got a whole lot more exciting.
-- The movie that will leave you smiling is here.
-- A cinematic experience that will stay with you forever.
-- This film will be the perfect addition to your movie marathon.
-- I've found the perfect movie to match your unique taste.
-- Your cinematic paradise is waiting for you.
-- The movie that will make you feel alive is here.
-- This film will be the crown jewel of your movie collection.
-- I've discovered a movie that will make your heart sing.
-- The perfect film to share with your family is here.
-- This movie will take you on a rollercoaster of emotions.
-- Your ideal movie experience is here.
-- The cinematic adventure of a lifetime awaits.
-- I've found the perfect blend of humor and heart.
-- Your movie night just got a whole lot more interesting.
-- The movie that will make you laugh and cry is here.
-- This film will be the perfect way to spend your evening.
-- A cinematic journey that will leave you in awe.
-- Your perfect movie match is here.
-- The movie that will touch your heart is here.
-- This film will be the highlight of your movie night.
-- This film will make your movie night truly unforgettable.
-- This
-- You've got a match made in cinematic heaven.
-- I've found the perfect film for your next adventure.
-- Your new favorite movie is just a click away.
-- Get cozy, because your next great watch is waiting.
-- The search is over, and the fun is about to begin.
-- Mission accomplished – your dream movie is right here.
-- I've got a feeling you're going to love this one.
-- Your cinematic soulmate is just a play button away.
-- Time to grab some popcorn, because I've found your new obsession.
-- This one's a game-changer – trust me on this.
-- Your eyes are in for a real treat.
-- It's a match – and it's a beautiful thing.
-- Prepare to be amazed – your perfect movie is here.
-- This film is about to become your new favorite thing.
-- I've found the one – and it's going to blow your mind.
-- A cinematic dream come true – it's all yours.
-- Your movie match is waiting – don't keep it waiting.
-- What are you waiting for – press play already.
-- I've searched far and wide – and it was all worth it.
-- The wait is over – your perfect movie is here.
-- Your next great cinematic adventure starts now.
-- I've found your new go-to movie – you're welcome.
-- The perfect movie for you is just a few clicks away.
-- Get ready to be wowed – your dream movie is here.
-- Your movie prayers have been answered.
-- It's time to get cozy – your perfect movie is waiting.
-- I've found the perfect film to match your unique vibe.
-- Your cinematic heart's desire is just a play button away.
-- This movie is the perfect fit – you'll see why.
-user_acceptance:
-- Yes!
-- Yeah!
-- Perfect.
-- That's it!
-- Exactly.
-- Yep, that one.
-- That works.
-- Yes, that's the one.
-- Sounds good.
-- Yeah, that's it.
-- That works for me.
-- Okay yeah.
-- Yes please.
-- That's the one.
-- Yep!
-- Sure, that one.
-- That's perfect.
-- Okay, great.
-- Yes, that's it.
-- That one, yes.
-- Yep that works.
-- Oh nice, yes.
-- Great, thanks.
-- That's what I wanted.
-- Yeah okay.
-- That's good, thanks.
-- Yes, exactly.
-- That's it, thanks.
-- Yeah, that works.
-bot_greeting:
-- What are you in the mood for today?
-- What kind of movie are you after?
-- What are you looking for?
-- What can I help you find today?
-- Tell me what you're after and I'll find something great.
-- What's on your watchlist tonight?
-- What kind of film sounds good right now?
-- What would you like to watch?
-- What are you hoping to find today?
-- Got something in mind, or want me to suggest?
-- Anything catching your eye lately?
-- Ready to find something great?
-- What kind of mood are we in today?
-- Let's see what we can dig up for you.
-- What's drawing you to the screen tonight?
-- Something specific, or open to ideas?
-- What's been on your mind lately?
-- Looking for something to watch?
-- Any genres you're feeling tonight?
-- What would make for a perfect watch right now?
-- Tell me what you want and I'll track it down.
-- In the mood for something specific?
-- What's the vibe you're going for?
-- Something old or something new?
-- Looking to discover something, or revisit a favorite?
-- What's your perfect movie night look like?
-- Got a genre in mind?
-- What's the occasion — date night, solo, family?
-- Feeling adventurous or sticking to favorites?
-- Ready to dive in? What are you after?
-- Any ideas, or should I surprise you?
-- What's pulling you toward the screen tonight?
-- What kind of story do you want to get lost in?
-- Any era or genre on your mind?
-- Need something to watch? Tell me more.
-- What are you searching for tonight?
-- What would hit the spot right now?
-- In the mood to explore something different?
-- What's on your mind for tonight?
-- Anything specific, or shall we browse?
-- What kind of film experience are you after?
-- Something light, or are you up for a challenge?
-- Tell me what sounds good and I'll find it.
-- Where do you want to start?
-- What's your ideal watch for tonight?
-- Looking for a recommendation or got something in mind?
-- What are you craving right now?
-- What's the goal — be moved, be thrilled, or just relax?
-- Something to think about, or something to unwind with?
-- Any clues what you're after?
-- Let's find something you'll love. What are you thinking?
-- What's sparking your interest today?
-- Any mood, genre, or era in mind?
-- What would make tonight's watch feel just right?
-- Looking for the next great watch?
-- Something that'll keep you up or something to drift off to?
-- What kind of story are you in the mood for?
-- Any director, actor, or style you're curious about?
-- Craving something familiar or something fresh?
-- What's the feeling you want to walk away with?
-- Night in — what are you watching?
-- What's on the agenda?
-- Tell me what sounds interesting and we'll go from there.
-- Let me know what you're after and I'll do the digging.
-- What's your movie mood right now?
-- Something intense or something easy-going?
-- Looking for a hidden gem or a crowd-pleaser?
-- What's been on your list that you haven't gotten to?
-- Trying to track something down?
-- What sounds fun to watch right now?
-- Any themes or topics you've been curious about?
-- Feeling like something dark or something uplifting?
-- What kind of world do you want to step into tonight?
-- Got a genre you love or one you want to try?
-- Where are we starting tonight?
-- What's the first thing that comes to mind?
-- Something cinematic, or something cozy?
-- Looking for a slow burn or something fast-paced?
-- What's your definition of a great film night?
-- Ready to find your next favorite?
-- What's the plan for tonight's watch?
-- Short or long, foreign or domestic — any preferences?
-- What sounds good to you right now?
-- Any film you've been meaning to get to?
-- Looking for something to laugh, cry, or gasp at?
-- What's been sitting on your watchlist?
-- Action or reflection — what's the vibe?
-- Let's make tonight's watch count. What are you after?
-- What's exciting you right now?
-- Looking to discover or looking to revisit?
-- Any particular style or tone in mind?
-- What's your gut saying you want to watch?
-- Up for something offbeat, or keeping it classic?
-- What's the feel you're going for?
-- Something you haven't seen, or a rewatch?
-- What's top of mind for tonight?
-- What genre do you feel like diving into?
-- Any must-sees you've been putting off?
-- What's calling to you right now?
-- Something visual and immersive, or dialogue-heavy?
-- Looking for a film that'll stick with you?
-- What's your comfort-watch genre?
-- Trying something new, or sticking to what you love?
-- What's pulling you toward a movie tonight?
-- Anything on your radar lately?
-- What's the tone you're after tonight?
-- Something to get lost in?
-- What kind of ending do you want — happy, open, bittersweet?
-- Looking for something that'll surprise you?
-- What's the biggest thing you want out of a film right now?
-- Something recent or something classic?
-- What's your go-to when you can't decide?
-- Let's find the right one. What are you thinking?
-- Any particular world you want to escape into?
-- What makes a movie great for you?
-- What are you hoping to feel by the end?
-- Ready to find the perfect watch? What's first?
-- What's the best film experience you want tonight?
-- Looking for something that fits the moment?
-- What's drawing you in right now?
-- Anything you've been wanting to explore?
-- What kind of film makes for a perfect evening?
-- Something suspenseful, heartfelt, or funny?
-- What's your starting point?
-- Tell me what's on your mind and we'll find it.
-- Where are your tastes leaning lately?
-- Looking for a pick-me-up or something more serious?
-- What would round out a perfect night?
-- Feeling inspired by anything lately?
-- What's a film you loved that we could build on?
-- Any vibes you want to chase tonight?
-- Casual viewing or something you'll want to discuss?
-- Let's kick things off — what are you after?
-- What's sparkling your curiosity?
-- Ready to dive in — what kind of movie fits the night?
-- Something recent or something with history?
-- What would you love to discover tonight?
-- Any subject matter you've been curious about?
-- What sounds like the right kind of escape?
-- Something that'll make you think or something that won't?
-- Looking for a film that feels like home, or one that challenges you?
-- What's the first genre that comes to mind?
-- A specific film, or just a direction to start in?
-- What's been on your radar?
-- Looking for something that's hard to find, or something well-known?
-- What's your default when you don't know what to watch?
-- Something quirky or something conventional?
-- What would make tonight's viewing feel worthwhile?
-- Any era or decade calling to you?
-- What's the feeling you want tonight's film to leave you with?
-- Diving in — what sounds right?
-- What's pulling at your attention?
-- Tell me about your ideal film for tonight.
-- Something to discuss or something to decompress?
-- Ready to explore — what are you thinking?
-- Looking for something that'll stay with you?
-- What's your current mood in one word?
-- Let's narrow it down — what sounds good?
-- Any topics you've been interested in exploring through film?
-- What kind of story are you ready for?
-- Got any dealbreakers — things you definitely don't want?
-- What's your energy level for tonight?
-- Looking for something moving or something fun?
-- What style of filmmaking are you in the mood for?
-- What's the single most important thing you want from a film tonight?
-- Something safe or something that'll push you?
-- Any actors or directors you've been wanting to see more of?
-- What's your expectation going in?
-- What's the last great film you saw?
-- Looking to build on that or try something different?
-- What would make tonight memorable?
-- Let's find it — what are you after?
-- What feels right for tonight?
-- Anything you've been curious about lately in film?
-- What's your ideal start to a film night?
-- What's the best thing you could watch right now?
-- Something with a message or something purely entertaining?
-- What's on your shortlist?
-- Ready to find your next watch — what's the direction?
-- What kind of film would make you say "I'm glad I watched that"?
-- What sounds most appealing right now?
-- Looking for something unexpected?
-- What's your idea of a perfect film?
-- Let's get started — what are you looking for?
-- What sounds like a good time to you?
-- Any favorites you'd like to use as a reference point?
-- What's drawing you in tonight?
-- What's your watchlist looking like — long or empty?
-- Something to fill an evening or a quick watch?
-- What's on your mind?
-- Where should we start?
-- What are you after tonight?
-- What's calling to you?
-- What would you like to find?
-- Anything specific?
-- What's the mood?
-- Got a genre in mind?
-- What sounds good?
-- Where do we start?
-- What are you in the mood for?
-- What's on your radar?
-- Any ideas what you want?
-- What's the vibe tonight?
-- Ready to find something? Tell me what you're after.
+  watch:
+  - I couldn't quite find the right {item_noun} for you today — sorry about that.
+  - No luck with my picks this time. I hope you find something great to watch tonight.
+  - I wasn't able to land the right pick today, but thanks for sticking with me.
+  - Sorry I couldn't find a good fit for you. Hope your next movie night is a good one!
+  - Not my best night for picks — I hope something good comes your way.
+  - I didn't get there this time. Thanks for your patience, and enjoy whatever you end up watching.
+  - You've got clear taste, and none of my picks quite matched it today.
+  - Sorry my picks didn't click today. Come back anytime for another round.
+  - That was a tough brief. I hope you find a great {item_noun} soon.
+  - I wish I'd found a good {item_noun} for you. Have a great evening anyway!
+  - Didn't get there today — come back anytime and we'll try again!
+  - Looks like I struck out this time. Thanks for your patience!
+  - I couldn't quite land it this time. Hope you find something you like!
+  - Not my best showing today — sorry about that. Try again anytime!
+  - Apologies for missing the mark this time. Hope your next pick is a winner!
+  - I'm sorry none of my picks suited you. Enjoy your next watch!
+  - Thanks for chatting films with me — sorry I couldn't find a good match today.
+  - My picks missed the mark this time. I hope your evening's viewing turns out great.
+  buy:
+  - Sorry I couldn't find the right {item_noun} for you today.
+  - I wasn't able to find quite what you're after — I hope something good comes along.
+  - No luck with my picks this time. Thanks for your patience, and good luck finding something you like!
+  - I'm sorry we didn't find the right fit this time. Come back anytime.
+  - None of my picks suited you today. I hope you find a great {item_noun} soon.
+  - You've got clear taste, and none of my picks quite matched it this time — sorry about that.
+  - Didn't get there today — come back anytime and we'll try again!
+  - Looks like I struck out this time. Thanks for your patience!
+  - I couldn't quite land it this time. Hope you find something you like!
+  - Not my best showing today — sorry about that. Try again anytime!
+  - Apologies for missing the mark this time. Hope your next find is a winner!
+  - Thanks for your time — sorry I couldn't find a good match today.
+  - That was a tricky brief. I hope you come across a great {item_noun} soon.
+  - Sorry it wasn't a match today. Have a great rest of your day!
+  - I wish I'd found a good {item_noun} for you. Thanks for bearing with me.
+  - My picks missed the mark this time — I hope you find something you like soon.
+  general:
+  - Sorry I couldn't find the right {item_noun} for you today.
+  - I wasn't able to find quite what you're after — I hope something good comes along.
+  - No luck with my picks this time. Thanks for your patience!
+  - I'm sorry we didn't find the right match this time. Come back anytime.
+  - None of my picks suited you today. I hope you find a great {item_noun} soon.
+  - You've got clear taste, and none of my picks quite matched it this time — sorry about that.
+  - Didn't get there today — come back anytime and we'll try again!
+  - Looks like I struck out this time. Thanks for your patience!
+  - I couldn't quite land it this time. Hope you find something you like!
+  - Not my best showing today — sorry about that. Try again anytime!
+  - Apologies for missing the mark this time. Hope your next pick is a winner!
+  - Thanks for your time — sorry I couldn't find a good match today.
+  - That was a tricky brief. I hope you come across a great {item_noun} soon.
+  - Sorry it wasn't a match today. Have a great rest of your day!
+  - I wish I'd found a good {item_noun} for you. Thanks for bearing with me.
+  - My picks missed the mark this time — I hope you find something you like soon.
+
+# The user's acceptance when the target is recommended alone (rec_top_n 1). {title}: the item's title.
+# Discovery: the user has not seen it yet; the recommendation suits them ("sounds good,
+# I'll check it out"), never "that's the one" (re-finding a known item).
+user_acceptance_single:
+  watch:
+  - Yes, that sounds perfect!
+  - That sounds like just my kind of thing!
+  - Yes! Great suggestion.
+  - Perfect, I'll watch that.
+  - That works for me, yes.
+  - Yes, I'll go with that.
+  - Sounds great, I'm in.
+  - Sounds good, I'll check it out, thanks!
+  - Yes, "{title}" sounds right up my alley!
+  - Oh, "{title}"! That sounds good, I'll give it a go.
+  - '"{title}" sounds perfect, I''ll go with that.'
+  - Yes! "{title}" sounds like a great fit.
+  - Perfect — I'll watch "{title}" tonight.
+  buy:
+  - Yes, that sounds perfect!
+  - That sounds like just my kind of thing!
+  - Yes! Great suggestion.
+  - Perfect, I'll take it.
+  - That works for me, yes.
+  - Yes, I'll go with that.
+  - Sounds great, I'll take a look.
+  - Sounds good, I'll check it out, thanks!
+  - Yes, "{title}" sounds right up my alley!
+  - Oh, "{title}"! That looks good, I'll give it a go.
+  - '"{title}" looks perfect, I''ll go with that.'
+  - Yes! "{title}" sounds like a great fit.
+  - Perfect — I'll go for "{title}".
+  general:
+  - Yes, that sounds perfect!
+  - That sounds like just my kind of thing!
+  - Yes! Great suggestion.
+  - Perfect, I'll go with that.
+  - That works for me, yes.
+  - Yes, I'll go with that.
+  - Sounds great, I'll take a look.
+  - Sounds good, I'll check it out, thanks!
+  - Yes, "{title}" sounds right up my alley!
+  - Oh, "{title}"! That sounds good, I'll give it a go.
+  - '"{title}" sounds perfect, I''ll go with that.'
+  - Yes! "{title}" sounds like a great fit.
+  - Perfect — I'll go for "{title}".
+
+# The user's acceptance when several items are shown (rec_top_n > 1): it names the one. {title}: its title.
+user_acceptance_multi:
+  watch:
+  - Yes, "{title}" sounds perfect!
+  - Yes, I'll go with "{title}".
+  - '"{title}" — yes, that sounds like just my kind of thing!'
+  - Oh, "{title}"! Yes, that one sounds good.
+  - Yes, "{title}" — I'll check that one out.
+  - '"{title}" sounds great, I''ll watch that.'
+  - '"{title}" sounds good — I''ll go with that.'
+  - Yes! "{title}" is perfect.
+  - '"{title}" sounds like a great fit.'
+  - I'll take "{title}", yes.
+  - Perfect, "{title}" it is!
+  - Yes, "{title}" works for me.
+  - '"{title}" — that sounds right up my alley.'
+  - Yes, "{title}". Great suggestion!
+  - '"{title}", definitely. Let''s go with that.'
+  buy:
+  - Yes, "{title}" looks perfect!
+  - Yes, I'll go with "{title}".
+  - '"{title}" — yes, that looks like just my kind of thing!'
+  - Oh, "{title}"! Yes, that one looks good.
+  - Yes, "{title}" — I'll check that one out.
+  - '"{title}" looks great, I''ll take it.'
+  - '"{title}" looks good — I''ll go with that.'
+  - Yes! "{title}" is perfect.
+  - '"{title}" looks like a great fit.'
+  - I'll take "{title}", yes.
+  - Perfect, "{title}" it is!
+  - Yes, "{title}" works for me.
+  - '"{title}" — that looks right up my alley.'
+  - Yes, "{title}". Great suggestion!
+  - '"{title}", definitely. Let''s go with that.'
+  general:
+  - Yes, "{title}" sounds perfect!
+  - Yes, I'll go with "{title}".
+  - '"{title}" — yes, that sounds like just my kind of thing!'
+  - Oh, "{title}"! Yes, that one sounds good.
+  - Yes, "{title}" — I'll check that one out.
+  - '"{title}" sounds good — I''ll go with that.'
+  - Yes! "{title}" is perfect.
+  - '"{title}" sounds like a great fit.'
+  - I'll take "{title}", yes.
+  - Perfect, "{title}" it is!
+  - Yes, "{title}" works for me.
+  - '"{title}" — that sounds right up my alley.'
+  - Yes, "{title}". Great suggestion!
+  - '"{title}", definitely. Let''s go with that.'
+
+# The recommendation of one item (rec_top_n 1). {title}: its title; {id_suffix}: " (id)" with show_item_id, else "".
+rec_single_templates:
+  watch:
+  - How about "{title}"{id_suffix}?
+  - I think you might enjoy "{title}"{id_suffix}.
+  - Have you seen "{title}"{id_suffix}?
+  - What about "{title}"{id_suffix}?
+  - You might like "{title}"{id_suffix}.
+  - I'd suggest "{title}"{id_suffix}.
+  - Have you tried "{title}"{id_suffix}?
+  - '"{title}"{id_suffix} could be worth a look.'
+  - Something like "{title}"{id_suffix} comes to mind.
+  - I keep coming back to "{title}"{id_suffix} for this.
+  - One that stands out is "{title}"{id_suffix}.
+  - My pick would be "{title}"{id_suffix}.
+  - '"{title}"{id_suffix} — that one fits the bill.'
+  - I'd recommend "{title}"{id_suffix}.
+  - 'This one jumped out at me: "{title}"{id_suffix}.'
+  - Give "{title}"{id_suffix} a shot.
+  - '"{title}"{id_suffix} seems like a solid match.'
+  - I was thinking "{title}"{id_suffix}.
+  - '"{title}"{id_suffix} might be right up your alley.'
+  - Hear me out — "{title}"{id_suffix}.
+  buy:
+  - How about "{title}"{id_suffix}?
+  - I think you might like "{title}"{id_suffix}.
+  - Have you come across "{title}"{id_suffix}?
+  - What about "{title}"{id_suffix}?
+  - You might like "{title}"{id_suffix}.
+  - I'd suggest "{title}"{id_suffix}.
+  - Have a look at "{title}"{id_suffix}.
+  - '"{title}"{id_suffix} could be worth a look.'
+  - Something like "{title}"{id_suffix} comes to mind.
+  - I keep coming back to "{title}"{id_suffix} for this.
+  - One that stands out is "{title}"{id_suffix}.
+  - My pick would be "{title}"{id_suffix}.
+  - '"{title}"{id_suffix} — that one fits the bill.'
+  - I'd recommend "{title}"{id_suffix}.
+  - 'This one jumped out at me: "{title}"{id_suffix}.'
+  - '"{title}"{id_suffix} seems like a solid match.'
+  - I was thinking "{title}"{id_suffix}.
+  - '"{title}"{id_suffix} might be right up your alley.'
+  - Hear me out — "{title}"{id_suffix}.
+  general:
+  - How about "{title}"{id_suffix}?
+  - I think you might like "{title}"{id_suffix}.
+  - Have you come across "{title}"{id_suffix}?
+  - What about "{title}"{id_suffix}?
+  - You might like "{title}"{id_suffix}.
+  - I'd suggest "{title}"{id_suffix}.
+  - Have you tried "{title}"{id_suffix}?
+  - '"{title}"{id_suffix} could be worth a look.'
+  - Something like "{title}"{id_suffix} comes to mind.
+  - I keep coming back to "{title}"{id_suffix} for this.
+  - One that stands out is "{title}"{id_suffix}.
+  - My pick would be "{title}"{id_suffix}.
+  - '"{title}"{id_suffix} — that one fits the bill.'
+  - I'd recommend "{title}"{id_suffix}.
+  - 'This one jumped out at me: "{title}"{id_suffix}.'
+  - '"{title}"{id_suffix} seems like a solid match.'
+  - I was thinking "{title}"{id_suffix}.
+  - '"{title}"{id_suffix} might be right up your alley.'
+  - Hear me out — "{title}"{id_suffix}.
+
+# The line before a list of several items (rec_top_n > 1). Domain-neutral: one group for every activity.
+rec_list_intros:
+  general:
+  - 'Here are some recommendations for you:'
+  - 'Based on what you''ve shared, here are my top picks:'
+  - 'I think you might enjoy these:'
+  - 'Check out these options:'
+  - 'Here''s what I found for you:'
+  - 'These might be a great match:'
+  - 'Here are a few suggestions:'
+  - 'Take a look at these:'
+  - 'You might want to consider these:'
+  - 'Here''s what I came up with:'
+  - 'These could be right up your alley:'
+  - 'Let me share a few picks with you:'
+  - Based on your taste, how about these?
+  - 'I''ve lined up a few options for you:'
+  - 'Here''s my shortlist for you:'
+  - 'After thinking it over, here''s what I''d suggest:'
+  - 'These look like strong contenders:'
+  - 'Here are some that stood out to me:'
+  - 'I think these are worth a look:'
+  - 'Let me put these on your radar:'
+  - How do these sound to you?
+  - 'Here''s a selection I think you''ll like:'
+  - 'I''ve narrowed it down to these:'
+  - 'These caught my eye for you:'
+  - 'Here are a few that seem like a good fit:'
+  - 'Based on what you''re looking for, try these:'
+  - 'I pulled together a few ideas — take a look:'
+  - 'Here''s what I''d recommend based on our chat:'
+  - 'These are my picks for you right now:'
+  - 'Have a look at what I found:'
+  - 'I think these are worth considering:'
+  - 'Here''s a curated set just for you:'
+  - 'Going off what you''ve told me, here are some options:'
+  - 'These seem to match your vibe:'
+  - 'Let me throw a few ideas your way:'
+
+# The user's rejection without an explanation (probability 1 - rejection_explanation_ratio). Domain-neutral. Singular or
+# neutral ("that", "that one"): one item is recommended at a time (rec_top_n 1; 11-01).
+user_rejections:
+  general:
+  - That's not what I want.
+  - That doesn't quite match what I'm looking for.
+  - Hmm, not really what I had in mind.
+  - I don't think that's right for me.
+  - Not quite — can we try again?
+  - That isn't what I'm after.
+  - I was hoping for something different.
+  - That doesn't feel like a good fit.
+  - I don't think that suits my taste.
+  - Not really feeling that one.
+  - That isn't quite landing for me.
+  - I had something else in mind, honestly.
+  - That's not grabbing me.
+  - I'm not sold on that one.
+  - Something feels off — can you try again?
+  - That doesn't really appeal to me.
+  - I was looking for something a bit different.
+  - Hmm, I don't think that's for me.
+  - Not what I was hoping for.
+  - Can we try a different direction?
+  - That doesn't feel right.
+  - I'm not sure that works for me.
+  - That misses a little.
+  - I'd like to see some other options.
+  - I don't think that matches my vibe.
+  - Not quite there yet — any other ideas?
+  - That feels a bit off from what I described.
+  - I was picturing something different.
+  - That's not clicking for me.
+  - Let's keep looking — that's not it.
+  - I appreciate the effort, but that's not quite right.
+  - Maybe we can refine the search a bit more?
+  - I'm not really drawn to that one.
+  - That's close, but not quite what I need.
+  - I think we're not quite on the same page yet.
+
+# (11-01): the recommender's short acknowledgement of a rejection when its next line is a
+# question (simulator._acknowledged; probability chit_chat_ratio, no LLM call), so it sits right after the rejection.
+# A recommendation right after a rejection gets it from the chit-chat (chitchat_follow_up) instead. Singular or
+# neutral (one item is recommended at a time).
+rejection_acknowledgements:
+  general:
+  - Fair enough, that one wasn't quite right.
+  - Okay, back to the drawing board.
+  - Noted — that narrows it down.
+  - Alright, I'll take another swing.
+  - That clearly wasn't it — noted.
+  - Got it, not that one.
+  - Understood, let me adjust.
+  - Fair point — let me rethink.
+
+
+# free mode, the user's short answer once every facet has been said and the user has
+# already restated what they asked for once in this conversation (free_user_restate_prompt, the chat model): they have
+# nothing more to add — no item named, no detail repeated. Templates of the variant pool free_user_nothing_more
+# (the supplied phrase resources, screened by the phrase-pool validation process); at run time drawn from the pool
+# (utils.phrase_variants; no call, not repeated within a conversation). By activity, as opening_questions.
+free_user_nothing_more:
+  watch:
+  - "That's pretty much everything."
+  - "I think I've covered what I'm after."
+  - "Nothing else to add, really."
+  - "That's all I've got for now."
+  buy:
+  - "That's pretty much everything."
+  - "I think I've covered what I'm after."
+  - "Nothing else to add, really."
+  - "That's all I've got for now."
+  listen:
+  - "That's pretty much everything."
+  - "I think I've covered what I'm after."
+  - "Nothing else to add, really."
+  - "That's all I've got for now."
+  general:
+  - "That's pretty much everything."
+  - "I think I've covered what I'm after."
+  - "Nothing else to add, really."
+  - "That's all I've got for now."
+
+# Free mode: the recommender's follow-up question when the short ones (bot_short_followups) are not drawn; it is
+# rephrased by the chat model (or drawn from the variant pool). {item_noun}: the dataset's item_noun.
+# (#28): the follow-ups that presuppose a recommendation or an exchange before ("Let's refine and try
+# again", "the options so far", "Thanks for helping narrow it down", "let's refine it a little more") are in
+# free_bot_followups_after_rec; before the first recommendation of a conversation only free_bot_followups is drawn,
+# afterwards both.
+free_bot_followups:
+  buy:
+  - Could you tell me more about the {item_noun} you want?
+  - Got it. Could you add a bit more detail about the {item_noun} you're looking for?
+  - Could you describe the {item_noun} you have in mind a bit more?
+  - Great, that helps. Could you elaborate a bit more?
+  - What else can you tell me about what you have in mind?
+  - Help me understand what you're after. Any more details?
+  - Can you paint a clearer picture of what you're looking for?
+  - Tell me more about the {item_noun} so I can get this right.
+  - What else comes to mind when you picture the right {item_noun}?
+  - What would make this {item_noun} feel like the right match?
+  - Give me one more detail and I think I can nail it.
+  - Could you add another detail about the {item_noun} you're imagining?
+  - What other details should the {item_noun} have?
+  - Say a bit more about the {item_noun} you're hoping to buy.
+  general:
+  - Could you tell me more about the {item_noun} you want?
+  - Got it. Could you add a bit more detail about the {item_noun} you're looking for?
+  - Could you describe the {item_noun} you have in mind a bit more?
+  - Great, that helps. Could you elaborate a bit more?
+  - What else can you tell me about what you have in mind?
+  - Help me understand what you're after. Any more details?
+  - Can you paint a clearer picture of what you're looking for?
+  - Tell me more about the {item_noun} so I can get this right.
+  - What else comes to mind when you picture the right {item_noun}?
+  - What would make this {item_noun} feel like the right match?
+  - Give me one more detail and I think I can nail it.
+  - Could you add another detail about the {item_noun} you're imagining?
+  - What other details should the {item_noun} have?
+
+free_bot_followups_after_rec:
+  buy:
+  - Any other details that might help me narrow it down?
+  - Thanks, let's refine it a little more. What else should this {item_noun} be like?
+  - Thanks for helping narrow it down. Can you give me more details?
+  - What's been missing from the options so far?
+  - Let's refine and try again. Could you tell me a bit more?
+  general:
+  - Any other details that might help me narrow it down?
+  - Thanks, let's refine it a little more. What else should this {item_noun} be like?
+  - Thanks for helping narrow it down. Can you give me more details?
+  - What's been missing from the options so far?
+  - Let's refine and try again. Could you tell me a bit more?
+
+# Free mode: short follow-up questions (drawn when bot_short_followup_ratio triggers; moved from the
+# prompts file and grouped by activity, "the product" only in buy).
+bot_short_followups:
+  buy:
+  - "Tell me more?"
+  - "What else?"
+  - "Go on?"
+  - "Any more detail?"
+  - "More details?"
+  - "Such as?"
+  - "Describe it more?"
+  - "In what way?"
+  - "What else about it?"
+  - "How so?"
+  - "Anything else?"
+  - "Keep going."
+  - "A little more?"
+  - "Got it — what else?"
+  - "And?"
+  - "Say more."
+  - "What else should I know?"
+  - "Tell me another detail."
+  - "Keep describing it."
+  - "Can you expand on that?"
+  - "What else comes to mind?"
+  - "Add one more detail?"
+  - "Give me a clearer picture?"
+  - "More about the item?"
+  - "What else about the product?"
+  general:
+  - "Tell me more?"
+  - "What else?"
+  - "Go on?"
+  - "Any more detail?"
+  - "More details?"
+  - "Such as?"
+  - "Describe it more?"
+  - "In what way?"
+  - "What else about it?"
+  - "How so?"
+  - "Anything else?"
+  - "Keep going."
+  - "A little more?"
+  - "Got it — what else?"
+  - "And?"
+  - "Say more."
+  - "What else should I know?"
+  - "Tell me another detail."
+  - "Keep describing it."
+  - "Can you expand on that?"
+  - "What else comes to mind?"
+  - "Add one more detail?"
+  - "Give me a clearer picture?"
+  - "More about it?"
+
+# The notice before a recommendation when hard constraints were loosened (relaxation_notice in system.yaml). One
+# sentence each, no draw; {n}: the number of constraints loosened. A prompts_file that still has the keys
+# relaxation_notice_one / relaxation_notice_many takes precedence when supplied.
+relaxation_notice:
+  general:
+    one: I couldn't find anything that fits every detail, so I loosened one of them.
+    many: I couldn't find anything that fits every detail, so I loosened {n} of them.
+
+#  opening (utils/opening.py): the recommender's first question, one group per `activity`
+# (dataset yaml: watch / buy / listen / general). One template is drawn with the run's seed and the task id, then
+# rephrased (rephrase_phrase). The questions name no category and use no profile.
+opening_questions:
+  watch:
+  - What would you like to watch today?
+  - In the mood for a movie tonight?
+  - What are you hoping to watch?
+  - Got something in mind to watch?
+  - What should we put on for you today?
+  - What kind of thing do you feel like watching?
+  buy:
+  - What are you shopping for today?
+  - Looking for anything in particular to buy?
+  - What can I help you find to buy today?
+  - What brings you shopping today?
+  - Is there something you'd like to pick up today?
+  - What are you hoping to buy?
+  listen:
+  - What would you like to listen to?
+  - In the mood for some music?
+  - What are you hoping to listen to today?
+  - Got something in mind to listen to?
+  - What should we play for you?
+  general:
+  - What are you looking for today?
+  - How can I help you?
+  - What can I help you find?
+  - What do you need today?
+  - What brings you here today?
+
+# Known-item scenario (unused in discovery mode).
+#  (utils/plot.py): how the user starts a half-remembered detail of the item's text; one is drawn with the seed
+# and the task and given to the model as a hint, so the lines do not all start alike. by activity (watch
+# keeps the earlier lines; the others say nothing of a story)
+plot_vague_openers:
+  watch:
+  - I don't quite remember, but I think
+  - If I recall right,
+  - I vaguely remember
+  - There's this part where
+  - I think there was something about
+  - Not sure I have this right, but
+  - From what I remember,
+  - It's fuzzy, but
+  - Maybe I'm mixing it up, but
+  - Something tells me
+  general:
+  - I don't quite remember, but I think
+  - If I recall right,
+  - I vaguely remember
+  - I think it had
+  - I think there was something about
+  - Not sure I have this right, but
+  - From what I remember,
+  - It's fuzzy, but
+  - Maybe I'm mixing it up, but
+  - I seem to recall
+
+# Known-item scenario (unused in discovery mode). how the paraphrase prompt (plot_paraphrase_prompt) names the item's text and what the user must not do
+# with it. detail: "One thing you remember about {detail}"; whole: "do not {whole}" ({item_noun} is filled in)
+text_facet_terms:
+  watch:
+    detail: its story
+    whole: sum up the main storyline or say what the whole story is about
+  general:
+    detail: its description
+    whole: describe the whole {item_noun} or list its features
+
+# Discovery (11-01 second supplement G3; the matching offline resources described in data/imdb_ext/README.md values, offline_attribute_values_prompt's
+# {value_examples}): examples of offline attribute values said at the level of a preference, by activity.
+offline_value_examples:
+  watch: 'setting: "small town", "wartime", "near future"; character_arc: "redemption", "moral descent"; tone:
+    "bittersweet"; pacing: "slow burn"'
+  general: '"everyday comfort", "lightweight", "understated"'
+
+# Discovery (utils.plot.premise_tags / premise; fix of 2026-10-31): what the tags of the
+# text facet name (kind), examples of such tags for plot_premise_tags_prompt (themes or premises, general: they fit
+# many items; 2026-11-01), examples of what they must not be (genre_examples: genre names), how
+# two tags are joined in a sentence pattern, and how the recommender's question names the facet
+# (attribute_question_prompt's attribute).
+text_premise_terms:
+  watch:
+    kind: story
+    tag_examples: '["time travel"], ["revenge", "family loyalty"], ["road trip"], ["small-town secrets"]'
+    genre_examples: '"action", "comedy", "horror", "science fiction"'
+    tag_banned_words: story, plot, tale, theme or premise
+    join: ' and '
+    question: what kind of story they would like
+  general:
+    kind: style
+    tag_examples: '["casual everyday"], ["winter layering", "minimalist"], ["sporty"]'
+    genre_examples: '"tops", "dresses", "shoes"'
+    tag_banned_words: style, theme or premise
+    join: ' and '
+    question: what kind of {item_noun} they would like
+
+# Discovery (utils.plot.premise, step 2; fix of 2026-10-31): sentence patterns of the user's taste, filled with the
+# target's tags and said as they are (not rephrased since 2026-11-01); one is drawn with the conversation's stream.
+# {tags}: one tag, or two joined by text_premise_terms' join; never write an article right before {tags}: {a} / {A}
+# give "a" / "an" by the tag's first letter (utils.plot.indefinite_article; {A} at the start of a sentence). The
+# patterns start differently (the first three words differ).
+plot_premise_templates:
+  watch:
+  - I'm in the mood for {a} {tags} story.
+  - Something along the lines of {tags} would be great.
+  - Story-wise, I'd love some {tags}.
+  - How about {a} {tags} kind of plot?
+  - Lately I've been craving {tags} stories.
+  - '{A} {tags} theme would really hit the spot.'
+  - Give me something with {tags} at its heart.
+  - My ideal pick tonight has {a} {tags} feel.
+  - Anything built around {tags} would work for me.
+  - I'd enjoy a plot that leans into {tags}.
+  - Ideally, the story revolves around {tags}.
+  - What I'm after is {a} {tags} premise.
+  general:
+  - I'm looking for something {tags}.
+  - Something with {a} {tags} feel would be great.
+  - Ideally it would be {tags}.
+  - How about something {tags}?
+  - Lately I've been after {tags} pieces.
+  - '{A} {tags} style would suit me.'
+  - Give me something that feels {tags}.
+  - My ideal pick is {tags}.
+  - Anything {tags} would work for me.
+  - I'd enjoy something with {a} {tags} touch.
+  - What I'm after is {tags}.
+  - Style-wise, I'd like {tags}.
+
+# static / adaptive (discovery): a plot question whose answer cannot be said without giving the target away, or an
+# item without a text: the user has no particular requirement (a pass reply: not in the query; never "I don't
+# remember")
+plot_no_preference_replies:
+  watch:
+  - No particular requirements for the story.
+  - I'm open on the story, really.
+  - Story-wise, anything goes.
+  - I don't mind what it's about.
+  general:
+  - No particular requirements there.
+  - I'm open on that, really.
+  - Anything goes on that front.
+  - I don't mind about that.
+
+# Known-item scenario (unused in discovery mode): static / adaptive: a text fragment exposes target details
+# after one rewrite (moved here from the
+# prompts file, by activity)
+plot_forgotten_replies:
+  watch:
+  - Honestly, I can't remember the story well enough to say.
+  - I don't really remember how the story goes.
+  - The plot's a blur to me, to be honest.
+  - I couldn't tell you much about the story, I'm afraid.
+  general:
+  - Honestly, I can't remember the details well enough to say.
+  - I don't really remember what it looked like.
+  - It's a blur to me, to be honest.
+  - I couldn't tell you much more about it, I'm afraid.
+
+# static / adaptive: the answer for an attribute value when the rephrase_attribute call still fails after the HTTP 422
+# retry (11-04 decision 1, G1; error handling only, never instead of a successful call). {attribute} is the
+# attribute's display name, {value} the readable value label the call was given (a range field's label, never the raw
+# number). Counted: output_cleanup.rephrase_attribute_template_fallback
+rephrase_attribute_fallback:
+  general:
+  - For the {attribute}, I'd like {value}.

@@ -1,0 +1,25 @@
+{
+  "model": "qwen-3.8-27b",
+  "prompt_sha256": "22f65033f4e12f446b792539366e76ad7b8c3b54746c7f57b78345c24384954a",
+  "data_sha256": "b5004737c7ea44dce2778b3c140f5c34ee97234c9172bef3ca7fcef2d5482291",
+  "item_type_field": null,
+  "schema_columns": [
+    "adult",
+    "genres",
+    "original_language",
+    "overview",
+    "production_companies",
+    "production_countries",
+    "spoken_languages",
+    "title",
+    "vote_average",
+    "vote_count",
+    "release_year",
+    "plot"
+  ],
+  "sha256": "e41be38ef43d15244d825a0b5370fc27289e583e85945270990929116131ca82",
+  "unique_key": [
+    "type",
+    "key"
+  ]
+}

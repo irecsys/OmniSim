@@ -1,24 +1,15 @@
-"""
-Reference-title lookup — local replacement for simulator.py:93-115 `_lookup_reference_embeddings`.
+"""Resolve reference titles to catalogue embedding vectors.
 
-v1 sends, per title, a fuzzy `match` on the field literally named "title" (not col_title), `size: 1`,
-and keeps `_source.embedding` of the top hit. Here, per title, `match_title` (replacement point R4)
-returns the best row or None; a title with no match (or any exception) is skipped; the returned list
-keeps the order of the titles; the vector is `backend.item_embedding(row)` (R2). A dataset without a
-"title" column (H&M) always gives [].
-
-match_title: rapidfuzz `process.extractOne` over the titles of all rows, `fuzz.ratio` (normalised
-Levenshtein similarity, 0–100) after `rapidfuzz.utils.default_process` (lowercase, non-alphanumerics
-→ space, trim); a match needs score ≥ SCORE_CUTOFF; ties go to the lower row. Scorer and cutoff were
-chosen on a diagnostic set (200 IMDB titles + 387 one-edit typos) by a rule fixed beforehand: all real titles
-hit, ≥ 98% of typos hit their source title, then fewest non-title hits, then the highest cutoff.
-Unlike v1 (any shared word within edit distance is a hit, e.g. "Death Wish" → "Killer Fish"),
-phrases that are not titles mostly find nothing.
-"""
+Each title is matched against the literal ``title`` column with RapidFuzz ratio
+after default_process normalization. A score of at least SCORE_CUTOFF is required;
+ties follow catalogue order. Missing matches and lookup errors are skipped. Returned
+vectors preserve the order of matching input titles. Catalogues without a ``title``
+column yield no reference vectors. These vectors can personalize retrieval without
+changing the query text."""
 from rapidfuzz import fuzz, process
 from rapidfuzz import utils as rf_utils
 
-TITLE_FIELD = 'title'          # hard-coded in v1, deliberately not config['col_title']
+TITLE_FIELD = 'title'          # Reference lookup uses the literal title column, independently of col_title.
 SCORER = fuzz.ratio
 SCORE_CUTOFF = 80
 

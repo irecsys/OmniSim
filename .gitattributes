@@ -3,3 +3,13 @@
 *.jpg binary
 *.npy binary
 *.npz binary
+
+# Preserve generator-owned templates and third-party static assets.
+docs/api-docs/** -whitespace linguist-generated=true
+
+# Preserve input/resource identity hashes across checkouts.
+data/imdb_ext/** -text
+data/imdb/inputs/** -text
+data/hm/inputs/** -text
+data/hm/resources/** -text
+resources/** -text

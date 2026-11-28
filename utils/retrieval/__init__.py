@@ -1,1 +1,1 @@
-"""Local retrieval backend (v2) — replaces Elasticsearch."""
+"""Local SQLite FTS5 and vector retrieval for dialogue simulation."""

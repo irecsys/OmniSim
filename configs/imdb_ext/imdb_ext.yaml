@@ -1,0 +1,543 @@
+# Expanded IMDb movie data. See data/imdb_ext/README.md and resources/imdb_ext/README.md.
+# Paths are relative to the repository root. Build the local index with the fixed model below.
+dataset: imdb_ext
+
+file_items: items.csv
+
+file_users: users.csv
+
+file_interactions: interactions.csv
+
+col_userid: user_id
+
+col_itemid: imdb_id
+
+col_rating: rating
+
+col_title: title
+
+col_category: genres
+
+col_details: overview
+
+embedding_fields:
+- genres
+- title
+- overview
+- release_year
+- original_language
+- production_countries
+- spoken_languages
+- vote_average
+
+precomputed_embedding_col: null
+
+embeddings_provider: sentence-transformers
+
+embeddings_model: google/embeddinggemma-2
+
+embeddings_revision: f9972ac22e696a105c482202646979e33e4b5a1e
+
+embeddings_weights_sha256: 197a32965d4b1105faf060417baa899e193fb73cd401f42ec9295234d5553d79
+
+embeddings_query_prompt: 'task: search result | query: '
+
+embeddings_document_template: 'title: {title} | text: {text}'
+
+embeddings_dim: null
+
+embeddings_dtype: float32
+
+embeddings_modalities: text
+
+embeddings_batch_size: 32
+
+default_attributes:
+- original_language
+- release_year
+
+askable_attributes:
+- genres
+- original_language
+- production_countries
+- vote_average
+- release_year
+- plot
+
+item_attributes:
+  adult: whether the movie is for adults only
+  genres: genre
+  original_language: original language
+  production_companies: production companies
+  production_countries: country of origin
+  spoken_languages: spoken languages
+  vote_average: average audience rating
+  release_year: year of movie release
+  plot: plot
+
+attribute_synonyms:
+  plot summary: plot
+  plot synopsis: plot
+  synopsis: plot
+  story: plot
+  storyline: plot
+  summary: plot
+  plot details: plot
+  language: original_language
+  spoken language: original_language
+  sub-genre: genres
+  subgenre: genres
+  sub genre: genres
+  genres: genres
+  release year: release_year
+  release date: release_year
+  year: release_year
+  country: production_countries
+  production country: production_countries
+  rating: vote_average
+  audience rating: vote_average
+  average rating: vote_average
+
+# Previously generated adaptive definitions. Values and tags below cover 1,507 movie IDs.
+offline_attributes_file: resources/imdb_ext/offline_attributes.csv
+
+offline_attribute_values_file: resources/imdb_ext/offline_attribute_values.csv
+
+premise_tags_file: resources/imdb_ext/premise_tags.csv
+
+max_offline_attributes_per_type: 5
+
+offline_attribute_synonyms:
+  era: release_year
+  decade: release_year
+  time period: release_year
+  period: release_year
+  release year: release_year
+  year: release_year
+  age: release_year
+  studio: production_companies
+  production company: production_companies
+  rating: vote_average
+  score: vote_average
+  audience rating: vote_average
+  critical reception: vote_average
+  spoken language: original_language
+  language: original_language
+  dialogue language: spoken_languages
+  country: production_countries
+  country of origin: production_countries
+  genre: genres
+  subgenre: genres
+  sub genre: genres
+  plot: overview
+  story: overview
+  storyline: overview
+  premise: overview
+  synopsis: overview
+  maturity rating: adult
+  age rating: adult
+  adult content: adult
+  title: title
+
+rating_scale:
+- 1
+- 10
+
+like_rule: threshold
+
+rating_threshold: 6
+
+# Held-out interactions remain excluded from profiles and history-based retrieval.
+profile_exclude_pairs: data/imdb_ext/profile_exclude_pairs.csv
+
+plot_attribute_pattern: plot|synopsis|story|storyline|summary|overview
+
+free_user_facets:
+- plot
+- category
+- era
+- language
+
+premise_genre_field: genres
+
+genre_variants:
+  romantic: romance
+  historical: history
+  sci-fi: science fiction
+  scifi: science fiction
+  sci fi: science fiction
+  comedic: comedy
+  animated: animation
+  musical: music
+  mysterious: mystery
+  fantastical: fantasy
+  adventurous: adventure
+  dramatic: drama
+  criminal: crime
+  thrilling: thriller
+  action-packed: action
+
+history_similarity_threshold: 0.67
+
+lambda_bm25: 0.2
+
+# quantile uses the compatible table below; absolute requires a suitable threshold_similarity.
+gate_mode: quantile
+
+gate_quantile: 0.5
+
+# Precomputed calibration for this full catalogue, fixed embedding identity and opening pool.
+# Do not reuse it for a different model, catalogue or candidate-pool size; quantiles are unchanged.
+gate_calibration:
+  signal: bm25_top_sqrtlen
+  query: opening
+  embeddings_model: google/embeddinggemma-2
+  embeddings_revision: f9972ac22e696a105c482202646979e33e4b5a1e
+  candidate_pool_size: 30
+  lambda_bm25: 0.2
+  n: 300
+  pairs: data/imdb_ext/user_item_pairs.csv
+  pairs_sha256: 43d0304afa2b7acd1ab7ccddd4ba0fac9e9083b4f05a752484d0968b377544f8
+  utterances_sha256: 970d674a9327f6ae481ef66ab9b761df518034f40d71956c72b5847cddcabd33
+  opening_pool: configs/imdb_ext/opening_requests.yaml
+  opening_pool_sha256: 0c2b7157eb369b2b0e2958df7d209223527206cb1430d7abbf19dd9263bb2a9c
+  quantiles:
+  - 0.66048
+  - 0.66048
+  - 0.737262
+  - 1.009348
+  - 1.009348
+  - 1.512489
+  - 1.516312
+  - 1.519525
+  - 1.785771
+  - 1.806648
+  - 1.929509
+  - 2.11176
+  - 2.1121
+  - 2.140794
+  - 2.165403
+  - 2.221125
+  - 2.222946
+  - 2.278912
+  - 2.285298
+  - 2.349602
+  - 2.364685
+  - 2.449241
+  - 2.691606
+  - 2.691606
+  - 2.691606
+  - 2.691606
+  - 2.691606
+  - 2.691606
+  - 2.69291
+  - 2.696655
+  - 2.697978
+  - 2.697978
+  - 2.697978
+  - 2.718574
+  - 2.732906
+  - 2.74579
+  - 2.756675
+  - 2.886715
+  - 2.890681
+  - 2.890681
+  - 2.890681
+  - 2.909079
+  - 2.95371
+  - 2.969571
+  - 3.006308
+  - 3.057368
+  - 3.096117
+  - 3.107323
+  - 3.177755
+  - 3.211325
+  - 3.241886
+  - 3.241886
+  - 3.27045
+  - 3.375046
+  - 3.403076
+  - 3.424723
+  - 3.424723
+  - 3.424723
+  - 3.430678
+  - 3.463076
+  - 3.505418
+  - 3.505418
+  - 3.539382
+  - 3.551852
+  - 3.573084
+  - 3.593965
+  - 3.65898
+  - 3.703067
+  - 3.741529
+  - 3.748072
+  - 3.755062
+  - 3.793113
+  - 3.79339
+  - 3.79339
+  - 3.799742
+  - 3.817821
+  - 3.828063
+  - 3.948017
+  - 4.014627
+  - 4.179715
+  - 4.244442
+  - 4.311909
+  - 4.353779
+  - 4.386724
+  - 4.402921
+  - 4.41792
+  - 4.504667
+  - 4.573538
+  - 4.779122
+  - 4.825844
+  - 4.925799
+  - 4.930084
+  - 5.004129
+  - 5.004129
+  - 5.095417
+  - 5.726668
+  - 5.888673
+  - 5.892582
+  - 6.018977
+  - 6.764018
+  - 6.767461
+
+role_user: movie seeker
+
+role_bot: movie recommender
+
+input_pairs_file: data/imdb_ext/user_item_pairs.csv
+
+input_items_file: null
+
+input_users_file: null
+
+chats_per_entry: 1
+
+num_workers: 8
+
+activity: watch
+
+item_noun: movie
+
+opening_field: genres
+
+opening_request_pool_file: configs/imdb_ext/opening_requests.yaml
+
+attribute_question_pool_file: configs/imdb_ext/attribute_questions.yaml
+
+# Inclusive numeric bands and year labels. null is an open end; hard:false keeps ratings soft.
+# step/widenings control relaxation; min_votes/count_field reject unreliable ratings.
+range_fields:
+  release_year:
+    step: 3
+    old_before: 1980
+    recent_years: 5
+  vote_average:
+    step: 0.5
+    zero_is_missing: true
+    hard: false
+    scale:
+    - 0
+    - 10
+    labels:
+      highly rated:
+      - 7.0
+      - null
+      well rated:
+      - 6.0
+      - null
+      average rating:
+      - 5.0
+      - 7.0
+      low rated:
+      - null
+      - 5.0
+    min_votes: 5
+    count_field: vote_count
+
+numeric_fields:
+- vote_count
+
+constraint_match_fields:
+- original_language
+- production_countries
+- adult
+
+constraint_match_code_fields:
+  spoken_languages: original_language
+
+value_names:
+  original_language:
+    ab: Abkhazian
+    af: Afrikaans
+    am: Amharic
+    ar: Arabic
+    bg: Bulgarian
+    bm: Bambara
+    bn: Bengali
+    bo: Tibetan
+    bs: Bosnian
+    ca: Catalan
+    cn: Cantonese
+    cs: Czech
+    cy: Welsh
+    da: Danish
+    de: German
+    el: Greek
+    en: English
+    eo: Esperanto
+    es: Spanish
+    et: Estonian
+    eu: Basque
+    fa: Persian
+    fi: Finnish
+    fr: French
+    fy: Frisian
+    gl: Galician
+    he: Hebrew
+    hi: Hindi
+    hr: Croatian
+    hu: Hungarian
+    id: Indonesian
+    is: Icelandic
+    it: Italian
+    iu: Inuktitut
+    ja: Japanese
+    jv: Javanese
+    ka: Georgian
+    kk: Kazakh
+    kn: Kannada
+    ko: Korean
+    ku: Kurdish
+    ky: Kyrgyz
+    la: Latin
+    lb: Luxembourgish
+    lo: Lao
+    lt: Lithuanian
+    lv: Latvian
+    mk: Macedonian
+    ml: Malayalam
+    mn: Mongolian
+    mr: Marathi
+    ms: Malay
+    mt: Maltese
+    nb: Norwegian
+    ne: Nepali
+    nl: Dutch
+    'no': Norwegian
+    pa: Punjabi
+    pl: Polish
+    ps: Pashto
+    pt: Portuguese
+    ro: Romanian
+    ru: Russian
+    rw: Kinyarwanda
+    sh: Serbo-Croatian
+    si: Sinhala
+    sk: Slovak
+    sl: Slovenian
+    sm: Samoan
+    sq: Albanian
+    sr: Serbian
+    sv: Swedish
+    ta: Tamil
+    te: Telugu
+    tg: Tajik
+    th: Thai
+    tl: Tagalog
+    tr: Turkish
+    uk: Ukrainian
+    ur: Urdu
+    uz: Uzbek
+    vi: Vietnamese
+    wo: Wolof
+    xx: no spoken language
+    zh: Chinese
+    zu: Zulu
+
+value_aliases:
+  production_countries:
+    United States of America:
+    - US
+    - USA
+    - U.S.
+    - United States
+    - America
+    - American
+    United Kingdom:
+    - UK
+    - U.K.
+    - Britain
+    - Great Britain
+    - British
+    South Korea:
+    - Korea
+    - Korean
+    Soviet Union:
+    - USSR
+    - Soviet
+
+range_user_phrases:
+  vote_average:
+    highly rated: wants something with very good reviews
+    well rated: wants something people generally liked
+    average rating: is fine with an average-rated one and does not need an acclaimed one
+    low rated: 'does not care about ratings: a little-known or poorly reviewed one is fine'
+
+range_direction:
+  vote_average:
+    mid: \b(middling|mixed|so-so|moderate(ly)?|okay|middle|(an|just|fairly|pretty|roughly|about) average)\b
+    strip: \baverage(?= (audience )?(rating|score)s?\b)
+    rules:
+    - - high
+      - \b(avoid|not interested in|not a fan of|skip|steer clear of|nothing|no)\b[^.]{0,40}\b(poor(ly)?|bad(ly)?|low|terrible|weak|panned)\b
+    - - low
+      - (?:\bnot|n't|\bnever)\s+(\w+\s+){0,3}(high(ly)?|well|great|best|top|acclaimed|much love|win|won|impress|land|wow)
+    - - low
+      - \b(don't mind|do not mind|fine with|okay with|ok with|happy with|open to|down for)\b[^.]{0,40}\b(poor(ly)?|bad(ly)?|low|lower|panned)
+    - - low
+      - \b(poor(ly)?|bad(ly)?|low(er)?|terrible|weak|panned|flop|under the radar|b-movie|so bad|cheesy|overlooked|underrated|lukewarm)\b
+    - - high
+      - \b(high(ly|est|er)?|great|acclaimed|top|best|excellent|stellar|rave|beloved|crowd favou?rite|(well|universally)[-
+        ]loved|lots? of love|crowd-pleaser|must-see|hit home|(audiences?|crowds?|people|viewers|everyone)( \w+){0,2}
+        (love[sd]?|adored?))\b
+    - - mild
+      - \b(good|solid|strong|decent|positive|favorabl[ey]|well[- ](rated|received|reviewed|regarded|liked)|liked|enjoyed)\b
+    reversed:
+      highly rated:
+      - low
+      well rated:
+      - low
+      average rating:
+      - high
+      low rated:
+      - high
+      - mid
+      - mild
+
+small_gap_years: 3
+
+fact_check_skip_values:
+  genres:
+  - Action
+  - Adventure
+  - Family
+  - Foreign
+  - History
+  - Music
+  - War
+
+profile_model: qwen-3.8-27b
+
+profile_provider: openai_compatible
+
+profile_endpoint: https://llm.jetstream-cloud.org/qwen-3.8-27b/v1/
+
+# Bundled read-only descriptions; model/service fields describe their generation identity.
+# The manifest supports verified subsets of user_item_pairs.csv. No generation on a cache miss.
+profile_cache_file: resources/imdb_ext/profiles/user_profiles.csv
+
+cache_read_only: true

@@ -1,6 +1,6 @@
-# @Time   : January, 2023
-# @Author : Dr. Yong Zheng
-# @Email  : yzheng66@illinoistech.edu
+# @Time  : January, 2023
+# @Author: Dr. Yong Zheng
+# @Email : yzheng66@illinoistech.edu
 
 """
 utils.logger
@@ -27,10 +27,22 @@ log_colors_config = {
 
 class RemoveColorFilter(logging.Filter):
 
+    """Remove terminal color escape sequences from log records written to a plain-text destination."""
     def filter(self, record):
         if record:
             ansi_escape = re.compile(r'\x1B(?:[@-Z\\-_]|\[[0-?]*[ -/]*[@-~])')
             record.msg = ansi_escape.sub('', str(record.msg))
+        return True
+
+
+class TaskFilter(logging.Filter):
+    """Adds record.task: the key of the task the logging thread runs (llm_calls.task_id; '-' outside a task), so
+    the lines of concurrent conversations can be told apart."""
+
+    def filter(self, record):
+        from utils import llm_calls
+        key = llm_calls.task_id()
+        record.task = '-' if key == 'no task#0' else key
         return True
 
 
@@ -71,17 +83,17 @@ def init_logger(config):
     dir_name = os.path.dirname(LOGROOT)
     ensure_dir(dir_name)
 
-    # file name prefix: the chat model (config['model'] never existed, so it was 'None-…'); unsafe characters → '_'
+    # Prefix filenames with the chat model; replace unsafe characters with underscores.
     model = re.sub(r'[^\w.-]', '_', str(config.get('chat_model') or 'omnisim'))
     log_filename = '{}-{}.log'.format(model, get_local_time())
 
     log_filepath = os.path.join(LOGROOT, log_filename)
 
-    filefmt = "%(asctime)-15s %(levelname)s  %(message)s"
+    filefmt = "%(asctime)-15s %(levelname)s [%(threadName)s %(task)s] %(message)s"
     filedatefmt = "%a %d %b %Y %H:%M:%S"
     fileformatter = logging.Formatter(filefmt, filedatefmt)
 
-    sfmt = "%(log_color)s%(asctime)-15s %(levelname)s  %(message)s"
+    sfmt = "%(log_color)s%(asctime)-15s %(levelname)s [%(threadName)s %(task)s] %(message)s"
     sdatefmt = "%d %b %H:%M"
     sformatter = colorlog.ColoredFormatter(sfmt, sdatefmt, log_colors=log_colors_config)
     if config['state'] is None or config['state'].lower() == 'info':
@@ -102,6 +114,7 @@ def init_logger(config):
     fh.setFormatter(fileformatter)
     remove_color_filter = RemoveColorFilter()
     fh.addFilter(remove_color_filter)
+    fh.addFilter(TaskFilter())
 
     # define new level
     logging.addLevelName(70, "SUCCESS")
@@ -112,6 +125,7 @@ def init_logger(config):
     sh = logging.StreamHandler()
     sh.setLevel(level)
     sh.setFormatter(sformatter)
+    sh.addFilter(TaskFilter())
 
     logging.basicConfig(level=level, handlers=[sh, fh])
 
@@ -122,7 +136,7 @@ def init_logger(config):
     logging.getLogger("azure.core.pipeline.policies.http_logging_policy").setLevel(logging.WARNING)
     logging.getLogger("httpx").setLevel(logging.WARNING)
     logging.getLogger("urllib3").setLevel(logging.WARNING)
-    logging.getLogger("urllib3").setLevel(logging.WARNING)  
+    logging.getLogger("urllib3").setLevel(logging.WARNING)
     # -------------------------------
 
     # -------------------------------

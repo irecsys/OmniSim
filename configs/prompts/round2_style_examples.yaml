@@ -1,0 +1,95 @@
+# Style examples (level 2): written by
+# scripts/build_style_examples.py with the chat model and checked; read by utils/rec_line.style_note
+# (two lines per call, a reference for the range of styles). Do not edit by hand; see the meta file.
+rec_line:
+- I'm a huge fan of [title]!
+- Actually, [title] is a great pick!
+- Seriously, [title] is the way to go!
+- My personal favorite has to be [title]!
+- I can't stop thinking about [title]!
+- Ooh, [title] is a total blast!
+- I'm obsessed with [title] right now!
+- I've spent a lot of time reflecting on [title].
+- I find myself returning to [title] often.
+- My mind keeps drifting to [title].
+- My tastes are kind of weird, but [title] is a winner.
+- Ever heard of [title]? I'm probably wrong, but it's good.
+- Ignore my bad judgment and just go with [title]!
+- Probably a mistake, but I love [title].
+- I'm a disaster at this, yet I still recommend [title].
+- Is [title] too obscure? I have no social awareness.
+- Low standards here, but [title] hits the spot!
+- Forgive my poor choices, but [title] is gold.
+- Just [title]. Trust me, despite my track record.
+- Ever seen [title]? I'm a bit biased, but it rocks!
+- What about [title]? I'm barely awake, but this is great.
+- Go for [title]! My brain is mush, but it works.
+- Believe it or not, [title] is a gem. I'm usually wrong!
+- Just [title] then. I'm rambling, sorry!
+- Who knows? [title] could be the one. I'm just guessing.
+- Wow, [title] is amazing! I'm shaking, it's so good.
+- Honestly, [title]. I'm a mess, but I love it.
+- Wait, [title] is perfect. I forgot I even knew it!
+- Definitely [title]! I'm overthinking, but this is the best.
+- I feel peaceful whenever I think of [title].
+- I've always found comfort in [title].
+- No pressure, but [title] is lovely!
+- What's the deal with [title]! I'm dying to know your take.
+- Curiosity got the better of me with [title].
+- I wonder if [title] fits the mood.
+- Is [title] on your radar yet?
+- Thinking about [title] makes me wonder.
+- Am I the only one intrigued by [title]?
+- I'm beaming just thinking about [title]!
+- I'm practically vibrating with excitement for [title]!
+rejection_reaction:
+- Got it!
+- Ah, fair enough.
+- Totally different vibe, love it.
+- Right on.
+- Whoops, I was way off.
+- Haha, my brain went elsewhere.
+- Cool, changing gears then.
+- Oh, I see!
+- Ooh, exciting!
+- I can definitely work with that!
+- Love the shift in direction!
+- Way more interesting!
+- Aha! Now we're talking.
+- I'm on it!
+- My mind is already racing with ideas!
+- Nice, a little twist!
+- Understood. I'm a bit rusty.
+- Right, forgot about that.
+- Fine by me.
+- Hmm. I was elsewhere.
+- Interesting pivot.
+- Sure thing.
+- Whatever works.
+- Haha, I'm clearly in my own world today!
+- Challenge accepted!
+- Oops, total detour on my part!
+- Way to keep me on my toes!
+- Guess I'm not a mind reader after all!
+- Wild pivot!
+- Whoops, I drifted!
+- Bold move, I like it!
+- Hehe, totally missed that turn!
+- Copy that.
+- Oops, totally different direction!
+- Okay, switching it up.
+- Hehe, I'm just guessing today.
+- Alright, changing course.
+- Man, I'm all over the place!
+- Hmm, an interesting shift.
+- I see your point!
+- Actually, I like that better.
+- Wait, that's much more intriguing.
+- Noted. I was thinking too simply.
+- Quite a departure from before.
+- I'm pivoting right now.
+- Good call.
+- Me, thinking too narrowly again!
+- Actually, a much better path.
+- Hehe, I'm just winging it.
+- Whoops, totally blanked!

@@ -1,14 +1,32 @@
-"""Local embedding models through sentence-transformers (embeddings_provider: sentence-transformers).
-The vector space is identified by model id, revision and weights' sha256; files load from embeddings_local_path or the
-Hugging Face cache, never downloaded unless embeddings_allow_download is true. Keys: docs/API.md."""
+"""Load and validate local sentence-transformers embedding models.
+
+embeddings_provider: sentence-transformers runs a model on this machine (e.g. google/embeddinggemma-2). What
+identifies the vector space (embedding_spec) is the model id, its revision and the weights' sha256, never where the
+files are; where they are is `embeddings_local_path` (a directory, per machine: put it in an overlay config) or the
+Hugging Face cache. Loading never downloads unless `embeddings_allow_download` is true, and then only the given
+revision.
+
+Keys (configs/system/system.yaml documents them; the values that depend on the model go in the dataset config):
+  embeddings_model            HF model id (identity)
+  embeddings_revision         HF commit sha; required for an HF id
+  embeddings_local_path       directory with the files of that revision (optional; per machine)
+  embeddings_weights_sha256   sha256 of model.safetensors; checked after loading when set
+  embeddings_allow_download   false (default): local files only
+  embeddings_dtype            float32 (default) / bfloat16; float16 is refused (NaNs with Gemma)
+  embeddings_device           cpu (default)
+  embeddings_modalities       text: load the text encoder only (multimodal models); unset: as the model comes
+  embeddings_num_threads      torch threads while encoding (unset: torch's default; does not change the vectors)
+  embeddings_batch_size       32 (default); the batch composition changes vectors at the 1e-7 level
+  embeddings_query_prompt     prefix of every query text (e.g. "task: search result | query: "); unset: none
+  embeddings_document_template  the item text: "{title}" (col_title, "none" when missing) and "{text}" (the
+                              embedding_fields without the title, joined when the option is disabled); unset: the joined fields
+  embeddings_dim              keep the first dim components (Matryoshka models), then L2-normalise again
+"""
 import hashlib
 import os
 import threading
 
-
-class ConfigError(ValueError):
-    """A configuration error of the local embedding settings."""
-
+from utils.llm_calls import ConfigError
 
 ST_PROVIDER = 'sentence-transformers'
 DTYPES = ('float32', 'bfloat16')
@@ -16,18 +34,16 @@ INSTALL_HINT = "pip install -r requirements-local-embeddings.txt"
 MIN_SENTENCE_TRANSFORMERS = (2, 2)
 
 
-# True for a missing setting: None, empty, "none", "~" or "null".
 def _unset(v):
     return v is None or str(v).strip().lower() in ('', 'none', '~', 'null')
 
 
-# True when the embeddings provider is the local sentence-transformers one.
 def is_local(config):
+    """Return whether embeddings_provider selects the sentence-transformers backend."""
     from utils.utils import resolve_embeddings_provider
     return resolve_embeddings_provider(config) == ST_PROVIDER
 
 
-# True for a Hugging Face id ("org/name"), not a local path.
 def _looks_like_hf_id(model):
     return bool(model) and not os.path.isabs(str(model)) and not str(model).startswith('.') and '/' in str(model)
 
@@ -111,8 +127,8 @@ def check_local_embeddings_config(config):
         embedding_spec(config)
 
 
-# sha256 of a file, read in 1 MB chunks.
 def sha256_file(path):
+    """Return the SHA-256 hex digest of a local file, read incrementally."""
     h = hashlib.sha256()
     with open(path, 'rb') as f:
         for chunk in iter(lambda: f.read(1 << 20), b''):
@@ -120,7 +136,6 @@ def sha256_file(path):
     return h.hexdigest()
 
 
-# The SentenceTransformer class; ImportError with the install hint when missing or too old.
 def _import_sentence_transformers():
     try:
         import sentence_transformers
@@ -137,7 +152,7 @@ def _import_sentence_transformers():
 class LocalEmbeddingsClient:
     """Mimics client.embeddings.create(model=..., input=...).data[i].embedding for a local model. Vectors are
     L2-normalised."""
-    accepts_role = True                   # callers may pass role='query' / 'document'
+    accepts_role = True                   # llm_calls.embed passes role='query' / 'document'
 
     def __init__(self, config):
         self.spec = embedding_spec(config)
@@ -195,7 +210,7 @@ class LocalEmbeddingsClient:
         texts = list(texts)
         if role == 'query' and self.spec['query_prompt']:
             texts = [self.spec['query_prompt'] + t for t in texts]
-        with self._lock:         # one model, one encoding at a time (worker threads share the client)
+        with self._lock:         # one model, one encoding at a time (workers share the client)
             vecs = self._model.encode(texts, batch_size=self.spec['batch_size'], normalize_embeddings=True,
                                       convert_to_numpy=True)
         vecs = np.asarray(vecs, dtype=np.float64)
@@ -203,7 +218,6 @@ class LocalEmbeddingsClient:
             vecs = vecs[:, :self.spec['dim']]
         return vecs / np.linalg.norm(vecs, axis=1, keepdims=True)
 
-    # Same interface as client.embeddings.create of the OpenAI SDK.
     def create(self, model=None, input=None, role=None, **kwargs):
         texts = [input] if isinstance(input, str) else list(input)
         vecs = self.encode(texts, role=role).tolist()

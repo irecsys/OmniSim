@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../img/favicon.ico">
+        <title>utils.reaction - OmniSim API</title>
+        <link href="../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../css/brands.min.css" rel="stylesheet">
+        <link href="../css/solid.min.css" rel="stylesheet">
+        <link href="../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <link href="../assets/_mkdocstrings.css" rel="stylesheet">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../index.html">OmniSim API</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href="../index.html" class="nav-link">Overview</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../run.html" class="nav-link">run</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../utils.html" class="nav-link">utils</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="ack_question.html" class="nav-link">utils.ack_question</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="argument_list.html" class="nav-link">utils.argument_list</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="configurator.html" class="nav-link">utils.configurator</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="constraint_match.html" class="nav-link">utils.constraint_match</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="constraints.html" class="nav-link">utils.constraints</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="dataset.html" class="nav-link">utils.dataset</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="derived.html" class="nav-link">utils.derived</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="dialogue.html" class="nav-link">utils.dialogue</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="dialogue_files.html" class="nav-link">utils.dialogue_files</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="hm/preprocessor.html" class="nav-link">utils.hm.preprocessor</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="json_reply.html" class="nav-link">utils.json_reply</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="line_checks.html" class="nav-link">utils.line_checks</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="llm_calls.html" class="nav-link">utils.llm_calls</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="llm_replay.html" class="nav-link">utils.llm_replay</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="local_embeddings.html" class="nav-link">utils.local_embeddings</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="logger.html" class="nav-link">utils.logger</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="names.html" class="nav-link">utils.names</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="negation.html" class="nav-link">utils.negation</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="offline_attributes.html" class="nav-link">utils.offline_attributes</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="opening.html" class="nav-link">utils.opening</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="phrase_variants.html" class="nav-link">utils.phrase_variants</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="plot.html" class="nav-link">utils.plot</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="profiles.html" class="nav-link">utils.profiles</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="question_order.html" class="nav-link">utils.question_order</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="quick_start.html" class="nav-link">utils.quick_start</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="ranges.html" class="nav-link">utils.ranges</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="reaction.html" class="nav-link active" aria-current="page">utils.reaction</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="rec_line.html" class="nav-link">utils.rec_line</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="resume.html" class="nav-link">utils.resume</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="retrieval.html" class="nav-link">utils.retrieval</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="retrieval/backend.html" class="nav-link">utils.retrieval.backend</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="retrieval/bm25.html" class="nav-link">utils.retrieval.bm25</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="retrieval/filters.html" class="nav-link">utils.retrieval.filters</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="retrieval/gate.html" class="nav-link">utils.retrieval.gate</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="retrieval/local_index.html" class="nav-link">utils.retrieval.local_index</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="retrieval/local_search.html" class="nav-link">utils.retrieval.local_search</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="retrieval/query_parse.html" class="nav-link">utils.retrieval.query_parse</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="retrieval/ref_lookup.html" class="nav-link">utils.retrieval.ref_lookup</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="retrieval/sampling.html" class="nav-link">utils.retrieval.sampling</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="simulator.html" class="nav-link">utils.simulator</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="target_files.html" class="nav-link">utils.target_files</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="text_cleanup.html" class="nav-link">utils.text_cleanup</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="user_profile_builder.html" class="nav-link">utils.user_profile_builder</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="user_variants.html" class="nav-link">utils.user_variants</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="utils.html" class="nav-link">utils.utils</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../scripts/build_local_index.html" class="nav-link">scripts.build_local_index</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../scripts/fetch_embedding_model.html" class="nav-link">scripts.fetch_embedding_model</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../scripts/prepare_cache.html" class="nav-link">scripts.prepare_cache</a>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="ranges.html" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="rec_line.html" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#utilsreaction" class="nav-link">utils.reaction</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#utils.reaction" class="nav-link">reaction</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="utilsreaction">utils.reaction</h1>
+<p>Source: <code>utils/reaction.py</code></p>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<h2 id="utils.reaction" class="doc doc-heading">
+            <code>utils.reaction</code>
+
+
+</h2>
+
+    <div class="doc doc-contents first">
+
+        <p>Generate reactions to rejected recommendations and accepted target items.</p>
+<ul>
+<li>rejection_reaction: a question right after a rejection begins with a short reaction written by the chat model (site
+  generate_rejection_reaction) instead of a rejection_acknowledgements phrase. M1: always (rejection_reaction_ratio
+  1.0; below 1 a draw of the stream rejection_reaction decides); the template draws (chit_chat, rejection_ack) are still
+  made so the streams stay aligned. With rec_line_mode llm a recommendation right after a rejection begins with the
+  reaction in the recommendation line itself (utils.rec_line), and the follow_up chit-chat is not called.</li>
+<li>acceptance_reaction: the closing after an acceptance uses chitchat_closing_item_v2 (plain, ties the title to what
+  the user asked for) with checks; the call is the same one (generate_bot_closing_success).</li>
+</ul>
+<p>Inputs: the dialogue and the catalogue values of the item just shown (paper Eq. 2), never the target. Checked;
+a failing line is made once more, then the template-based fallback line is used; counted in the run summary (rc2_checks).
+After the sixth pilot (round2_pilot5, round 2 only) the reaction before a question gets a speaking intent and the
+overused wording to avoid (rec_line.variety_notes), the same for its rewrite.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.reaction.ratio_draw" class="doc doc-heading">
+            <code class="highlight language-python">ratio_draw(config)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>M1: whether this rejection gets a reaction (always at the default ratio 1.0; no draw then).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.reaction.rejection_with_reason" class="doc doc-heading">
+            <code class="highlight language-python">rejection_with_reason(config, text)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>The rejection is a reason written by the chat model, not one of the user_rejections templates.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.reaction.engages" class="doc doc-heading">
+            <code class="highlight language-python">engages(config, line, rejection, shown)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>The line refers to the rejection's point: a content word shared with an LLM rejection reason or with the item
+just shown; any line for a template rejection (it has no point to refer to).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.reaction.echo_problem" class="doc doc-heading">
+            <code class="highlight language-python">echo_problem(config, text, rejection)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>round 2, R2 (reaction_echo_check; B.2): ('echo', detail) when the
+reaction says the user's rejection back: more than reaction_echo_max_shared of its content words (_words) are the
+rejection's, or more than reaction_echo_max_share of them (null, the default: not in effect), or three words in a row are copied from it; else None.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.reaction.echo_problem_v2" class="doc doc-heading">
+            <code class="highlight language-python">echo_problem_v2(config, text, rejection, backend=None)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>R2 after the second pilot (round2_pilot2; "e2_16"): a reaction may name what the user asked
+for in their own words (catalogue values, periods, the item noun: ack_question.value_run); it fails when it is
+longer than reaction_echo_max_words (16), shares more than reaction_echo_max_shared (2) other content words with
+the rejection, names more than reaction_echo_max_values (2) of the rejection's catalogue values (a list of them
+restates the reason), or copies three words in a row that are not all value words; else None.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.reaction.named_values" class="doc doc-heading">
+            <code class="highlight language-python">named_values(config, text, backend=None)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>(value ids, words) of the catalogue values the text names, each counted once (longest name first, names do
+not overlap), and the words of those names.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.reaction.echo_problem_v3" class="doc doc-heading">
+            <code class="highlight language-python">echo_problem_v3(config, text, rejection, backend=None, shown=None)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>R2 after the third pilot (round2_pilot3):
+e2_16 (echo_problem_v2) with the corrections found on the pilot's reactions. A catalogue value counts once however
+many words its name has ("sci-fi" is one value), and its other names are the same value; a value named after a
+contrast word (reaction_contrast_patterns: "rather than", "instead of", "not") that the item just shown has
+(<code>shown</code>, its catalogue summary) is the contrast ("rather than a drama"), not a restated want, and does not
+count; the words of a field the user named ("audience score") count as naming what they asked for, like the
+values; a run of three words copied in a row fails only when at least two of them are neither value words nor
+function words (the common words and reaction_echo_function_words: "from the late 2000s" names a period, "too slow
+and atmospheric" says the complaint back); and, since those corrections let the user's own clause through, more
+than reaction_echo_max_copied words copied in a row, whatever they are, fail ("Ah, something more in the action
+or science fiction realm.": nine). Fails: longer than
+reaction_echo_max_words; a copy longer than reaction_echo_max_copied; more than reaction_echo_max_shared other
+content words shared with the rejection; more than reaction_echo_max_values of the rejection's values; such a
+copied run; else None.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.reaction.copied_runs" class="doc doc-heading">
+            <code class="highlight language-python">copied_runs(text, source, n)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>The longest runs (n words or more) of the text's words (lowercase, letters, digits, apostrophes) that the
+source has in the same order.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.reaction.echo_check" class="doc doc-heading">
+            <code class="highlight language-python">echo_check(config, text, rejection, backend=None, shown=None)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>R2 (reaction_echo_check): echo_problem_v3 after the third pilot (round2_pilot3; <code>shown</code>: the catalogue summary
+of the item just shown), echo_problem_v2 after the second (round2_pilot2), else echo_problem (11-08).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.reaction.user_voice" class="doc doc-heading">
+            <code class="highlight language-python">user_voice(config, text)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>R2 after the third pilot: ('user_voice', words) when the reaction says the user's need in the user's voice ("I
+wanted an animated film,..."; reaction_user_voice_patterns, prompts file), else None.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.reaction.promises" class="doc doc-heading">
+            <code class="highlight language-python">promises(config, text)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>The reaction_promise_patterns pattern the text matches (it says what the recommender will look for or switch
+to next: "I'll pivot to...", "Shifting gears to..."; pilot fix F2), else None. Curly apostrophes count as
+straight ones.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.reaction.last_shown" class="doc doc-heading">
+            <code class="highlight language-python">last_shown(chat_history)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>The catalogue summary of the item shown in the last recommendation (kept on that turn), else its text.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.reaction.problem" class="doc doc-heading">
+            <code class="highlight language-python">problem(config, text, rejection, shown, used, backend=None, profile=None)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>(reason, detail) of the first failed check of a reaction before a question, else None.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.reaction.generate" class="doc doc-heading">
+            <code class="highlight language-python">generate(config, client_chat, chat_history, rejection, shown, used, retry=None, notes=())</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>One call: the reaction. notes: after the sixth pilot the speaking intent and the overused wording
+(rec_line.variety_notes; drawn once by the caller, the rewrite keeps them).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.reaction.before_question" class="doc doc-heading">
+            <code class="highlight language-python">before_question(config, client_chat, chat_history, fallback, backend=None, profile=None)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>The checked reaction to the rejection just before (a question follows), or fallback — a
+rejection_acknowledgements phrase, the template-based fallback line — after a rewrite that still fails.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.reaction.check_t25" class="doc doc-heading">
+            <code class="highlight language-python">check_t25(config)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>T25 switches: reaction_overclaim_own and fact_check_contrast true or false,
+rejection_reaction_max_rewrites an integer of at least 1; anything else is a config error at start-up.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.reaction.rewrites" class="doc doc-heading">
+            <code class="highlight language-python">rewrites(config)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>T25 B2: how many rewrites a failed reaction gets, rejection_reaction_max_rewrites
+(system.yaml default 1, the reaction when the option is disabled; the quality preset 2).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="utils.reaction.closing_problem" class="doc doc-heading">
+            <code class="highlight language-python">closing_problem(config, text, title, used)</code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>(reason, detail) of a failed check of the acceptance closing (acceptance_reaction), else None; the title checks
+stay those of default behavior (in the simulator).</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../js/base.js"></script>
+        <script src="../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

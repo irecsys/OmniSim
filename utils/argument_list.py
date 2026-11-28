@@ -1,6 +1,6 @@
-# @Time   : January, 2023
-# @Author : Dr. Yong Zheng
-# @Email  : yzheng66@illinoistech.edu
+# @Time  : January, 2023
+# @Author: Dr. Yong Zheng
+# @Email : yzheng66@illinoistech.edu
 
 """
 utils.argument_list
@@ -9,7 +9,7 @@ utils.argument_list
 
 
 dataset_arguments = [
-    'data_path', 'dataset', 'file_items', 'file_users', 'file_interactions', 
+    'data_path', 'dataset', 'file_items', 'file_users', 'file_interactions',
     'col_userid', 'col_title', 'col_category', 'col_details', 'col_itemid', 'col_rating',
     'default_attributes', 'item_attributes'
 ]
@@ -25,7 +25,7 @@ simulation_arguments = [
 ]
 
 outputs_arguments = [
-    'name_bot', 'name_user', 'annotation', 'outputs_folder', 'log_path_outputs',
+    'name_bot', 'name_user', 'outputs_folder', 'log_path_outputs',
 ]
 
 general_arguments = [
