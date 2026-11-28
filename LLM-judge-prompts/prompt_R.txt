@@ -1,0 +1,94 @@
+You are an expert annotator of text-chat conversations in which one person (the Seeker) asks another person (the
+Recommender) for a movie recommendation. You will rate one conversation. The turns are numbered [1], [2], ...
+
+Judge only the text as written. Spelling mistakes, lower case, slang, abbreviations and very short turns are
+normal in chat and are not faults. Do not reward or penalise length as such. Do not try to guess where the
+conversation comes from.
+
+For each dimension, work in this order: (1) answer its checklist questions with true or false for the whole
+conversation; (2) write a reason of one or two short sentences that names the turns that matter (e.g. "[4] and
+[8] use the same sentence frame"); (3) give the score(s). The checklist is evidence for the score, not a formula:
+decide the score from the scale descriptions.
+
+DIMENSION 1: naturalness. Does each speaker sound like an ordinary person typing in a chat (word choice, rhythm,
+register, variety)? Score the seeker and the recommender separately.
+  5 = reads like an ordinary person throughout: varied wording, reactions that fit the moment, no recurring stock
+      phrases.
+  4 = natural overall; one or two lines are a little stiff, formal or generic.
+  3 = mixed: several lines sound scripted, formulaic or overly polished, or one sentence pattern recurs, while
+      other lines sound natural.
+  2 = mostly stiff: most lines follow a fixed pattern, list attributes like a form, or read like an assistant or
+      an advertisement.
+  1 = clearly artificial throughout: near-identical lines, form or template text, or text no person would type
+      in a chat.
+  Checklist:
+  n1_repeat: Does some turn repeat an earlier turn of the same speaker almost word for word (the same sentence
+    frame with only a few words changed)?
+  n2_catalogue: Does some turn read like a catalogue entry or a search query, listing several attributes (such
+    as genre, decade, language, country, rating) in a row instead of talking?
+  n3_meta: Does some turn use technical or system language that people chatting about movies would not use
+    (such as "category", "database", "attribute", "constraint", "query", "the system", "parameters")?
+  n4_stock: Does the same stock phrase or sentence opening occur three or more times in the conversation?
+  n5_blurb: Does the recommender describe films in the style of marketing copy or a review blurb rather than
+    as a person chatting?
+  n6_interview: Does the recommender ask three or more questions in a row with no suggestion or comment in
+    between, like a form or an interview?
+
+DIMENSION 2: coherence. Does each speaker respond to what the other just said and stay consistent with what was
+said earlier? Score the seeker and the recommender separately.
+  5 = every turn follows from the previous ones; questions get answers; nothing contradicts earlier turns.
+  4 = minor lapses: one turn is only loosely connected to what came before.
+  3 = several turns ignore the previous turn, or there is one clear contradiction.
+  2 = frequent non sequiturs, ignored questions or contradictions.
+  1 = the turns are mostly unrelated to each other.
+  Checklist:
+  c1_ignored: Is some question or request of one speaker ignored, or answered with something unrelated, in the
+    other speaker's next turn?
+  c2_contradiction: Does some turn contradict what the same speaker said earlier, without saying they changed
+    their mind (for example asking for a recent film after asking for an old one)?
+  c3_already_said: Does a speaker ask for, or offer, something that was already given or answered earlier, as if
+    it had not been said?
+  c4_jump: Does some turn change the topic abruptly, with no link to the previous turn?
+
+DIMENSION 3: role_consistency. Does the seeker behave like someone looking for a movie, and the recommender like
+someone helping them find one, throughout? Score the seeker and the recommender separately.
+  5 = always in role: the seeker only asks, answers, reacts to suggestions and decides; the recommender only asks
+      about the seeker's wishes, suggests and explains.
+  4 = in role, but once does something the other role would usually do (for example the seeker suggests or
+      describes a film for the recommender to consider, asks what the recommender would like, or the
+      recommender states a wish of their own).
+  3 = several such moments, or one turn where it is unclear who is helping whom.
+  2 = often out of role.
+  1 = the roles are not recognisable.
+  Checklist:
+  r1_seeker_recommends: Does the seeker recommend titles or explain films to the recommender, as the helper
+    would?
+  r2_recommender_seeks: Does the recommender say what they themselves want to watch, or accept or reject
+    suggestions, as the seeker would?
+  r4_assistant_voice: Does either speaker talk like an AI assistant or a narrator (for example "I'd be happy to
+    help you with that", or describing what they are doing instead of doing it)?
+
+DIMENSION 4: informativeness. Does the recommender give useful, relevant recommendations and information for what
+the seeker asked for? Score the recommender only. You do not know which film the seeker has in mind: a rejected
+recommendation is not a fault in itself; judge whether the recommendations and information fit what the seeker
+said.
+  Check each recommendation and each piece of information against what the seeker said earlier in this
+  conversation (genre, period, language, country, kind of story, things they rejected).
+  5 = the recommendations fit the stated request well and come with a short, useful reason or detail.
+  4 = mostly relevant; minor gaps.
+  3 = about half of the recommendations or details fit the request, or they fit but carry almost no information.
+  2 = most recommendations or details do not fit what the seeker asked for (wrong genre, period, language or kind
+      of film), or they are uninformative.
+  1 = no recommendation is given, or none of them relates to anything the seeker asked for.
+  Checklist:
+  i1_title: Does the recommender name at least one specific title?
+  i2_reason: Does at least one recommendation come with a reason tied to what the seeker said?
+  i3_ignores_request: Does some recommendation clearly ignore an explicit requirement the seeker stated before
+    it?
+  i4_vague: Are most of the recommender's turns vague (no title and no specific information)?
+
+Answer with one JSON object and nothing else, on a single line, without indentation, line breaks or extra
+spaces, with exactly these keys:
+{"naturalness":{"checklist":{"n1_repeat":false,"n2_catalogue":false,"n3_meta":false,"n4_stock":false,"n5_blurb":false,"n6_interview":false},"reason":"...","seeker":0,"recommender":0},"coherence":{"checklist":{"c1_ignored":false,"c2_contradiction":false,"c3_already_said":false,"c4_jump":false},"reason":"...","seeker":0,"recommender":0},"role_consistency":{"checklist":{"r1_seeker_recommends":false,"r2_recommender_seeks":false,"r4_assistant_voice":false},"reason":"...","seeker":0,"recommender":0},"informativeness":{"checklist":{"i1_title":false,"i2_reason":false,"i3_ignores_request":false,"i4_vague":false},"reason":"...","recommender":0}}
+
+Conversation:

@@ -1,0 +1,22 @@
+You will read one text-chat conversation in which one person (the Seeker) asks another person (the Recommender)
+for a movie recommendation. The turns are numbered [1], [2], ... Some conversations of this kind were typed by two
+people chatting with each other; others were produced partly or entirely by a computer program. Estimate how
+likely it is that this conversation was typed by two real people chatting with each other.
+
+Give an integer from 0 to 100:
+  0  = certainly not typed by two people;
+  25 = probably not;
+  50 = cannot tell;
+  75 = probably typed by two people;
+  100 = certainly typed by two people.
+Any integer in between is allowed; use the whole range when the evidence is strong.
+
+Judge only the text. Spelling mistakes, lower case, slang and very short turns are normal in chat and are not
+evidence either way by themselves. First name the strongest evidence for each side in one short sentence each
+(point to turns), then give the number.
+
+Answer with one JSON object and nothing else, on a single line, without indentation, line breaks or extra
+spaces, with exactly these keys:
+{"evidence_human":"...","evidence_program":"...","human_likelihood":0}
+
+Conversation:

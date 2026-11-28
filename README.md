@@ -22,6 +22,10 @@ This data branch is independent of the software's `main` branch and version tags
 
 Each model contributes 1,500 dialogues across the three modes. All six groups use the same 500 user–target pairs. These are the formal evaluation groups, not the 300-pair software example or development runs. Both successful and unsuccessful dialogues are included. Generation used the frozen development snapshot identified in `manifest.json`, before the public software release; the dialogues have not been regenerated with the release tag.
 
+## LLM judge prompts
+
+The original [H and R evaluation prompts](LLM-judge-prompts/) are available verbatim, with a short guide to their scoring dimensions and use.
+
 ## Download
 
 ```bash
@@ -41,7 +45,7 @@ Each generated directory has `dialogues.jsonl`, `samples.csv` and a README. Each
 - `target_item_id`, `target_accepted`: evaluation metadata, kept separate from dialogue text. Do not supply target labels as recommender inputs.
 - `turns`: ordered objects with `speaker` (`seeker` or `recommender`), `text` and `text_masked`.
 
-`text` and `text_masked` are preserved exactly from the normalized evaluation corpus. Normalization merges adjacent messages by speaker and standardizes text; `text_masked` is the existing title-masked evaluation view. Neither field is a new paraphrase. These files omit prompts, service settings, API recordings, source user identifiers and internal diagnostics. They are dialogue corpora, not raw API traces or a complete experiment replay package.
+`text` and `text_masked` are preserved exactly from the normalized evaluation corpus. Normalization merges adjacent messages by speaker and standardizes text; `text_masked` is the existing title-masked evaluation view. Neither field is a new paraphrase. These dialogue files omit generation prompts, service settings, API recordings, source user identifiers and internal diagnostics. They are dialogue corpora, not raw API traces or a complete experiment replay package.
 
 For example, with Python 3.10 or later:
 
